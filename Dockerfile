@@ -12,4 +12,4 @@ ENV LITEPARSE_MODEL_DIR=/opt/liteparse/models
 RUN lit models pull ocria-nano && chmod -R a+rX /opt/liteparse
 RUN mkdir /ipc && chown 65532:65532 /ipc
 USER 65532:65532
-CMD ["sh","-c","rm -f /ipc/parser.sock && exec uvicorn RIA_agent.parser_server:app --uds /ipc/parser.sock --limit-concurrency 3"]
+CMD ["sh","-c","rm -f /ipc/parser.sock && exec uvicorn RIA_agent.document_parser:app --uds /ipc/parser.sock --limit-concurrency 3"]
