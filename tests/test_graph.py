@@ -46,7 +46,7 @@ def test_local_parser_uses_credential_free_subprocess(monkeypatch):
              "bbox": {"l": 0, "t": 0, "r": 10, "b": 10, "coord_origin": "TOPLEFT"}}
 
     def run(args, **kwargs):
-        assert service.Path(args[-1]).name == "pdfplumber_parser.py"
+        assert service.Path(args[-1]).name == "document_parser.py"
         assert kwargs["input"] == b"%PDF-test"
         assert "DATABASE_URL" not in kwargs["env"]
         assert "LLM_KEY" not in kwargs["env"]

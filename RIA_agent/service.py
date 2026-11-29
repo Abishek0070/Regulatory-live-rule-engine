@@ -142,7 +142,7 @@ def parse(s):
         ) if key in os.environ}
         try:
             parsed = subprocess.run(
-                [sys.executable, "-I", "-B", str(Path(__file__).with_name("pdfplumber_parser.py"))],
+                [sys.executable, "-I", "-B", str(Path(__file__).with_name("document_parser.py"))],
                 input=s["data"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                 env=env, timeout=480, check=True,
             )

@@ -6,3 +6,4 @@ httpx
 urllib3
 langgraph
 pdfplumber==0.11.11
+liteparse==2.21.4
