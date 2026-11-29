@@ -7,13 +7,19 @@ services:
       DATABASE_URL: ${DATABASE_URL:?required}
       LLM_ENDPOINT: ${LLM_ENDPOINT:?required}
       LLM_MODEL: ${LLM_MODEL:?required}
+      LLM_TOKENIZER_MODEL: ${LLM_TOKENIZER_MODEL:?required}
+      LLM_CONTEXT_TOKENS: ${LLM_CONTEXT_TOKENS:?required}
+      LLM_PROVIDER_INPUT_TOKENS: ${LLM_PROVIDER_INPUT_TOKENS:?required}
+      LLM_PROVIDER_OUTPUT_TOKENS: ${LLM_PROVIDER_OUTPUT_TOKENS:?required}
+      LLM_OUTPUT_TOKENS: ${LLM_OUTPUT_TOKENS:?required}
+      LLM_TOKENIZER_PATH: /tokenizer
       LLM_KEY: ${LLM_KEY:?required}
       SUPABASE_URL: ${SUPABASE_URL:?required}
       SUPABASE_STORAGE_KEY: ${SUPABASE_STORAGE_KEY:?required}
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
-    volumes: ["ipc:/ipc:ro"]
+    volumes: ["ipc:/ipc:ro", "${LLM_TOKENIZER_PATH:?required}:/tokenizer:ro"]
     depends_on: [parser, clamav]
     networks: [default, scanning]
     mem_limit: 1g

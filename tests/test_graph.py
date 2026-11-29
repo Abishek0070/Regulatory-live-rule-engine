@@ -195,3 +195,8 @@ def test_duplicate_returns_before_job_creation(monkeypatch):
     monkeypatch.setattr(service,"verified_input",lambda *_:(b"pdf","digest"))
     monkeypatch.setattr(service,"previous_result",lambda owner,src,h: cached if h=="digest" else None)
     assert service.process(source,b"pdf","local-console") == cached
+
+@pytest.fixture(autouse=True)
+def configured_test_budget(monkeypatch):
+    from RIA_agent.document_pipeline import Budget
+    monkeypatch.setattr(service,"runtime_budget",lambda model: Budget(10000,1000,lambda messages:len(json.dumps(messages))))
