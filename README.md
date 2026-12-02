@@ -22,3 +22,22 @@ To preview the console in PowerShell from the repository root, run:
 The job API currently allows unauthenticated access. Keep it on loopback or behind an authenticated ingress. Live submissions require ClamAV, a parser, PostgreSQL, and the configured model endpoint.
 
 The agent uses pdfplumber to extract embedded text and page coordinates. Local runs use a time-limited subprocess. Compose runs the same parser in a network-isolated container. Image-only pages require OCR and stop the job for review. Set `CLAMAV_HOST=127.0.0.1` when ClamAV runs on the same machine.
+
+## Compliance Mapping Agent handoff
+
+Migration 005 provisions the private `cma-handoffs` bucket. A completed audit upload triggers deterministic projection. Missing structured regulatory fields are null. The handoff contains the audit checksum and job ID. The event contains the SHA-256 of the exact handoff bytes. Validation checks the extraction checksum, obligation identities, citation document hashes and exact quote offsets. Human review is a separate step.
+
+After a human approves a particular version, a trusted reviewer can bind its artifact ID to the intended CMA Supabase Auth user. Use bound parameters with the following SQL.
+
+```sql
+INSERT INTO regulatory.cma_approvals(artifact_id, recipient)
+VALUES ($1, $2) ON CONFLICT DO NOTHING;
+```
+
+CMA uses its own authenticated user token. Poll the `cma_ready_events` RPC, download the indicated bucket and object path with that token, and verify the handoff SHA-256 before consuming it. Commit the event ID as a unique key in the same transaction as the mapping result. Then call `cma_ack_event` with the event ID. An unacknowledged event can be delivered again. The acknowledgement is safe to repeat. Deleting the approval revokes future reads through this policy.
+
+To retry failed projections or backfill existing completed artifacts, run the following from the project root. It reuses the saved extraction and returns a nonzero exit code if a pending handoff fails.
+
+```powershell
+.\.venv\Scripts\python.exe -m RIA_agent.artifact_storage
+```

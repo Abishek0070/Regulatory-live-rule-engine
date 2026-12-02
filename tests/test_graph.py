@@ -120,7 +120,7 @@ def test_verified_document_produces_revision_bound_evidence(monkeypatch):
             return httpx.Response(200, json=[block])
         assert request.headers["Authorization"] == "Bearer test-model-key"
         selection = {"ambiguous": False, "picks": [
-            {"index": 0, "quote": block["text"], "area": "reporting"},
+            {"index": 0, "quote": block["text"], "area": "return_reconciliation", "system": "Returns Register"},
         ]}
         return httpx.Response(200, json={"choices": [
             {"message": {"content": json.dumps(selection)}},
@@ -133,7 +133,8 @@ def test_verified_document_produces_revision_bound_evidence(monkeypatch):
     result = service.pipeline.invoke({"job": uuid4(), "source": source, "upload": data})
     assert stages == ["verification", "scan", "parse", "extract"]
     obligation, = result["obligations"]
-    assert obligation["potential_change"]["area"] == "reporting"
+    assert obligation["potential_change"]["area"] == "return_reconciliation"
+    assert obligation["potential_change"]["system"] == "Returns Register"
     citation = obligation["citation"]
     assert citation["document_sha256"] == hashlib.sha256(data).hexdigest()
     assert citation["quote"] == block["text"]
@@ -152,8 +153,8 @@ def test_local_model_selection_binds_to_server_text(monkeypatch, empty):
         payload = json.loads(request.content)
         assert json.loads(payload["messages"][1]["content"])[0]["index"] == 0
         selection = {"ambiguous": False, "picks": [] if empty else [
-            {"index": 0, "area": "reporting", "statement": "Submit the required reports."},
-            {"index": 0, "area": "reporting", "statement": "File a separate return."},
+            {"index": 0, "area": "return_reconciliation", "system": "Returns Register", "statement": "Submit the required reports."},
+            {"index": 0, "area": "return_reconciliation", "system": "Returns Register", "statement": "File a separate return."},
         ]}
         return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(selection)}}]})
 

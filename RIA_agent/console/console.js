@@ -35,11 +35,49 @@ function renderObligations(obligations) {
   }
 }
 
+const handoffPanel = byId("handoff");
+const handoffContent = byId("handoff-content");
 let selectionVersion = 0;
+handoffPanel.addEventListener("toggle", async () => {
+  if (!handoffPanel.open || !handoffPanel.dataset.job) return;
+  const version = selectionVersion;
+  handoffContent.textContent = "Loading handoff...";
+  try {
+    const response = await fetch(`/v1/jobs/${encodeURIComponent(handoffPanel.dataset.job)}/console-handoff`, {cache: "no-store"});
+    if (!response.ok) throw new Error("Could not load the stored handoff.");
+    const {handoff} = await response.json();
+    if (version !== selectionVersion) return;
+    handoffContent.replaceChildren();
+    if (!handoff) {
+      handoffContent.textContent = "No published handoff for this job.";
+      return;
+    }
+    for (const item of handoff.obligations) {
+      const entry = document.createElement("details");
+      append(entry, "summary", item.statement);
+      for (const [key, value] of Object.entries(item)) {
+        if (value == null || key === "statement" || key === "citations") continue;
+        append(entry, "p", `${key.replaceAll("_", " ")}: ${Array.isArray(value) ? value.join(", ") : value}`);
+      }
+      for (const citation of item.citations) append(entry, "blockquote", `Page ${citation.page}: ${citation.quote}`);
+      handoffContent.append(entry);
+    }
+    const jsonView = document.createElement("details");
+    append(jsonView, "summary", "View CMA handoff JSON");
+    append(jsonView, "pre", formatConsoleJson(handoff));
+    handoffContent.append(jsonView);
+  } catch (error) {
+    if (version === selectionVersion) handoffContent.textContent = error.message;
+  }
+});
 function clearOutput() {
   obligationsButton.hidden = true;
   obligationRows.replaceChildren();
   results.replaceChildren();
+  handoffPanel.hidden = true;
+  handoffPanel.open = false;
+  delete handoffPanel.dataset.job;
+  handoffContent.replaceChildren();
   raw.hidden = true;
   byId("raw-json").textContent = "";
   jobId.value = "";
@@ -49,6 +87,10 @@ byId("submit-job").addEventListener("input", () => {
   clearOutput();
   status.textContent = "Ready to submit this document.";
 });
+
+function formatConsoleJson(data) {
+  return JSON.stringify(data, (key, value) => /sha[-_]?256/i.test(key) ? undefined : value, 2);
+}
 
 function render(job) {
   status.textContent = job.already_processed ? "Already processed" : String(job.status).replaceAll("_", " ");
@@ -64,8 +106,10 @@ function render(job) {
       obligationsButton.hidden = false;
     }
   }
-  byId("raw-json").textContent = JSON.stringify(job, (key, value) => /sha[-_]?256/i.test(key) ? undefined : value, 2);
-  raw.hidden = false;
+  byId("raw-json").textContent = formatConsoleJson(result);
+  raw.hidden = !result;
+  handoffPanel.dataset.job = job.job_id;
+  handoffPanel.hidden = false;
 }
 
 async function run(label, path, options = {}) {
