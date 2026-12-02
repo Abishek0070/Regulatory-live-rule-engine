@@ -13,8 +13,32 @@ function append(parent, tag, value, className) {
   parent.append(element);
 }
 
+const obligationsButton = byId("open-obligations");
+const obligationRows = byId("obligation-rows");
+obligationsButton.addEventListener("click", () => byId("obligations-view").showModal());
+
+function renderObligations(obligations) {
+  for (const obligation of obligations) {
+    const row = obligationRows.insertRow();
+    const citation = obligation.citation;
+    row.insertCell().textContent = citation?.page != null ? `Page ${citation.page}` : "Unavailable";
+    const cell = row.insertCell();
+    append(cell, "p", obligation.statement);
+    if (citation?.quote) {
+      const excerpt = document.createElement("details");
+      append(excerpt, "summary", "Source excerpt");
+      append(excerpt, "p", citation.quote);
+      cell.append(excerpt);
+    }
+    row.insertCell().textContent = obligation.potential_change?.area ?? "Unavailable";
+    row.insertCell().textContent = obligation.potential_change?.system ?? "Unavailable";
+  }
+}
+
 let selectionVersion = 0;
 function clearOutput() {
+  obligationsButton.hidden = true;
+  obligationRows.replaceChildren();
   results.replaceChildren();
   raw.hidden = true;
   byId("raw-json").textContent = "";
@@ -34,37 +58,14 @@ function render(job) {
   const result = job.result;
   if (result?.document) append(results,"p",result.document.source_url,"metadata");
   if (result) {
-    append(results, "p", `Document SHA-256: ${result.sha256}`, "metadata");
     append(results, "p", `Model: ${result.model} · Obligations: ${result.obligations.length}`, "metadata");
-    if (result.obligations.length) renderObligations(result.obligations);
-  }
-  byId("raw-json").textContent = JSON.stringify(job, null, 2);
-  raw.hidden = false;
-}
-
-function renderObligations(obligations) {
-    const table = document.createElement("table");
-    const header = table.createTHead().insertRow();
-    append(header, "th", "Source");
-    append(header, "th", "Obligation");
-    append(header, "th", "Tag");
-    append(header, "th", "System");
-    const body = table.createTBody();
-    for (const obligation of obligations) {
-      const row = body.insertRow();
-      const citation = obligation.citation;
-      const paragraph = citation.quote.match(/[“"]([0-9]+[A-Z]?)\.\s/);
-      row.insertCell().textContent = `Page ${citation.page}${paragraph ? `, ¶${paragraph[1]}` : ""}`;
-      const cell = row.insertCell();
-      append(cell, "p", obligation.statement);
-      const evidence = document.createElement("details");
-      append(evidence, "summary", "Source excerpt");
-      append(evidence, "p", citation.quote);
-      cell.append(evidence);
-      row.insertCell().textContent = obligation.potential_change?.area ?? "?";
-      row.insertCell().textContent = obligation.potential_change?.system ?? "?";
+    if (result.obligations.length) {
+      renderObligations(result.obligations);
+      obligationsButton.hidden = false;
     }
-    results.append(table);
+  }
+  byId("raw-json").textContent = JSON.stringify(job, (key, value) => /sha[-_]?256/i.test(key) ? undefined : value, 2);
+  raw.hidden = false;
 }
 
 async function run(label, path, options = {}) {

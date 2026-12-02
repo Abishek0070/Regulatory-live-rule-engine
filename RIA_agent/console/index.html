@@ -41,9 +41,17 @@
       <section class="output" aria-labelledby="output-title">
         <h2 id="output-title">Job output</h2>
         <p id="status" role="status">Submit a document or look up an existing job.</p>
+        <button type="button" id="open-obligations" hidden>Obligations</button>
+        <dialog id="obligations-view" aria-labelledby="obligations-heading">
+          <form method="dialog"><h2 id="obligations-heading">Obligations</h2><button autofocus>Close</button></form>
+          <div class="table-scroll"><table aria-labelledby="obligations-heading">
+            <thead><tr><th scope="col">Source</th><th scope="col">Obligation</th><th scope="col">Tag</th><th scope="col">System</th></tr></thead>
+            <tbody id="obligation-rows"></tbody>
+          </table></div>
+        </dialog>
         <div id="results"></div>
         <details id="raw" hidden>
-          <summary>Raw JSON</summary>
+          <summary>Job JSON</summary>
           <pre id="raw-json"></pre>
         </details>
       </section>
