@@ -72,7 +72,7 @@ class Metadata(Projection):
     source_url: str
 
 
-class Citation(Projection):
+class SourceCitation(Projection):
     ref: str = Field(min_length=1)
     page: int = Field(ge=1)
     quote: str = Field(min_length=1)
@@ -80,24 +80,19 @@ class Citation(Projection):
     heading: str | None = None
 
 
-class SourceCitation(Citation):
+
     text: str
     start: int = Field(ge=0)
     end: int = Field(gt=0)
     document_sha256: Digest
 
 
-def mapping_citations(item, digest):
-    citations = []
+def validate_citations(item, digest):
     for raw in [item["citation"], *item.get("citations", [])]:
         source = SourceCitation.model_validate(raw)
         if (source.document_sha256 != digest or source.end > len(source.text)
                 or source.text[source.start:source.end] != source.quote):
             raise ValueError("Invalid citation binding")
-        citation = Citation.model_validate(source.model_dump(exclude_none=True))
-        if citation not in citations:
-            citations.append(citation)
-    return citations
 
 
 class Obligation(Projection):
@@ -110,11 +105,10 @@ class Obligation(Projection):
     deadline: TextValue = None
     semantic_classifications: TextValue = None
     regulatory_dependencies: TextValue = None
-    citations: list[Citation] = Field(min_length=1)
 
 
 class Handoff(Projection):
-    schema_version: Literal["2.0"] = "2.0"
+    schema_version: Literal["3.0"] = "3.0"
     job_id: str
     artifact_version: int = Field(ge=1)
     extraction_sha256: Digest
@@ -133,7 +127,8 @@ def project(data, job, version, audit_digest):
     seen = set()
     obligations = []
     for item in source["obligations"]:
-        fields = dict(item, citations=mapping_citations(item, source["sha256"]))
+        validate_citations(item, source["sha256"])
+        fields = dict(item)
         fields.setdefault("semantic_classifications", item.get("potential_change", {}).get("area"))
         obligation = Obligation.model_validate(fields)
         identifier = UUID(obligation.obligation_id)
@@ -144,8 +139,6 @@ def project(data, job, version, audit_digest):
     output = Handoff(job_id=str(job), artifact_version=version, extraction_sha256=audit_digest,
                      document_sha256=source["sha256"], document=source["document"], obligations=obligations)
     payload = output.model_dump()
-    for entry, obligation in zip(payload["obligations"], obligations):
-        entry["citations"] = [citation.model_dump(exclude_none=True) for citation in obligation.citations]
     return json.dumps(payload, sort_keys=True, separators=(",", ":"),
                       ensure_ascii=False, allow_nan=False).encode("utf-8")
 
