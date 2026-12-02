@@ -9,12 +9,11 @@ from urllib.parse import urlsplit
 import urllib3
 
 LIMIT = 16 * 1024 * 1024
-HOSTS = {"RBI": {"rbi.org.in","www.rbi.org.in","rbidocs.rbi.org.in"},
-         "SEBI": {"sebi.gov.in","www.sebi.gov.in"}}
 
 def target(regulator, url):
+    hosts = {h.strip().lower() for h in os.getenv(f"{regulator}_SOURCE_HOSTS", "").split(",") if h.strip()}
     u = urlsplit(url)
-    if (u.scheme != "https" or u.hostname not in HOSTS[regulator] or u.username is not None
+    if (u.scheme != "https" or u.hostname not in hosts or u.username is not None
             or u.port not in (None,443) or u.fragment or "\\" in url or any(ord(c)<33 for c in url)):
         raise ValueError("OFFICIAL_SOURCE_UNVERIFIED")
     return u

@@ -4,6 +4,8 @@ services:
     ports: ["127.0.0.1:8000:8000"]
     environment:
       PARSER_SOCKET: /ipc/parser.sock
+      RBI_SOURCE_HOSTS: ${RBI_SOURCE_HOSTS:?required}
+      SEBI_SOURCE_HOSTS: ${SEBI_SOURCE_HOSTS:?required}
       DATABASE_URL: ${DATABASE_URL:?required}
       LLM_ENDPOINT: ${LLM_ENDPOINT:?required}
       LLM_MODEL: ${LLM_MODEL:?required}

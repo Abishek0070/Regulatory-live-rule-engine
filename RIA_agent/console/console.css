@@ -50,3 +50,15 @@ summary { cursor: pointer; }
 @media (max-width: 720px) {
   .columns { grid-template-columns: minmax(0, 1fr); }
 }
+
+#obligations-view {
+  width: min(96vw, 96rem); max-height: 92vh; padding: clamp(1rem, 3vw, 3rem);
+  border: 1px solid var(--line); color: var(--ink); background: #fffef9;
+}
+#obligations-view::backdrop { background: rgb(20 30 24 / 55%); }
+#obligations-view form { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+#obligations-view form > * { margin: 0; }
+.table-scroll { overflow-x: auto; }
+.table-scroll table { min-width: 44rem; font-size: 1.08rem; line-height: 1.65; }
+.table-scroll th:nth-child(2) { width: 55%; }
+.table-scroll td { overflow-wrap: anywhere; }
