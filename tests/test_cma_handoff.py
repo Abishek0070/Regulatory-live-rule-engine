@@ -25,11 +25,8 @@ def test_projection_preserves_source_and_strips_internal_fields():
     entry = json.loads(body)["obligations"][0]
     assert entry["obligation_id"] == identifier and entry["statement"] == item["statement"]
     assert entry["semantic_classifications"] == "returns" and entry["conditions"] == ["on request"]
-    assert json.loads(body)["schema_version"] == "2.0"
-    assert entry["citations"] == [
-        {"ref": "#/texts/0", "page": 1, "quote": "File"},
-        {"ref": "#/texts/0", "page": 2, "quote": "returns.", "clause": "4(a)", "heading": "Returns"},
-    ]
+    assert json.loads(body)["schema_version"] == "3.0"
+    assert "citation" not in entry and "citations" not in entry
     assert entry["requirement_type"] is None and entry["regulatory_dependencies"] == ["Annex A"]
     citation["end"] = 2
     with pytest.raises(ValueError, match="citation binding"):

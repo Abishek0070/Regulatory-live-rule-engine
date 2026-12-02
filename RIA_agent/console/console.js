@@ -59,7 +59,7 @@ handoffPanel.addEventListener("toggle", async () => {
         if (value == null || key === "statement" || key === "citations") continue;
         append(entry, "p", `${key.replaceAll("_", " ")}: ${Array.isArray(value) ? value.join(", ") : value}`);
       }
-      for (const citation of item.citations) append(entry, "blockquote", `Page ${citation.page}: ${citation.quote}`);
+      for (const citation of item.citations ?? []) append(entry, "blockquote", `Page ${citation.page}: ${citation.quote}`);
       handoffContent.append(entry);
     }
     const jsonView = document.createElement("details");
