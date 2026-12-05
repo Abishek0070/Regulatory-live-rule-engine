@@ -31,7 +31,6 @@ function renderObligations(obligations) {
       cell.append(excerpt);
     }
     row.insertCell().textContent = obligation.potential_change?.area ?? "Unavailable";
-    row.insertCell().textContent = obligation.potential_change?.system ?? "Unavailable";
   }
 }
 
