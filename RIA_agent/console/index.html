@@ -45,17 +45,17 @@
         <dialog id="obligations-view" aria-labelledby="obligations-heading">
           <form method="dialog"><h2 id="obligations-heading">Obligations</h2><button autofocus>Close</button></form>
           <div class="table-scroll"><table aria-labelledby="obligations-heading">
-            <thead><tr><th scope="col">Source</th><th scope="col">Obligation</th><th scope="col">Tag</th><th scope="col">System</th></tr></thead>
+            <thead><tr><th scope="col">Source</th><th scope="col">Obligation</th><th scope="col">Tag</th></tr></thead>
             <tbody id="obligation-rows"></tbody>
           </table></div>
         </dialog>
         <div id="results"></div>
         <details id="raw" hidden>
-          <summary>RIA extraction</summary>
+          <summary>RIA audit record (<code>ria-artifacts</code>)</summary>
           <pre id="raw-json"></pre>
         </details>
         <details id="handoff" hidden>
-          <summary>CMA handoff</summary>
+          <summary>CMA handoff for next-agent input (<code>cma-handoffs</code>)</summary>
           <div id="handoff-content" aria-live="polite"></div>
         </details>
       </section>
