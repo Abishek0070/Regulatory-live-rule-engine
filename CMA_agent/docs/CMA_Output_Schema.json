@@ -1,0 +1,433 @@
+{
+  "$defs": {
+    "Approval": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "PENDING",
+          "title": "Status",
+          "type": "string"
+        },
+        "approved_by": {
+          "title": "Approved By",
+          "type": "null"
+        },
+        "approved_at": {
+          "title": "Approved At",
+          "type": "null"
+        }
+      },
+      "required": [
+        "status",
+        "approved_by",
+        "approved_at"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "txn.amount",
+            "txn.channel",
+            "txn.currency",
+            "customer.pan_verified"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "EQ",
+            "GTE"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "regulatory_clause": {
+          "minLength": 1,
+          "title": "Regulatory Clause",
+          "type": "string"
+        },
+        "comparison_method": {
+          "const": "DETERMINISTIC",
+          "title": "Comparison Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "regulatory_clause",
+        "comparison_method"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Gap": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "minLength": 1,
+          "title": "Operator",
+          "type": "string"
+        },
+        "existing_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Existing Value"
+        },
+        "required_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Required Value"
+        },
+        "gap_type": {
+          "minLength": 1,
+          "title": "Gap Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "existing_value",
+        "required_value",
+        "gap_type"
+      ],
+      "title": "Gap",
+      "type": "object"
+    },
+    "Outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "obligation_id": {
+          "minLength": 1,
+          "title": "Obligation Id",
+          "type": "string"
+        },
+        "classification": {
+          "enum": [
+            "FULL",
+            "PARTIAL",
+            "NEW"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "regulatory_source": {
+          "$ref": "#/$defs/Source"
+        },
+        "obligation_description": {
+          "minLength": 1,
+          "title": "Obligation Description",
+          "type": "string"
+        },
+        "matched_policies": {
+          "items": {
+            "$ref": "#/$defs/Policy"
+          },
+          "title": "Matched Policies",
+          "type": "array"
+        },
+        "existing_rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rule"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "identified_gaps": {
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "title": "Identified Gaps",
+          "type": "array"
+        },
+        "rule_requirements": {
+          "$ref": "#/$defs/Requirements"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "obligation_id",
+        "classification",
+        "regulatory_source",
+        "obligation_description",
+        "matched_policies",
+        "existing_rule",
+        "identified_gaps",
+        "rule_requirements",
+        "evidence"
+      ],
+      "title": "Outcome",
+      "type": "object"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "minLength": 1,
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "section": {
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy_id",
+        "version",
+        "section"
+      ],
+      "title": "Policy",
+      "type": "object"
+    },
+    "Processing": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "COMPLETED",
+          "title": "Status",
+          "type": "string"
+        },
+        "error": {
+          "title": "Error",
+          "type": "null"
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "title": "Processing",
+      "type": "object"
+    },
+    "Requirements": {
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "minItems": 1,
+          "title": "Conditions",
+          "type": "array"
+        },
+        "condition_logic": {
+          "enum": [
+            "AND",
+            "OR"
+          ],
+          "title": "Condition Logic",
+          "type": "string"
+        },
+        "required_action": {
+          "const": "BLOCK",
+          "title": "Required Action",
+          "type": "string"
+        },
+        "severity": {
+          "minLength": 1,
+          "title": "Severity",
+          "type": "string"
+        },
+        "effective_date": {
+          "format": "date",
+          "title": "Effective Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "conditions",
+        "condition_logic",
+        "required_action",
+        "severity",
+        "effective_date"
+      ],
+      "title": "Requirements",
+      "type": "object"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "version": {
+          "exclusiveMinimum": 0,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule_id",
+        "version"
+      ],
+      "title": "Rule",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "clause_id": {
+          "minLength": 1,
+          "title": "Clause Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "clause_id"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "message_id": {
+      "minLength": 1,
+      "title": "Message Id",
+      "type": "string"
+    },
+    "workflow_id": {
+      "minLength": 1,
+      "title": "Workflow Id",
+      "type": "string"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "correlation_id": {
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "tenant_id": {
+      "minLength": 1,
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "source_agent": {
+      "const": "CMA",
+      "title": "Source Agent",
+      "type": "string"
+    },
+    "target_agent": {
+      "const": "ORCHESTRATOR",
+      "title": "Target Agent",
+      "type": "string"
+    },
+    "message_type": {
+      "const": "CMA_RESULT",
+      "title": "Message Type",
+      "type": "string"
+    },
+    "processing": {
+      "$ref": "#/$defs/Processing"
+    },
+    "obligations": {
+      "items": {
+        "$ref": "#/$defs/Outcome"
+      },
+      "minItems": 1,
+      "title": "Obligations",
+      "type": "array"
+    },
+    "approval": {
+      "$ref": "#/$defs/Approval"
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_id",
+    "workflow_id",
+    "task_id",
+    "correlation_id",
+    "tenant_id",
+    "source_agent",
+    "target_agent",
+    "message_type",
+    "processing",
+    "obligations",
+    "approval"
+  ],
+  "title": "CMAResult",
+  "type": "object"
+}

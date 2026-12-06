@@ -1,0 +1,353 @@
+{
+  "artifact_version": 1,
+  "document": {
+    "regulator": "SEBI",
+    "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/1331271798907.pdf"
+  },
+  "job_id": "ebc3ab4d-5e44-4aaa-b486-7422a3ae8bfc",
+  "obligations": [
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "80510f6c-c94b-5656-975a-3bb3413c6e0b",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "issue_management",
+      "statement": "Merchant bankers to an issue shall provide the company name, type of issue, issue opening date, issue closing date, price or price band, bid lot, other relevant details, and a soft copy of the prospectus or abridged prospectus to the stock exchanges at least two days before the opening of the public issue."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "d1782735-5b3c-5826-9f2b-2fcd48606b78",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "issue_management",
+      "statement": "Stock exchanges shall ensure that the details furnished by the merchant banker are duly filled in the ASBA form for a specific public issue before making the form available on their websites."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "1fc3f925-fb51-5648-8433-992b6491284d",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "issue_management",
+      "statement": "Stock exchanges shall ensure that the ASBA form for a specific public issue is made available on their websites at least one day before the opening of the public issue."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "d0bf434c-872b-5844-af65-76a01470c5f6",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "issue_management",
+      "statement": "Stock exchanges shall ensure that a unique application number is generated for every ASBA form downloaded and printed from their websites."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "2695db40-67ce-5475-9de6-a85b3fed7ba6",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "issue_management",
+      "statement": "Stock exchanges shall ensure that investors have online access to the soft copy of the abridged prospectus or prospectus of the public issue."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "51b973ae-cfb3-5575-9b4d-0a6e346c30dc",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "issue_management",
+      "statement": "Stock exchanges shall ensure that investors can take a print of a bid revision form for revisions of bids."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "8ceb4027-250e-557a-aea1-07ffc960a7e3",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "issue_management",
+      "statement": "Merchant bankers and SCSBs shall provide a hyperlink to BSE or NSE websites for the ASBA facility on their websites."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "6efe8ded-7be4-54f7-b27e-6dd3dd1ce5c2",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "regulatory_compliance",
+      "statement": "All intermediaries shall\n\ncomply with the instructions contained in the circular regarding the ASBA facility in public issues."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "7aad6268-40f6-508b-81b4-da28d9fdd4fe",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_pricing_validation",
+      "statement": "The price per share in the bid must be entered in figures and must be in multiples of Re. 1/- only."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "59ef416c-7a1c-5be6-bd9c-9fba516668a5",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "fund_blocking_calculation",
+      "statement": "The amount to be blocked for a bid must equal the highest amount of the bid options, calculated as the number of equity shares bid for multiplied by the price per share."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "64c2b0a1-3388-5375-9470-5243fd71fb6e",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "fund_blocking_calculation",
+      "statement": "For bids at the cut-off price, the amount to be blocked shall be the number of shares bid multiplied by the cap price."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "2a37cd19-d9f0-5fb2-aaa5-02c50bc63901",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bidder_eligibility_verification",
+      "statement": "The ASBA bidder must undertake that they have read the instructions in the Bid cum Application Form and Red Herring Prospectus and are an eligible ASBA bidder as per the SEBI (Issue of Capital and Disclosure Requirement) Regulation, 2009."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "b90e6604-741d-5f12-86a5-a357c9ec7ab3",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "fund_blocking_authorization",
+      "statement": "The bidder must authorize the SCSB to perform all necessary acts to make an application, including uploading the bid, blocking the specified amount in the bank account, unblocking funds, and transferring funds to the Issuer's account upon instructions from the Registrar after finalization of the basis of allotment."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "dcc717dc-4ddd-574b-9bf8-cb7590127aa5",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "fund_transfer_authorization",
+      "statement": "The bidder must authorize the Registrar to the Issue to issue instructions to the SCSB to unblock funds in the specified bank account upon finalization of the basis of allotment and to transfer the requisite money to the Issuer's account."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "b45b32aa-5241-5e1d-bc54-f9720cc6c5b8",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "insufficient_funds_rejection",
+      "statement": "If the amount available in the specified bank account is insufficient, the SCSB shall reject the application."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "4b90b8f6-f3be-5846-980b-f8dccff63420",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_rejection_for_invalid_details",
+      "statement": "If the DP ID, Beneficiary, or PAN furnished is incorrect, incomplete, or does not match depository records, the bid shall be rejected, and the Issuer, BRLMs, or SCSB shall not be liable for any losses."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "c298d984-b6de-5fcf-8aa0-80da8bc9225a",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_revision_authorization",
+      "statement": "For bids at the cut-off price, the bidder must authorize the SCSB to make relevant revisions to the bid in the event of an upward price revision."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "58df0cf9-6c05-53ee-a3ab-5131037ca5f6",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_registration_confirmation",
+      "statement": "Bidders must ensure they obtain a Transaction Registration Slip or Order number from the SCSB confirming the upload of their bid, as only bids registered on the electronic bidding system will be considered for allocation."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "8b6a321b-ffdd-5469-b25a-a32491f5bb1f",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_limit_enforcement",
+      "statement": "Non-Institutional Investors must submit a bid for a number of equity shares such that the bid amount exceeds Rs. 100,000."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "36130b8f-29d6-59f8-9f88-21ebda53d5f8",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_limit_enforcement",
+      "statement": "Retail Individual Investors must submit a bid for a number of equity shares such that the bid amount does not exceed Rs. 100,000."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "f569c0fb-12fd-5f0b-8379-b4ceeaf37707",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_lot_size_enforcement",
+      "statement": "Bids must be made in lots of 16 equity shares in multiples of 16 equity shares."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "973cadd7-7bf7-5e6c-88eb-0592e1317aa0",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "payment_terms_enforcement",
+      "statement": "The full bid amount must be paid on bidding for all investor categories."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "0b1b4a52-032d-5104-9870-ef721bdaf141",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "issue_allocation_rules",
+      "statement": "The issue shall be conducted through a 100% book building process wherein at least 60% of the net issue is available for allocation on a proportionate basis to QIBs, with up to 30% of the QIB portion allocable to anchor investors on a discretionary basis, not less than 10% of the net issue available for allocation on a proportionate basis to non-institutional bidders, and not less than 30% of the net issue available for allocation on a proportionate basis to retail individual bidders, subject to valid bids being received at or above the issue price."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "dc6a7bb3-18bb-57a4-a3b5-d010b43d5083",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "application_validation",
+      "statement": "Investors must ensure their demat accounts are active and not frozen or suspended, and applications shall be rejected if the DP-ID, beneficiary account, and PAN provided in the form are incomplete, incorrect, or do not match with the depository records of NSDL or CDSL."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "8db76354-86d3-5b60-b03e-ab6096412beb",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "application_validation",
+      "statement": "Applications shall be rejected if the PAN is not provided in the form or does not match with the depository records of NSDL or CDSL."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "14feab64-c773-525b-8374-bbb004e22c62",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_pricing_rules",
+      "statement": "Retail individual investors and eligible employees applying for a maximum bid not exceeding Rs. 100,000 may bid at the cut-off price, while bidding at the cut-off price is prohibited for QIB and non-institutional investors, and such bids shall be rejected."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "08875409-cc04-564b-81b0-865f459296d2",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_pricing_rules",
+      "statement": "Each bid cum application form must allow the bidder to choose up to three optional prices within the price band and specify the number of equity shares bid for in each option, with the highest amount of the three options blocked in the specified account, and for bids at cut-off, the amount blocked shall be at the top end of the price band."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "56e0b3e9-a53d-58b2-85f6-3566408a186b",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "application_validation",
+      "statement": "Investors must provide the account number from which the bid amount is authorized to be blocked, the bid amount, and the bank and branch name, and applications shall be rejected if there is insufficient balance in the account mentioned."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "e9ac8218-0d34-5832-a870-8d1d26581c5c",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_revision_process",
+      "statement": "Bidders who wish to revise their bid must use the bid revision form in terms of the red herring prospectus, provide details of the original bid and the revised bid in the form, and if additional bid amount is due based on the revision, the SCSB will block the additional amount at the time of revision."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "7eadcab1-d13d-59c7-933b-e11fd43a400b",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_revision_process",
+      "statement": "If the revised bid amount is less than the bid amount blocked based on the original bid, the balance will be unblocked after the allotment is made."
+    },
+    {
+      "conditions": null,
+      "deadline": null,
+      "exceptions": null,
+      "obligation_id": "5f46c25b-02af-5a29-9b57-d436cfa943c9",
+      "regulatory_dependencies": null,
+      "requirement_type": null,
+      "responsible_entities": null,
+      "semantic_classifications": "bid_registration",
+      "statement": "Only bids registered on the electronic bidding system will be considered for allocation, and investors must ensure they receive a transaction registration slip or order number confirming the upload of their bid from the SCSB."
+    }
+  ],
+  "schema_version": "3.0",
+  "validation_status": "validated"
+}

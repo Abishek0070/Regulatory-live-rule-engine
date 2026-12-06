@@ -1,0 +1,15 @@
+﻿import {useState} from 'react'
+import {motion,useReducedMotion} from 'framer-motion'
+import {NavLink,Outlet,useLocation} from 'react-router-dom'
+import {LayoutDashboard,Inbox,History,ClipboardCheck,ListTree,Activity,PanelLeftClose,PanelLeftOpen,Sun,Moon,Building2,ChevronRight,FlaskConical,ShieldCheck,Menu,X} from 'lucide-react'
+import {Mark} from '../components/ui'
+import {useData,type Summary} from '../services/api'
+const links=[['Overview','/',LayoutDashboard],['Compliance Mapping','/mapping',Inbox],['Mapping History','/history',History],['Human Review','/review',ClipboardCheck],['Audit Trail','/audit',ListTree],['Agent Status','/status',Activity]] as const
+export default function Shell(){const [collapsed,set]=useState(false),[mobile,show]=useState(false),[dark,theme]=useState(document.documentElement.dataset.theme==='dark');const path=useLocation().pathname;const reduced=useReducedMotion();const health=useData<Record<string,string>>('/status',30000);const summary=useData<Summary>('/overview',30000)
+return <div className={'shell '+(collapsed?'compact ':'')+(mobile?'mobile-open':'')}>
+{mobile&&<button className="scrim" aria-label="Close navigation" onClick={()=>show(false)}/>}
+<aside><div className="brand"><Mark/><div><strong>PRISM</strong><small>Clarity in Every Clause</small></div><button className="mobclose" onClick={()=>show(false)} aria-label="Close menu"><X/></button></div>
+<div className="navgroup">Workspace</div><nav>{links.map(([name,to,Icon],i)=><div key={to}>{i===4&&<div className="navgroup">Observability</div>}<NavLink end={to==='/'} to={to} title={name} onClick={()=>show(false)}><Icon size={21}/><span>{name}</span></NavLink></div>)}</nav>
+<div className="sidefoot"><div className="agentid"><ShieldCheck/><div><b>{summary.data?.tenant||'Workspace'}</b><small>{health.data?.FastAPI==='Operational'?'CMA online':'Checking service'}</small></div></div><button onClick={()=>set(!collapsed)}>{collapsed?<PanelLeftOpen/>:<PanelLeftClose/>}<span>Collapse sidebar</span></button></div></aside>
+<div className="main"><header><button className="hamb" aria-label="Open navigation" onClick={()=>show(true)}><Menu/></button><span className="crumb">Workspace <ChevronRight size={13}/> <b>{links.find(l=>l[1]===path)?.[0]||(path==='/developer'?'Developer tools':'Mapping report')}</b></span><div className="topright"><span className="availability" title="CMA FastAPI availability"><i/>{health.data?.FastAPI==='Operational'?'Agent online':'Checking agent'}</span><span className="demo"><FlaskConical size={13}/>Local demo</span><span className="tenant"><Building2 size={15}/>{summary.data?.tenant||'Workspace'}</span><button aria-label="Toggle theme" onClick={()=>{const next=dark?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('prism-theme',next);theme(!dark)}}>{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header><main><motion.div key={path} initial={reduced?false:{opacity:.6,y:3}} animate={{opacity:1,y:0}} transition={{duration:.15}}><Outlet/></motion.div></main><footer>PRISM <span>Agent 02 | Compliance Mapping Agent</span></footer></div></div>}
+

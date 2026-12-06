@@ -1,0 +1,3545 @@
+{
+  "reason": "One or more obligations require human review",
+  "status": "REVIEW",
+  "task_id": "af2a7abc-cab9-4d00-af53-7cb6dae65050",
+  "approval": {
+    "status": "PENDING",
+    "approved_at": null,
+    "approved_by": null
+  },
+  "tenant_id": "BANK-001",
+  "message_id": "3ddd89d1-67c5-4728-9e0c-edb6e6f3f2aa",
+  "processing": {
+    "error": null,
+    "status": "REVIEW_REQUIRED"
+  },
+  "obligations": [
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "c9bb9731-49ec-5a84-a05b-d37e9e7ebd29",
+      "classification": "HUMAN_REVIEW",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [
+        {
+          "gap_type": "INSUFFICIENT_EVIDENCE",
+          "description": "Comparison eligibility is being checked"
+        }
+      ],
+      "source_evidence": {
+        "end": 1437,
+        "ref": "#/texts/6",
+        "bbox": {
+          "b": 841.9199829101562,
+          "l": 0.0,
+          "r": 595.3200073242188,
+          "t": 0.0,
+          "coord_origin": "TOPLEFT"
+        },
+        "kind": "page_markdown",
+        "page": 1,
+        "text": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+        "quote": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+        "start": 0,
+        "heading": null,
+        "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+      },
+      "matched_controls": [],
+      "matched_policies": [],
+      "requirement_type": "EXECUTABLE_RULE",
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "NOT_VERIFIED",
+      "rea_compatibility": {
+        "reason": "Normalized executable requirement exceeds the provisional T06 fields, operators, action or logic",
+        "dsl_status": "UNSUPPORTED",
+        "rule_needed": "YES",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "RBI",
+        "claimed_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49",
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-ORIG-SECURITISATION-SOURCE 1 ACTIVE 2020-01-01\nFictional SPE contract procedures\nFICTIONAL BANK DEVELOPMENT SPE agreement procedure. The originator requires the SPE to arrange registrar and depository servicing. The agreement does not establish a minimum-ticket validation term. This is not a regulator mandate.",
+          "source_key": {
+            "document_id": "DEV-ORIG-SECURITISATION-SOURCE",
+            "effective_date": "2020-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-ORIG-SECURITIES-SOURCE 1 ACTIVE 2020-01-01\nFictional securities procedures\nFICTIONAL BANK DEVELOPMENT POLICY COLLECTION. Operational capabilities: ASBA form website publication; Online prospectus access; Unique ASBA form numbering; Bid amount validation; Public issue information reporting; Investor PAN matching. These are not SEBI requirements or real bank assertions.",
+          "source_key": {
+            "document_id": "DEV-ORIG-SECURITIES-SOURCE",
+            "effective_date": "2020-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CIRC-1 1 ACTIVE 2026-01-01\nSynthetic CASH safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "document_id": "SYN-CIRC-1",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 AMORTISED\nAmortised-value transfer exception\nFictional bank development procedure for amortised-value transfer exception. The bank records note.amortised_value.allowed for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "AMORTISED",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 DEMAT\nDematerialised note handling\nFictional bank development procedure for dematerialised note handling. The bank records note.dematerialised for operation ISSUE_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "DEMAT",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 TICKET\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "TICKET",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 REPORT\nSecuritisation reporting\nFictional bank development procedure for securitisation reporting. The bank records securitisation.report_submitted for operation REPORT_SECURITISATION; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "REPORT",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 SPE\nSPE operational arrangements\nFictional bank development procedure for spe operational arrangements. The bank records spe.arrangements.documented for operation DOCUMENT_SPE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "SPE",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL 1.0 1\nAmortised-value transfer exception\nFictional bank development procedure for amortised-value transfer exception. The bank records note.amortised_value.allowed for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-DEMAT-POL 1.0 1\nDematerialised note handling\nFictional bank development procedure for dematerialised note handling. The bank records note.dematerialised for operation ISSUE_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-DEMAT-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-POL 1.0 1\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-TICKET-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-REPORT-POL 1.0 1\nSecuritisation reporting\nFictional bank development procedure for securitisation reporting. The bank records securitisation.report_submitted for operation REPORT_SECURITISATION; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-REPORT-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-RETENTION-POL 1.0 1\nOriginator risk retention\nFictional bank development procedure for originator risk retention. The bank records originator.risk_retained for operation MANAGE_RISK_RETENTION; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-RETENTION-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL 1 DEV-C1SEBI-SECURITISATION-AMORTISED-POL\nMANUAL\nFictional operational control for amortised-value transfer exception.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-DEMAT-CTRL 1 DEV-C1SEBI-SECURITISATION-DEMAT-POL\nMANUAL\nFictional operational control for dematerialised note handling.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-DEMAT-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-DEMAT-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-ORIG-SEC-PAN-CHECK-CTRL 1 DEV-ORIG-SEC-PAN-CHECK-POL\nMANUAL\nFictional BANK-001 securities procedure for investor pan matching. The operational control performs VERIFY_INVESTOR_PAN with action VERIFY. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-PAN-CHECK-POL",
+            "control_id": "DEV-ORIG-SEC-PAN-CHECK-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-ORIG-SEC-BID-AMOUNT-CTRL 1 DEV-ORIG-SEC-BID-AMOUNT-POL\nMANUAL\nFictional BANK-001 securities procedure for bid amount validation. The operational control performs VALIDATE_BID_AMOUNT with action VALIDATE. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-BID-AMOUNT-POL",
+            "control_id": "DEV-ORIG-SEC-BID-AMOUNT-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-PAYMENTS-02-CTRL 1 DEV-CMA-PAYMENTS-02-POL\nMANUAL\nFictional operational control: review transfer authorization.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-PAYMENTS-02-POL",
+            "control_id": "DEV-CMA-PAYMENTS-02-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-CASH-2 1 POL-CASH-2 SYN-CIRC-1 2 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-2",
+            "clause_id": "2",
+            "policy_id": "POL-CASH-2",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-CASH-1 1 POL-CASH-1 SYN-CIRC-1 1 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nProtect unverified transfers\nUnverified CASH transfers from INR 100000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-1",
+            "clause_id": "1",
+            "policy_id": "POL-CASH-1",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-CASH-3 1 POL-CASH-3 SYN-CIRC-1 3 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nProtect unverified transfers\nUnverified CASH transfers from INR 300000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-3",
+            "clause_id": "3",
+            "policy_id": "POL-CASH-3",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-CASH-4 1 POL-CASH-4 SYN-CIRC-1 4 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-NEFT-2 1 POL-NEFT-2 SYN-CIRC-3 2 HISTORICAL 2026-01-01 2027-01-01\nNEFT tier 2\nSynthetic requirement: block unverified NEFT transfers at or above INR 100000.\nProtect unverified transfers\nUnverified NEFT transfers from INR 200000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-NEFT-2",
+            "clause_id": "2",
+            "policy_id": "POL-NEFT-2",
+            "document_id": "SYN-CIRC-3",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-2 SYN-CIRC-1 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-2"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-1-3 SYN-CIRC-1 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-1-1 SYN-CIRC-1 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CARD-PROPOSED-1 SYN-CARD-PROPOSED 1\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CARD-PROPOSED",
+            "obligation_id": "SYN-CARD-PROPOSED-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "IG-SEC-BID-AMOUNT-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-ORIG-SEC-BID-AMOUNT-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2020-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "IG-SEC-BID-AMOUNT-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-ORIG-SEC-BID-AMOUNT-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2020-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-CONTROL-COV 2026-01-01\n{\"action\": \"ALLOW\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-AMORTISED-CONTROL-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.amortised_value.allowed\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV 2026-01-01\n{\"action\": \"ALLOW\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.amortised_value.allowed\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [
+        "UNSUPPORTED_NORMALIZATION",
+        "EXECUTABLE_PROOF_UNAVAILABLE"
+      ],
+      "comparison_eligible": false,
+      "comparison_evidence": [],
+      "human_review_reason": "Comparison eligibility is being checked",
+      "comparison_attempted": false,
+      "comparison_completed": false,
+      "human_review_required": true,
+      "normalized_requirement": {
+        "deadline": null,
+        "clause_id": "Para 26",
+        "regulator": "RBI",
+        "conditions": [],
+        "exceptions": [],
+        "parameters": [],
+        "change_type": null,
+        "applicability": "securitisation notes under these Directions",
+        "obligation_id": "c9bb9731-49ec-5a84-a05b-d37e9e7ebd29",
+        "action_excerpt": "The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form.",
+        "effective_date": "2027-04-01",
+        "condition_logic": null,
+        "duty_categories": [
+          "PROCEDURE"
+        ],
+        "required_action": "Ensure the issuance, holding, and subsequent transfer of securitisation notes are in a dematerialised form.",
+        "source_evidence": {
+          "end": 1437,
+          "ref": "#/texts/6",
+          "bbox": {
+            "b": 841.9199829101562,
+            "l": 0.0,
+            "r": 595.3200073242188,
+            "t": 0.0,
+            "coord_origin": "TOPLEFT"
+          },
+          "kind": "page_markdown",
+          "page": 1,
+          "text": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+          "quote": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+          "start": 0,
+          "heading": null,
+          "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+        },
+        "affected_systems": [],
+        "requirement_type": "EXECUTABLE_RULE",
+        "affected_entities": [],
+        "regulatory_domain": "securitisation",
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF",
+        "original_statement": "The issuance, holding, and subsequent transfer of securitisation notes must be in dematerialised form.",
+        "affected_operations": [
+          "issuance",
+          "holding",
+          "transfer"
+        ],
+        "external_references": [
+          "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976"
+        ],
+        "related_obligations": [
+          "9f48ee0f-a1c9-53bc-9993-f5504f4386c0",
+          "77c370de-0006-5b1b-af5e-aad75dfa0dfd",
+          "9191b9d3-7d97-55ae-8881-7d93d6464305",
+          "701b2892-f396-5c57-883c-f08abf560893",
+          "93d51c6d-f2bd-513f-8c9d-f1f68b0f09f7"
+        ],
+        "normalization_status": "COMPLETE",
+        "unsupported_concepts": [],
+        "extraction_confidence": "HIGH"
+      },
+      "obligation_description": "The issuance, holding, and subsequent transfer of securitisation notes must be in dematerialised form.",
+      "retrieval_completeness": {
+        "reason": "Structured coverage inventory is incomplete",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "SYNTHETIC_DEVELOPMENT_ONLY:DEV-CMA-ORIGINAL-RIA:1.0:securitisation",
+        "candidate_count": 35,
+        "regulatory_domain": "securitisation",
+        "completeness_status": "PARTIAL",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 152,
+        "structured_inventory_status": "INCOMPLETE"
+      },
+      "routing_recommendation": "OWNER_REVIEW",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    },
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "9f48ee0f-a1c9-53bc-9993-f5504f4386c0",
+      "classification": "HUMAN_REVIEW",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [
+        {
+          "gap_type": "INSUFFICIENT_EVIDENCE",
+          "description": "Structured response failed source grounding"
+        }
+      ],
+      "source_evidence": {
+        "end": 1437,
+        "ref": "#/texts/6",
+        "bbox": {
+          "b": 841.9199829101562,
+          "l": 0.0,
+          "r": 595.3200073242188,
+          "t": 0.0,
+          "coord_origin": "TOPLEFT"
+        },
+        "kind": "page_markdown",
+        "page": 1,
+        "text": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+        "quote": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+        "start": 0,
+        "heading": null,
+        "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+      },
+      "matched_controls": [],
+      "matched_policies": [],
+      "requirement_type": null,
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "NOT_VERIFIED",
+      "rea_compatibility": {
+        "reason": "Policy or procedural coverage does not itself establish a need for an executable rule",
+        "dsl_status": "NOT_APPLICABLE",
+        "rule_needed": "NOT_ESTABLISHED",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "RBI",
+        "claimed_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49",
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-ORIG-SECURITISATION-SOURCE 1 ACTIVE 2020-01-01\nFictional SPE contract procedures\nFICTIONAL BANK DEVELOPMENT SPE agreement procedure. The originator requires the SPE to arrange registrar and depository servicing. The agreement does not establish a minimum-ticket validation term. This is not a regulator mandate.",
+          "source_key": {
+            "document_id": "DEV-ORIG-SECURITISATION-SOURCE",
+            "effective_date": "2020-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1 1 ACTIVE 2026-01-01\nSynthetic CASH safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "document_id": "SYN-CIRC-1",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CARD-PROPOSED 1 ACTIVE 2027-01-01\nSynthetic CARD product safeguards\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "document_id": "SYN-CARD-PROPOSED",
+            "effective_date": "2027-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 TICKET\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "TICKET",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-1 1 3\nTier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1 1 2\nTier 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-1 1 4\nTier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CIRC-1 1 1\nTier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CIRC-1",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-POL 1.0 1\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-TICKET-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "POL-CASH-3 1.0 3\nTransaction safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "policy_id": "POL-CASH-3",
+            "policy_version": "1.0",
+            "policy_section_id": "3"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL 1.0 1\nAmortised-value transfer exception\nFictional bank development procedure for amortised-value transfer exception. The bank records note.amortised_value.allowed for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "POL-CASH-2 1.0 2\nTransaction safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "policy_id": "POL-CASH-2",
+            "policy_version": "1.0",
+            "policy_section_id": "2"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-DEMAT-POL 1.0 1\nDematerialised note handling\nFictional bank development procedure for dematerialised note handling. The bank records note.dematerialised for operation ISSUE_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-DEMAT-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-CTRL 1 DEV-C1SEBI-SECURITISATION-TICKET-POL\nMANUAL\nFictional operational control for minimum note ticket check.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-TICKET-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-TICKET-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL 1 DEV-C1SEBI-SECURITISATION-AMORTISED-POL\nMANUAL\nFictional operational control for amortised-value transfer exception.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-ORIG-SPE-ARRANGEMENTS-CTRL 1 DEV-ORIG-SPE-ARRANGEMENTS-POL\nMANUAL\nFICTIONAL BANK DEVELOPMENT SPE agreement procedure. The originator requires the SPE to arrange registrar and depository servicing. The agreement does not establish a minimum-ticket validation term. This is not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SPE-ARRANGEMENTS-POL",
+            "control_id": "DEV-ORIG-SPE-ARRANGEMENTS-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-DEMAT-CTRL 1 DEV-C1SEBI-SECURITISATION-DEMAT-POL\nMANUAL\nFictional operational control for dematerialised note handling.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-DEMAT-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-DEMAT-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-ORIG-SEC-BID-AMOUNT-CTRL 1 DEV-ORIG-SEC-BID-AMOUNT-POL\nMANUAL\nFictional BANK-001 securities procedure for bid amount validation. The operational control performs VALIDATE_BID_AMOUNT with action VALIDATE. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-BID-AMOUNT-POL",
+            "control_id": "DEV-ORIG-SEC-BID-AMOUNT-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-CASH-3 2 POL-CASH-3 SYN-CIRC-1 3 ACTIVE 2027-01-01\nCASH tier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nProtect unverified transfers\nUnverified CASH transfers from INR 150000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-3",
+            "clause_id": "3",
+            "policy_id": "POL-CASH-3",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-CASH-2 1 POL-CASH-2 SYN-CIRC-1 2 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-2",
+            "clause_id": "2",
+            "policy_id": "POL-CASH-2",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-CASH-3 1 POL-CASH-3 SYN-CIRC-1 3 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nProtect unverified transfers\nUnverified CASH transfers from INR 300000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-3",
+            "clause_id": "3",
+            "policy_id": "POL-CASH-3",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-CASH-2 2 POL-CASH-2 SYN-CIRC-1 2 ACTIVE 2027-01-01\nCASH tier 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nProtect unverified transfers\nUnverified CASH transfers from INR 100000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-2",
+            "clause_id": "2",
+            "policy_id": "POL-CASH-2",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-CASH-1 1 POL-CASH-1 SYN-CIRC-1 1 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nProtect unverified transfers\nUnverified CASH transfers from INR 100000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-1",
+            "clause_id": "1",
+            "policy_id": "POL-CASH-1",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-3 SYN-CIRC-1 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-1-2 SYN-CIRC-1 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-2"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-1-1 SYN-CIRC-1 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CARD-PROPOSED-1 SYN-CARD-PROPOSED 1\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CARD-PROPOSED",
+            "obligation_id": "SYN-CARD-PROPOSED-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-CONTROL-COV 2026-01-01\n{\"action\": \"CHECK\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-TICKET-CONTROL-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.ticket_size.valid\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-TICKET-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-POLICY-COV 2026-01-01\n{\"action\": \"CHECK\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-TICKET-POLICY-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.ticket_size.valid\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY_REQUIREMENT\", \"scope",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-TICKET-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "IG-SEC-BID-AMOUNT-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-ORIG-SEC-BID-AMOUNT-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2020-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV 2026-01-01\n{\"action\": \"ALLOW\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.amortised_value.allowed\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-CONTROL-COV 2026-01-01\n{\"action\": \"ALLOW\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-AMORTISED-CONTROL-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.amortised_value.allowed\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [
+        "NORMALIZATION_UNAVAILABLE",
+        "NORMALIZATION_GROUNDING_INVALID",
+        "UNSUPPORTED_NORMALIZATION"
+      ],
+      "comparison_eligible": false,
+      "comparison_evidence": [],
+      "human_review_reason": "Structured response failed source grounding",
+      "comparison_attempted": false,
+      "comparison_completed": false,
+      "human_review_required": true,
+      "normalized_requirement": null,
+      "obligation_description": "The minimum ticket size for securitisation notes shall be ₹1 Crore at the time of issuance and at any subsequent transfers.",
+      "retrieval_completeness": {
+        "reason": "Structured coverage inventory is incomplete",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "BANKING_REPOSITORY_UNPROVEN",
+        "candidate_count": 35,
+        "regulatory_domain": null,
+        "completeness_status": "PARTIAL",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 152,
+        "structured_inventory_status": "INCOMPLETE"
+      },
+      "routing_recommendation": "OWNER_REVIEW",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    },
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "93d51c6d-f2bd-513f-8c9d-f1f68b0f09f7",
+      "classification": "PARTIAL",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [
+        {
+          "concept": "spe.arrangements.minimum_ticket_compliance",
+          "existing": null,
+          "gap_type": "MISSING_CONDITION",
+          "required": {
+            "unit": null,
+            "value": true,
+            "concept": "spe.arrangements.minimum_ticket_compliance",
+            "currency": null,
+            "operator": "EQ"
+          }
+        }
+      ],
+      "source_evidence": {
+        "end": 1437,
+        "ref": "#/texts/6",
+        "bbox": {
+          "b": 841.9199829101562,
+          "l": 0.0,
+          "r": 595.3200073242188,
+          "t": 0.0,
+          "coord_origin": "TOPLEFT"
+        },
+        "kind": "page_markdown",
+        "page": 1,
+        "text": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+        "quote": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+        "start": 0,
+        "heading": null,
+        "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+      },
+      "matched_controls": [
+        {
+          "source_id": "DEV-ORIG-SPE-ARRANGEMENTS-CTRL",
+          "coverage_id": "DEV-ORIG-SPE-ARRANGEMENTS-CONTROL-COV",
+          "source_version": "1"
+        }
+      ],
+      "matched_policies": [],
+      "requirement_type": "CONTRACTUAL_CONTROL",
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "PARTIALLY_COVERED",
+      "rea_compatibility": {
+        "reason": "Policy or procedural coverage does not itself establish a need for an executable rule",
+        "dsl_status": "NOT_APPLICABLE",
+        "rule_needed": "NOT_ESTABLISHED",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "RBI",
+        "claimed_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49",
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-ORIG-SECURITISATION-SOURCE 1 ACTIVE 2020-01-01\nFictional SPE contract procedures\nFICTIONAL BANK DEVELOPMENT SPE agreement procedure. The originator requires the SPE to arrange registrar and depository servicing. The agreement does not establish a minimum-ticket validation term. This is not a regulator mandate.",
+          "source_key": {
+            "document_id": "DEV-ORIG-SECURITISATION-SOURCE",
+            "effective_date": "2020-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-ORIG-SECURITIES-SOURCE 1 ACTIVE 2020-01-01\nFictional securities procedures\nFICTIONAL BANK DEVELOPMENT POLICY COLLECTION. Operational capabilities: ASBA form website publication; Online prospectus access; Unique ASBA form numbering; Bid amount validation; Public issue information reporting; Investor PAN matching. These are not SEBI requirements or real bank assertions.",
+          "source_key": {
+            "document_id": "DEV-ORIG-SECURITIES-SOURCE",
+            "effective_date": "2020-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-KYC-SOURCE 1 ACTIVE 2026-01-01\nFictional KYC policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Investor identification. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-KYC-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-ORIG-SECURITISATION-SOURCE 1 ARRANGEMENTS\nSPE agreement arrangements\nFICTIONAL BANK DEVELOPMENT SPE agreement procedure. The originator requires the SPE to arrange registrar and depository servicing. The agreement does not establish a minimum-ticket validation term. This is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "ARRANGEMENTS",
+            "document_id": "DEV-ORIG-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 SPE\nSPE operational arrangements\nFictional bank development procedure for spe operational arrangements. The bank records spe.arrangements.documented for operation DOCUMENT_SPE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "SPE",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 TICKET\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "TICKET",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 PAN-MATCH\nInvestor PAN and depository matching\nFictional bank development procedure for investor pan and depository matching. The bank records investor.pan.matched for operation VALIDATE_INVESTOR; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "PAN-MATCH",
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 RETENTION\nOriginator risk retention\nFictional bank development procedure for originator risk retention. The bank records originator.risk_retained for operation MANAGE_RISK_RETENTION; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "RETENTION",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-ORIG-SPE-ARRANGEMENTS-POL 1.0 1\nSPE arrangements\nFICTIONAL BANK DEVELOPMENT SPE agreement procedure. The originator requires the SPE to arrange registrar and depository servicing. The agreement does not establish a minimum-ticket validation term. This is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-ORIG-SPE-ARRANGEMENTS-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SPE-POL 1.0 1\nSPE operational arrangements\nFictional bank development procedure for spe operational arrangements. The bank records spe.arrangements.documented for operation DOCUMENT_SPE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-SPE-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-POL 1.0 1\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-TICKET-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITIES-PAN-MATCH-POL 1.0 1\nInvestor PAN and depository matching\nFictional bank development procedure for investor pan and depository matching. The bank records investor.pan.matched for operation VALIDATE_INVESTOR; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITIES-PAN-MATCH-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-RETENTION-POL 1.0 1\nOriginator risk retention\nFictional bank development procedure for originator risk retention. The bank records originator.risk_retained for operation MANAGE_RISK_RETENTION; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-RETENTION-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-ORIG-SPE-ARRANGEMENTS-CTRL 1 DEV-ORIG-SPE-ARRANGEMENTS-POL\nMANUAL\nFICTIONAL BANK DEVELOPMENT SPE agreement procedure. The originator requires the SPE to arrange registrar and depository servicing. The agreement does not establish a minimum-ticket validation term. This is not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SPE-ARRANGEMENTS-POL",
+            "control_id": "DEV-ORIG-SPE-ARRANGEMENTS-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-ORIG-SEC-PAN-CHECK-CTRL 1 DEV-ORIG-SEC-PAN-CHECK-POL\nMANUAL\nFictional BANK-001 securities procedure for investor pan matching. The operational control performs VERIFY_INVESTOR_PAN with action VERIFY. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-PAN-CHECK-POL",
+            "control_id": "DEV-ORIG-SEC-PAN-CHECK-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SPE-CTRL 1 DEV-C1SEBI-SECURITISATION-SPE-POL\nMANUAL\nFictional operational control for spe operational arrangements.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-SPE-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-SPE-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-ORIG-SEC-BID-AMOUNT-CTRL 1 DEV-ORIG-SEC-BID-AMOUNT-POL\nMANUAL\nFictional BANK-001 securities procedure for bid amount validation. The operational control performs VALIDATE_BID_AMOUNT with action VALIDATE. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-BID-AMOUNT-POL",
+            "control_id": "DEV-ORIG-SEC-BID-AMOUNT-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-SECURITIES-02-CTRL 1 DEV-CMA-SECURITIES-02-POL\nMANUAL\nFictional operational control: review bid validation.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-02-POL",
+            "control_id": "DEV-CMA-SECURITIES-02-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-UPI-4 2 POL-UPI-4 SYN-CIRC-2 4 ACTIVE 2027-01-01\nUPI tier 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.\nProtect unverified transfers\nUnverified UPI transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-UPI-4",
+            "clause_id": "4",
+            "policy_id": "POL-UPI-4",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-UPI-1 2 POL-UPI-1 SYN-CIRC-2 1 ACTIVE 2027-01-01\nUPI tier 1\nSynthetic requirement: block unverified UPI transfers at or above INR 50000.\nProtect unverified transfers\nUnverified UPI transfers from INR 50000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-UPI-1",
+            "clause_id": "1",
+            "policy_id": "POL-UPI-1",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-UPI-4 1 POL-UPI-4 SYN-CIRC-2 4 HISTORICAL 2026-01-01 2027-01-01\nUPI tier 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.\nProtect unverified transfers\nUnverified UPI transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-UPI-4",
+            "clause_id": "4",
+            "policy_id": "POL-UPI-4",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-RTGS-4 2 POL-RTGS-4 SYN-CIRC-4 4 ACTIVE 2027-01-01\nRTGS tier 4\nSynthetic requirement: block unverified RTGS transfers at or above INR 200000.\nProtect unverified transfers\nUnverified RTGS transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-RTGS-4",
+            "clause_id": "4",
+            "policy_id": "POL-RTGS-4",
+            "document_id": "SYN-CIRC-4",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-RTGS-1 2 POL-RTGS-1 SYN-CIRC-4 1 ACTIVE 2027-01-01\nRTGS tier 1\nSynthetic requirement: block unverified RTGS transfers at or above INR 50000.\nProtect unverified transfers\nUnverified RTGS transfers from INR 50000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-RTGS-1",
+            "clause_id": "1",
+            "policy_id": "POL-RTGS-1",
+            "document_id": "SYN-CIRC-4",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CARD-PROPOSED-1 SYN-CARD-PROPOSED 1\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CARD-PROPOSED",
+            "obligation_id": "SYN-CARD-PROPOSED-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1-1 SYN-CIRC-1 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-4-4 SYN-CIRC-4 4\nSynthetic requirement: block unverified RTGS transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-4",
+            "obligation_id": "SYN-CIRC-4-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CIRC-1-2 SYN-CIRC-1 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-2"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"CONTRACTUAL_CONTROL\", \"scope\": null, \"source_id\": \"DEV-ORIG-SPE-ARRANGEMENTS-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-ORIG-SPE-ARRANGEMENTS-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2020-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY_REQUIREMENT\", \"scope\": null, \"source_id\": \"DEV-ORIG-SPE-ARRANGEMENTS-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-ORIG-SPE-ARRANGEMENTS-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2020-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-ORIG-SPE-ARRANGEMENTS-CONTROL-COV 2020-01-01\n{\"action\": \"REQUIRE_ARRANGEMENTS\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-ORIG-SPE-ARRANGEMENTS-CONTROL-COV\", \"dataset_id\": \"DEV-CMA-ORIGINAL-RIA\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2020-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"originator\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"MAINTAIN_SPE_AGREEMENT\"], \"predicates\": [{\"concept\": \"spe.agreement.requires_arrangements\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"CONTRACTUAL_CONTROL\", \"scope\"",
+          "source_key": {
+            "coverage_id": "DEV-ORIG-SPE-ARRANGEMENTS-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2020-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-ORIG-SPE-ARRANGEMENTS-POLICY-COV 2020-01-01\n{\"action\": \"REQUIRE_ARRANGEMENTS\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-ORIG-SPE-ARRANGEMENTS-POLICY-COV\", \"dataset_id\": \"DEV-CMA-ORIGINAL-RIA\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2020-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"originator\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"MAINTAIN_SPE_AGREEMENT\"], \"predicates\": [{\"concept\": \"spe.agreement.requires_arrangements\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY_REQUIREMENT\", \"scope\"",
+          "source_key": {
+            "coverage_id": "DEV-ORIG-SPE-ARRANGEMENTS-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2020-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-SPE-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-SPE-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [],
+      "comparison_eligible": true,
+      "comparison_evidence": [
+        {
+          "gaps": [
+            {
+              "concept": "spe.arrangements.minimum_ticket_compliance",
+              "existing": null,
+              "gap_type": "MISSING_CONDITION",
+              "required": {
+                "unit": null,
+                "value": true,
+                "concept": "spe.arrangements.minimum_ticket_compliance",
+                "currency": null,
+                "operator": "EQ"
+              }
+            }
+          ],
+          "outcome": "PARTIALLY_COVERED",
+          "source_id": "DEV-ORIG-SPE-ARRANGEMENTS-CTRL",
+          "coverage_id": "DEV-ORIG-SPE-ARRANGEMENTS-CONTROL-COV",
+          "source_type": "CONTROL",
+          "existing_scope": null,
+          "required_scope": null,
+          "source_version": "1",
+          "existing_action": "REQUIRE_ARRANGEMENTS",
+          "required_action": "REQUIRE_ARRANGEMENTS",
+          "existing_predicates": [
+            {
+              "unit": null,
+              "value": true,
+              "concept": "spe.agreement.requires_arrangements",
+              "currency": null,
+              "operator": "EQ"
+            }
+          ],
+          "required_predicates": [
+            {
+              "unit": null,
+              "value": true,
+              "concept": "spe.agreement.requires_arrangements",
+              "currency": null,
+              "operator": "EQ"
+            },
+            {
+              "unit": null,
+              "value": true,
+              "concept": "spe.arrangements.minimum_ticket_compliance",
+              "currency": null,
+              "operator": "EQ"
+            }
+          ]
+        }
+      ],
+      "human_review_reason": "",
+      "comparison_attempted": true,
+      "comparison_completed": true,
+      "human_review_required": false,
+      "normalized_requirement": {
+        "deadline": null,
+        "clause_id": "Para 26",
+        "regulator": "RBI",
+        "conditions": [
+          {
+            "unit": null,
+            "field": "spe.agreement.requires_arrangements",
+            "value": true,
+            "currency": null,
+            "operator": "EQ",
+            "source_excerpt": "agreement with the SPE requires the SPE to put in place necessary arrangements"
+          },
+          {
+            "unit": null,
+            "field": "spe.arrangements.minimum_ticket_compliance",
+            "value": true,
+            "currency": null,
+            "operator": "EQ",
+            "source_excerpt": "to ensure compliance with the minimum ticket size requirement"
+          }
+        ],
+        "exceptions": [],
+        "parameters": [],
+        "change_type": null,
+        "applicability": null,
+        "obligation_id": "93d51c6d-f2bd-513f-8c9d-f1f68b0f09f7",
+        "action_excerpt": "The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement.",
+        "effective_date": "2027-04-01",
+        "condition_logic": "AND",
+        "duty_categories": [
+          "PROCEDURE",
+          "MONITORING"
+        ],
+        "required_action": "REQUIRE_ARRANGEMENTS",
+        "source_evidence": {
+          "end": 1437,
+          "ref": "#/texts/6",
+          "bbox": {
+            "b": 841.9199829101562,
+            "l": 0.0,
+            "r": 595.3200073242188,
+            "t": 0.0,
+            "coord_origin": "TOPLEFT"
+          },
+          "kind": "page_markdown",
+          "page": 1,
+          "text": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+          "quote": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+          "start": 0,
+          "heading": null,
+          "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+        },
+        "affected_systems": [],
+        "requirement_type": "CONTRACTUAL_CONTROL",
+        "affected_entities": [
+          "originator"
+        ],
+        "regulatory_domain": "SECURITISATION",
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF",
+        "original_statement": "The originator shall ensure that the agreement with the SPE requires the SPE to put in place necessary arrangements with entities such as the registrar, depository, and stock exchange to ensure compliance with the minimum ticket size requirement.",
+        "affected_operations": [
+          "MAINTAIN_SPE_AGREEMENT"
+        ],
+        "external_references": [],
+        "related_obligations": [
+          "9f48ee0f-a1c9-53bc-9993-f5504f4386c0",
+          "77c370de-0006-5b1b-af5e-aad75dfa0dfd",
+          "701b2892-f396-5c57-883c-f08abf560893",
+          "9191b9d3-7d97-55ae-8881-7d93d6464305",
+          "c9bb9731-49ec-5a84-a05b-d37e9e7ebd29"
+        ],
+        "normalization_status": "COMPLETE",
+        "unsupported_concepts": [],
+        "extraction_confidence": "HIGH",
+        "source_grounded_projection": {
+          "method": "BANKING_CONCEPT_VOCABULARY_V1",
+          "evidence": [
+            "agreement with the SPE requires the SPE to put in place necessary arrangements",
+            "to ensure compliance with the minimum ticket size requirement"
+          ],
+          "original_action": "The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement.",
+          "original_domain": "Securitisation Transactions",
+          "original_conditions": [],
+          "original_operations": [],
+          "original_applicability": null,
+          "original_requirement_type": "EXECUTABLE_RULE"
+        }
+      },
+      "obligation_description": "The originator shall ensure that the agreement with the SPE requires the SPE to put in place necessary arrangements with entities such as the registrar, depository, and stock exchange to ensure compliance with the minimum ticket size requirement.",
+      "retrieval_completeness": {
+        "reason": "All source chunks, structured records and searches verified",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "SYNTHETIC_DEVELOPMENT_ONLY:DEV-CMA-ORIGINAL-RIA:1.0:SECURITISATION",
+        "candidate_count": 35,
+        "regulatory_domain": "SECURITISATION",
+        "completeness_status": "SUFFICIENT",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 152,
+        "structured_inventory_status": "COMPLETE"
+      },
+      "routing_recommendation": "OWNER_APPROVAL",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    },
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "77c370de-0006-5b1b-af5e-aad75dfa0dfd",
+      "classification": "HUMAN_REVIEW",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [
+        {
+          "gap_type": "INSUFFICIENT_EVIDENCE",
+          "description": "Structured response failed source grounding"
+        }
+      ],
+      "source_evidence": {
+        "end": 1437,
+        "ref": "#/texts/6",
+        "bbox": {
+          "b": 841.9199829101562,
+          "l": 0.0,
+          "r": 595.3200073242188,
+          "t": 0.0,
+          "coord_origin": "TOPLEFT"
+        },
+        "kind": "page_markdown",
+        "page": 1,
+        "text": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+        "quote": "2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n3. The Amendment Directions shall come into effect from April 01, 2027.\n4. The Amendment Directions modify the [<u>Reserve Bank of India (All India Financial</u>](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12976) <u>Institutions - Securitisation Transactions) Directions, 2025</u> as under: (1) Para 26 shall be substituted by the following, namely: \"26. The issuance, holding and subsequent transfer of securitisation notes under these Directions shall only be in a dematerialised form. The minimum ticket size shall be ₹1 Crore at the time of issuance as well as at any subsequent transfers. The originator shall ensure that the agreement with the SPE requires the latter to put in place necessary arrangements with entities such as the registrar, depository, stock exchange etc., as may be applicable, to ensure compliance with the minimum ticketsize requirement. Provided that securitisation notes with amortisation structures shall be permitted to be traded at amortised value, if the ticket size falls below ₹1 crore. Explanation: Ticket size, for the purpose of these directions, refers to the size of investment by a single investor.\"",
+        "start": 0,
+        "heading": null,
+        "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+      },
+      "matched_controls": [],
+      "matched_policies": [],
+      "requirement_type": null,
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "NOT_VERIFIED",
+      "rea_compatibility": {
+        "reason": "Policy or procedural coverage does not itself establish a need for an executable rule",
+        "dsl_status": "NOT_APPLICABLE",
+        "rule_needed": "NOT_ESTABLISHED",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "RBI",
+        "claimed_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49",
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1 1 ACTIVE 2026-01-01\nSynthetic CASH safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "document_id": "SYN-CIRC-1",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CARD-PROPOSED 1 ACTIVE 2027-01-01\nSynthetic CARD product safeguards\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "document_id": "SYN-CARD-PROPOSED",
+            "effective_date": "2027-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CIRC-2 1 ACTIVE 2026-01-01\nSynthetic UPI safeguards\nSynthetic requirement: block unverified UPI transfers at or above INR 50000.\nSynthetic requirement: block unverified UPI transfers at or above INR 100000.\nSynthetic requirement: block unverified UPI transfers at or above INR 150000.\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.",
+          "source_key": {
+            "document_id": "SYN-CIRC-2",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 AMORTISED\nAmortised-value transfer exception\nFictional bank development procedure for amortised-value transfer exception. The bank records note.amortised_value.allowed for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "AMORTISED",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 TICKET\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "TICKET",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1 1 2\nTier 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-1 1 1\nTier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CIRC-1",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CARD-PROPOSED 1 1\nUnverified CARD transfers\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CARD-PROPOSED",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL 1.0 1\nAmortised-value transfer exception\nFictional bank development procedure for amortised-value transfer exception. The bank records note.amortised_value.allowed for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-POL 1.0 1\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-TICKET-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "POL-CASH-2 1.0 2\nTransaction safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "policy_id": "POL-CASH-2",
+            "policy_version": "1.0",
+            "policy_section_id": "2"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "POL-CASH-1 1.0 1\nTransaction safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "policy_id": "POL-CASH-1",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "POL-CASH-3 1.0 3\nTransaction safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "policy_id": "POL-CASH-3",
+            "policy_version": "1.0",
+            "policy_section_id": "3"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL 1 DEV-C1SEBI-SECURITISATION-AMORTISED-POL\nMANUAL\nFictional operational control for amortised-value transfer exception.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-CTRL 1 DEV-C1SEBI-SECURITISATION-TICKET-POL\nMANUAL\nFictional operational control for minimum note ticket check.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-TICKET-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-TICKET-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-ORIG-SEC-BID-AMOUNT-CTRL 1 DEV-ORIG-SEC-BID-AMOUNT-POL\nMANUAL\nFictional BANK-001 securities procedure for bid amount validation. The operational control performs VALIDATE_BID_AMOUNT with action VALIDATE. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-BID-AMOUNT-POL",
+            "control_id": "DEV-ORIG-SEC-BID-AMOUNT-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-ORIG-SEC-PAN-CHECK-CTRL 1 DEV-ORIG-SEC-PAN-CHECK-POL\nMANUAL\nFictional BANK-001 securities procedure for investor pan matching. The operational control performs VERIFY_INVESTOR_PAN with action VERIFY. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-PAN-CHECK-POL",
+            "control_id": "DEV-ORIG-SEC-PAN-CHECK-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-SECURITIES-02-CTRL 1 DEV-CMA-SECURITIES-02-POL\nMANUAL\nFictional operational control: review bid validation.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-02-POL",
+            "control_id": "DEV-CMA-SECURITIES-02-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-CASH-1 2 POL-CASH-1 SYN-CIRC-1 1 ACTIVE 2027-01-01\nCASH tier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nProtect unverified transfers\nUnverified CASH transfers from INR 50000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-1",
+            "clause_id": "1",
+            "policy_id": "POL-CASH-1",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-CASH-2 2 POL-CASH-2 SYN-CIRC-1 2 ACTIVE 2027-01-01\nCASH tier 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nProtect unverified transfers\nUnverified CASH transfers from INR 100000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-2",
+            "clause_id": "2",
+            "policy_id": "POL-CASH-2",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-CASH-1 1 POL-CASH-1 SYN-CIRC-1 1 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nProtect unverified transfers\nUnverified CASH transfers from INR 100000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-1",
+            "clause_id": "1",
+            "policy_id": "POL-CASH-1",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-CASH-2 1 POL-CASH-2 SYN-CIRC-1 2 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-2",
+            "clause_id": "2",
+            "policy_id": "POL-CASH-2",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-CASH-3 2 POL-CASH-3 SYN-CIRC-1 3 ACTIVE 2027-01-01\nCASH tier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nProtect unverified transfers\nUnverified CASH transfers from INR 150000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-3",
+            "clause_id": "3",
+            "policy_id": "POL-CASH-3",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-2 SYN-CIRC-1 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-2"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-1-1 SYN-CIRC-1 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1-3 SYN-CIRC-1 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CARD-PROPOSED-1 SYN-CARD-PROPOSED 1\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CARD-PROPOSED",
+            "obligation_id": "SYN-CARD-PROPOSED-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV 2026-01-01\n{\"action\": \"ALLOW\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.amortised_value.allowed\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-CONTROL-COV 2026-01-01\n{\"action\": \"ALLOW\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-AMORTISED-CONTROL-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.amortised_value.allowed\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-POLICY-COV 2026-01-01\n{\"action\": \"CHECK\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-TICKET-POLICY-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.ticket_size.valid\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY_REQUIREMENT\", \"scope",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-TICKET-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-CONTROL-COV 2026-01-01\n{\"action\": \"CHECK\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-TICKET-CONTROL-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.ticket_size.valid\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-TICKET-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "IG-SEC-BID-AMOUNT-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-ORIG-SEC-BID-AMOUNT-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2020-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [
+        "NORMALIZATION_UNAVAILABLE",
+        "NORMALIZATION_GROUNDING_INVALID",
+        "UNSUPPORTED_NORMALIZATION"
+      ],
+      "comparison_eligible": false,
+      "comparison_evidence": [],
+      "human_review_reason": "Structured response failed source grounding",
+      "comparison_attempted": false,
+      "comparison_completed": false,
+      "human_review_required": true,
+      "normalized_requirement": null,
+      "obligation_description": "Securitisation notes with amortisation structures shall be permitted to be traded at amortised value if the ticket size falls below ₹1 crore.",
+      "retrieval_completeness": {
+        "reason": "Structured coverage inventory is incomplete",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "BANKING_REPOSITORY_UNPROVEN",
+        "candidate_count": 35,
+        "regulatory_domain": null,
+        "completeness_status": "PARTIAL",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 152,
+        "structured_inventory_status": "INCOMPLETE"
+      },
+      "routing_recommendation": "OWNER_REVIEW",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    },
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "9191b9d3-7d97-55ae-8881-7d93d6464305",
+      "classification": "HUMAN_REVIEW",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [
+        {
+          "gap_type": "INSUFFICIENT_EVIDENCE",
+          "description": "Comparison eligibility is being checked"
+        }
+      ],
+      "source_evidence": {
+        "end": 515,
+        "ref": "#/texts/11",
+        "bbox": {
+          "b": 841.9199829101562,
+          "l": 0.0,
+          "r": 595.3200073242188,
+          "t": 0.0,
+          "coord_origin": "TOPLEFT"
+        },
+        "kind": "page_markdown",
+        "page": 2,
+        "text": "(2) Para 27 shall be substituted by the following, namely: \"27. With respect to offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.\" (3) Paragraph 27A shall be inserted as below: \"27A. Transactions in securitisation notes issued prior to April 01, 2027, shall also be undertaken in compliance with the requirements mentioned in Paragraph 26 & 27 above.\"",
+        "quote": "(2) Para 27 shall be substituted by the following, namely: \"27. With respect to offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.\" (3) Paragraph 27A shall be inserted as below: \"27A. Transactions in securitisation notes issued prior to April 01, 2027, shall also be undertaken in compliance with the requirements mentioned in Paragraph 26 & 27 above.\"",
+        "start": 0,
+        "heading": null,
+        "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+      },
+      "matched_controls": [],
+      "matched_policies": [],
+      "requirement_type": "EXTERNAL_REGULATORY_REFERENCE",
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "NOT_VERIFIED",
+      "rea_compatibility": {
+        "reason": "Policy or procedural coverage does not itself establish a need for an executable rule",
+        "dsl_status": "NOT_APPLICABLE",
+        "rule_needed": "NOT_ESTABLISHED",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "RBI",
+        "claimed_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49",
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-AML-SOURCE 1 ACTIVE 2026-01-01\nFictional AML policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Securities subscription monitoring. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-AML-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-KYC-SOURCE 1 ACTIVE 2026-01-01\nFictional KYC policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Investor identification. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-KYC-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-ORIG-SECURITIES-SOURCE 1 ACTIVE 2020-01-01\nFictional securities procedures\nFICTIONAL BANK DEVELOPMENT POLICY COLLECTION. Operational capabilities: ASBA form website publication; Online prospectus access; Unique ASBA form numbering; Bid amount validation; Public issue information reporting; Investor PAN matching. These are not SEBI requirements or real bank assertions.",
+          "source_key": {
+            "document_id": "DEV-ORIG-SECURITIES-SOURCE",
+            "effective_date": "2020-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 REPORT\nSecuritisation reporting\nFictional bank development procedure for securitisation reporting. The bank records securitisation.report_submitted for operation REPORT_SECURITISATION; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "REPORT",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 AMORTISED\nAmortised-value transfer exception\nFictional bank development procedure for amortised-value transfer exception. The bank records note.amortised_value.allowed for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "AMORTISED",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 POOL\nAsset pool eligibility\nFictional bank development procedure for asset pool eligibility. The bank records pool.asset_eligible for operation VALIDATE_POOL; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "POOL",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 TICKET\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "TICKET",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ISSUE-REPORT\nIssue information reporting\nFictional bank development procedure for issue information reporting. The bank records issue.details.reported for operation REPORT_ISSUE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "ISSUE-REPORT",
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-REPORT-POL 1.0 1\nSecuritisation reporting\nFictional bank development procedure for securitisation reporting. The bank records securitisation.report_submitted for operation REPORT_SECURITISATION; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-REPORT-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL 1.0 1\nAmortised-value transfer exception\nFictional bank development procedure for amortised-value transfer exception. The bank records note.amortised_value.allowed for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-POOL-POL 1.0 1\nAsset pool eligibility\nFictional bank development procedure for asset pool eligibility. The bank records pool.asset_eligible for operation VALIDATE_POOL; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-POOL-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITIES-ALLOTMENT-POL 1.0 1\nRegistered-bid allotment check\nFictional bank development procedure for registered-bid allotment check. The bank records allotment.registered_bid for operation ALLOT_SHARES; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITIES-ALLOTMENT-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-DEMAT-POL 1.0 1\nDematerialised note handling\nFictional bank development procedure for dematerialised note handling. The bank records note.dematerialised for operation ISSUE_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-DEMAT-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL 1 DEV-C1SEBI-SECURITISATION-AMORTISED-POL\nMANUAL\nFictional operational control for amortised-value transfer exception.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-REPORT-CTRL 1 DEV-C1SEBI-SECURITISATION-REPORT-POL\nMANUAL\nFictional operational control for securitisation reporting.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-REPORT-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-REPORT-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-ORIG-SEC-PAN-CHECK-CTRL 1 DEV-ORIG-SEC-PAN-CHECK-POL\nMANUAL\nFictional BANK-001 securities procedure for investor pan matching. The operational control performs VERIFY_INVESTOR_PAN with action VERIFY. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-PAN-CHECK-POL",
+            "control_id": "DEV-ORIG-SEC-PAN-CHECK-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-POOL-CTRL 1 DEV-C1SEBI-SECURITISATION-POOL-POL\nMANUAL\nFictional operational control for asset pool eligibility.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-POOL-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-POOL-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITIES-ALLOTMENT-CTRL 1 DEV-C1SEBI-SECURITIES-ALLOTMENT-POL\nMANUAL\nFictional operational control for registered-bid allotment check.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITIES-ALLOTMENT-POL",
+            "control_id": "DEV-C1SEBI-SECURITIES-ALLOTMENT-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-CASH-2 1 POL-CASH-2 SYN-CIRC-1 2 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-2",
+            "clause_id": "2",
+            "policy_id": "POL-CASH-2",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-CASH-4 1 POL-CASH-4 SYN-CIRC-1 4 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-CASH-1 1 POL-CASH-1 SYN-CIRC-1 1 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nProtect unverified transfers\nUnverified CASH transfers from INR 100000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-1",
+            "clause_id": "1",
+            "policy_id": "POL-CASH-1",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-CASH-3 1 POL-CASH-3 SYN-CIRC-1 3 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nProtect unverified transfers\nUnverified CASH transfers from INR 300000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-3",
+            "clause_id": "3",
+            "policy_id": "POL-CASH-3",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-CASH-4 2 POL-CASH-4 SYN-CIRC-1 4 ACTIVE 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-1-2 SYN-CIRC-1 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-2"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1-3 SYN-CIRC-1 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-1-1 SYN-CIRC-1 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CARD-PROPOSED-1 SYN-CARD-PROPOSED 1\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CARD-PROPOSED",
+            "obligation_id": "SYN-CARD-PROPOSED-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY_REQUIREMENT\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": ", \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"REPORTING_REQUIREMENT\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-REPORT-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-REPORT-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-RETENTION-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-RETENTION-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": ": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-TICKET-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-TICKET-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [
+        "UNSUPPORTED_NORMALIZATION",
+        "UNSUPPORTED_REQUIREMENT_TYPE"
+      ],
+      "comparison_eligible": false,
+      "comparison_evidence": [],
+      "human_review_reason": "Comparison eligibility is being checked",
+      "comparison_attempted": false,
+      "comparison_completed": false,
+      "human_review_required": true,
+      "normalized_requirement": {
+        "deadline": null,
+        "clause_id": "27",
+        "regulator": "RBI",
+        "conditions": [],
+        "exceptions": [],
+        "parameters": [],
+        "change_type": null,
+        "applicability": "With respect to the offer of securitisation notes to the public",
+        "obligation_id": "9191b9d3-7d97-55ae-8881-7d93d6464305",
+        "action_excerpt": "Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.",
+        "effective_date": null,
+        "condition_logic": null,
+        "duty_categories": [
+          "VERIFICATION",
+          "PROCEDURE"
+        ],
+        "required_action": "comply with Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time",
+        "source_evidence": {
+          "end": 515,
+          "ref": "#/texts/11",
+          "bbox": {
+            "b": 841.9199829101562,
+            "l": 0.0,
+            "r": 595.3200073242188,
+            "t": 0.0,
+            "coord_origin": "TOPLEFT"
+          },
+          "kind": "page_markdown",
+          "page": 2,
+          "text": "(2) Para 27 shall be substituted by the following, namely: \"27. With respect to offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.\" (3) Paragraph 27A shall be inserted as below: \"27A. Transactions in securitisation notes issued prior to April 01, 2027, shall also be undertaken in compliance with the requirements mentioned in Paragraph 26 & 27 above.\"",
+          "quote": "(2) Para 27 shall be substituted by the following, namely: \"27. With respect to offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.\" (3) Paragraph 27A shall be inserted as below: \"27A. Transactions in securitisation notes issued prior to April 01, 2027, shall also be undertaken in compliance with the requirements mentioned in Paragraph 26 & 27 above.\"",
+          "start": 0,
+          "heading": null,
+          "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+        },
+        "affected_systems": [],
+        "requirement_type": "EXTERNAL_REGULATORY_REFERENCE",
+        "affected_entities": [],
+        "regulatory_domain": "Securitisation Notes",
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF",
+        "original_statement": "With respect to the offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.",
+        "affected_operations": [],
+        "external_references": [
+          "Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008"
+        ],
+        "related_obligations": [
+          "9f48ee0f-a1c9-53bc-9993-f5504f4386c0",
+          "77c370de-0006-5b1b-af5e-aad75dfa0dfd",
+          "701b2892-f396-5c57-883c-f08abf560893",
+          "c9bb9731-49ec-5a84-a05b-d37e9e7ebd29",
+          "93d51c6d-f2bd-513f-8c9d-f1f68b0f09f7"
+        ],
+        "normalization_status": "COMPLETE",
+        "unsupported_concepts": [],
+        "extraction_confidence": "HIGH"
+      },
+      "obligation_description": "With respect to the offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.",
+      "retrieval_completeness": {
+        "reason": "Structured coverage inventory is incomplete",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "SYNTHETIC_DEVELOPMENT_ONLY:DEV-CMA-ORIGINAL-RIA:1.0:Securitisation Notes",
+        "candidate_count": 35,
+        "regulatory_domain": "Securitisation Notes",
+        "completeness_status": "PARTIAL",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 152,
+        "structured_inventory_status": "INCOMPLETE"
+      },
+      "routing_recommendation": "OWNER_REVIEW",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    },
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "701b2892-f396-5c57-883c-f08abf560893",
+      "classification": "HUMAN_REVIEW",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [
+        {
+          "gap_type": "INSUFFICIENT_EVIDENCE",
+          "description": "Comparison eligibility is being checked"
+        }
+      ],
+      "source_evidence": {
+        "end": 515,
+        "ref": "#/texts/11",
+        "bbox": {
+          "b": 841.9199829101562,
+          "l": 0.0,
+          "r": 595.3200073242188,
+          "t": 0.0,
+          "coord_origin": "TOPLEFT"
+        },
+        "kind": "page_markdown",
+        "page": 2,
+        "text": "(2) Para 27 shall be substituted by the following, namely: \"27. With respect to offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.\" (3) Paragraph 27A shall be inserted as below: \"27A. Transactions in securitisation notes issued prior to April 01, 2027, shall also be undertaken in compliance with the requirements mentioned in Paragraph 26 & 27 above.\"",
+        "quote": "(2) Para 27 shall be substituted by the following, namely: \"27. With respect to offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.\" (3) Paragraph 27A shall be inserted as below: \"27A. Transactions in securitisation notes issued prior to April 01, 2027, shall also be undertaken in compliance with the requirements mentioned in Paragraph 26 & 27 above.\"",
+        "start": 0,
+        "heading": null,
+        "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+      },
+      "matched_controls": [],
+      "matched_policies": [],
+      "requirement_type": "EXTERNAL_REGULATORY_REFERENCE",
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "NOT_VERIFIED",
+      "rea_compatibility": {
+        "reason": "Policy or procedural coverage does not itself establish a need for an executable rule",
+        "dsl_status": "NOT_APPLICABLE",
+        "rule_needed": "NOT_ESTABLISHED",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "RBI",
+        "claimed_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49",
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1 1 ACTIVE 2026-01-01\nSynthetic CASH safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "document_id": "SYN-CIRC-1",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-ORIG-SECURITISATION-SOURCE 1 ACTIVE 2020-01-01\nFictional SPE contract procedures\nFICTIONAL BANK DEVELOPMENT SPE agreement procedure. The originator requires the SPE to arrange registrar and depository servicing. The agreement does not establish a minimum-ticket validation term. This is not a regulator mandate.",
+          "source_key": {
+            "document_id": "DEV-ORIG-SECURITISATION-SOURCE",
+            "effective_date": "2020-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CARD-PROPOSED 1 ACTIVE 2027-01-01\nSynthetic CARD product safeguards\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "document_id": "SYN-CARD-PROPOSED",
+            "effective_date": "2027-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 TICKET\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "TICKET",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 AMORTISED\nAmortised-value transfer exception\nFictional bank development procedure for amortised-value transfer exception. The bank records note.amortised_value.allowed for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "AMORTISED",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 REPORT\nSecuritisation reporting\nFictional bank development procedure for securitisation reporting. The bank records securitisation.report_submitted for operation REPORT_SECURITISATION; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "REPORT",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-ORIG-SECURITISATION-SOURCE 1 ARRANGEMENTS\nSPE agreement arrangements\nFICTIONAL BANK DEVELOPMENT SPE agreement procedure. The originator requires the SPE to arrange registrar and depository servicing. The agreement does not establish a minimum-ticket validation term. This is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "ARRANGEMENTS",
+            "document_id": "DEV-ORIG-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 POOL\nAsset pool eligibility\nFictional bank development procedure for asset pool eligibility. The bank records pool.asset_eligible for operation VALIDATE_POOL; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "POOL",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL 1.0 1\nAmortised-value transfer exception\nFictional bank development procedure for amortised-value transfer exception. The bank records note.amortised_value.allowed for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "POL-CASH-4 1.0 4\nTransaction safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "policy_id": "POL-CASH-4",
+            "policy_version": "1.0",
+            "policy_section_id": "4"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-POL 1.0 1\nMinimum note ticket check\nFictional bank development procedure for minimum note ticket check. The bank records note.ticket_size.valid for operation TRANSFER_NOTE; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-TICKET-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-REPORT-POL 1.0 1\nSecuritisation reporting\nFictional bank development procedure for securitisation reporting. The bank records securitisation.report_submitted for operation REPORT_SECURITISATION; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITISATION-REPORT-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "POL-CASH-3 1.0 3\nTransaction safeguards\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "policy_id": "POL-CASH-3",
+            "policy_version": "1.0",
+            "policy_section_id": "3"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL 1 DEV-C1SEBI-SECURITISATION-AMORTISED-POL\nMANUAL\nFictional operational control for amortised-value transfer exception.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-ORIG-SEC-PAN-CHECK-CTRL 1 DEV-ORIG-SEC-PAN-CHECK-POL\nMANUAL\nFictional BANK-001 securities procedure for investor pan matching. The operational control performs VERIFY_INVESTOR_PAN with action VERIFY. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-PAN-CHECK-POL",
+            "control_id": "DEV-ORIG-SEC-PAN-CHECK-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-ORIG-SEC-BID-AMOUNT-CTRL 1 DEV-ORIG-SEC-BID-AMOUNT-POL\nMANUAL\nFictional BANK-001 securities procedure for bid amount validation. The operational control performs VALIDATE_BID_AMOUNT with action VALIDATE. This is development data, not a regulator mandate.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-ORIG-SEC-BID-AMOUNT-POL",
+            "control_id": "DEV-ORIG-SEC-BID-AMOUNT-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-DEPOSITS-01-CTRL 1 DEV-CMA-DEPOSITS-01-POL\nMANUAL\nFictional operational control: review account restrictions.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-DEPOSITS-01-POL",
+            "control_id": "DEV-CMA-DEPOSITS-01-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-TICKET-CTRL 1 DEV-C1SEBI-SECURITISATION-TICKET-POL\nMANUAL\nFictional operational control for minimum note ticket check.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITISATION-TICKET-POL",
+            "control_id": "DEV-C1SEBI-SECURITISATION-TICKET-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-CASH-1 1 POL-CASH-1 SYN-CIRC-1 1 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nProtect unverified transfers\nUnverified CASH transfers from INR 100000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-1",
+            "clause_id": "1",
+            "policy_id": "POL-CASH-1",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-CASH-1 2 POL-CASH-1 SYN-CIRC-1 1 ACTIVE 2027-01-01\nCASH tier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nProtect unverified transfers\nUnverified CASH transfers from INR 50000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-1",
+            "clause_id": "1",
+            "policy_id": "POL-CASH-1",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-CASH-2 1 POL-CASH-2 SYN-CIRC-1 2 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-2",
+            "clause_id": "2",
+            "policy_id": "POL-CASH-2",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-CASH-4 1 POL-CASH-4 SYN-CIRC-1 4 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-CASH-4 2 POL-CASH-4 SYN-CIRC-1 4 ACTIVE 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-1-1 SYN-CIRC-1 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1-2 SYN-CIRC-1 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-2"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-1-3 SYN-CIRC-1 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CARD-PROPOSED-1 SYN-CARD-PROPOSED 1\nSynthetic requirement: block unverified CARD transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CARD-PROPOSED",
+            "obligation_id": "SYN-CARD-PROPOSED-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY_REQUIREMENT\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": ": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY_REQUIREMENT\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-TICKET-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-TICKET-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV 2026-01-01\n{\"action\": \"ALLOW\", \"condition_logic\": \"AND\", \"coverage_id\": \"DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV\", \"dataset_id\": \"DEV-CMA-C1-SEBI\", \"dataset_version\": \"1.0\", \"development_fixture\": true, \"effective_from\": \"2026-01-01\", \"effective_on\": null, \"effective_to\": null, \"entities\": [\"BANK\"], \"environment\": \"DEVELOPMENT\", \"exceptions\": [], \"operations\": [\"TRANSFER_NOTE\"], \"predicates\": [{\"concept\": \"note.amortised_value.allowed\", \"currency\": null, \"operator\": \"EQ\", \"unit\": null, \"value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-AMORTISED-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "IG-SEC-BID-AMOUNT-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-ORIG-SEC-BID-AMOUNT-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2020-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [
+        "UNSUPPORTED_REQUIREMENT_TYPE"
+      ],
+      "comparison_eligible": false,
+      "comparison_evidence": [],
+      "human_review_reason": "Comparison eligibility is being checked",
+      "comparison_attempted": false,
+      "comparison_completed": false,
+      "human_review_required": true,
+      "normalized_requirement": {
+        "deadline": null,
+        "clause_id": "27A",
+        "regulator": "RBI",
+        "conditions": [
+          {
+            "unit": null,
+            "field": "issuance_date",
+            "value": "2027-04-01",
+            "currency": null,
+            "operator": "<",
+            "source_excerpt": "issued prior to April 01, 2027"
+          }
+        ],
+        "exceptions": [],
+        "parameters": [],
+        "change_type": null,
+        "applicability": null,
+        "obligation_id": "701b2892-f396-5c57-883c-f08abf560893",
+        "action_excerpt": "Transactions in securitisation notes issued prior to April 01, 2027, shall be undertaken in compliance with the requirements mentioned in Paragraph 26 and 27.",
+        "effective_date": null,
+        "condition_logic": null,
+        "duty_categories": [
+          "CONDITIONAL",
+          "VERIFICATION"
+        ],
+        "required_action": "Transactions in securitisation notes issued prior to April 01, 2027, shall be undertaken in compliance with the requirements mentioned in Paragraph 26 and 27.",
+        "source_evidence": {
+          "end": 515,
+          "ref": "#/texts/11",
+          "bbox": {
+            "b": 841.9199829101562,
+            "l": 0.0,
+            "r": 595.3200073242188,
+            "t": 0.0,
+            "coord_origin": "TOPLEFT"
+          },
+          "kind": "page_markdown",
+          "page": 2,
+          "text": "(2) Para 27 shall be substituted by the following, namely: \"27. With respect to offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.\" (3) Paragraph 27A shall be inserted as below: \"27A. Transactions in securitisation notes issued prior to April 01, 2027, shall also be undertaken in compliance with the requirements mentioned in Paragraph 26 & 27 above.\"",
+          "quote": "(2) Para 27 shall be substituted by the following, namely: \"27. With respect to offer of securitisation notes to the public, Regulation 21 of SEBI (Issue and Listing of Securitised Debt Instruments and Security Receipts) Regulations, 2008, as amended from time to time, shall be complied with.\" (3) Paragraph 27A shall be inserted as below: \"27A. Transactions in securitisation notes issued prior to April 01, 2027, shall also be undertaken in compliance with the requirements mentioned in Paragraph 26 & 27 above.\"",
+          "start": 0,
+          "heading": null,
+          "document_sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49"
+        },
+        "affected_systems": [],
+        "requirement_type": "EXTERNAL_REGULATORY_REFERENCE",
+        "affected_entities": [],
+        "regulatory_domain": null,
+        "document_reference": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF",
+        "original_statement": "Transactions in securitisation notes issued prior to April 01, 2027, shall be undertaken in compliance with the requirements mentioned in Paragraph 26 and 27.",
+        "affected_operations": [],
+        "external_references": [],
+        "related_obligations": [
+          "77c370de-0006-5b1b-af5e-aad75dfa0dfd",
+          "9191b9d3-7d97-55ae-8881-7d93d6464305",
+          "9f48ee0f-a1c9-53bc-9993-f5504f4386c0",
+          "93d51c6d-f2bd-513f-8c9d-f1f68b0f09f7",
+          "c9bb9731-49ec-5a84-a05b-d37e9e7ebd29"
+        ],
+        "normalization_status": "COMPLETE",
+        "unsupported_concepts": [],
+        "extraction_confidence": "HIGH"
+      },
+      "obligation_description": "Transactions in securitisation notes issued prior to April 01, 2027, shall be undertaken in compliance with the requirements mentioned in Paragraph 26 and 27.",
+      "retrieval_completeness": {
+        "reason": "Structured coverage inventory is incomplete",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "BANKING_REPOSITORY_UNPROVEN",
+        "candidate_count": 35,
+        "regulatory_domain": null,
+        "completeness_status": "PARTIAL",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 152,
+        "structured_inventory_status": "INCOMPLETE"
+      },
+      "routing_recommendation": "OWNER_REVIEW",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    }
+  ],
+  "workflow_id": "84b47b17-995b-484f-ae88-280c9f7eddd8",
+  "message_type": "CMA_RESULT",
+  "source_agent": "CMA",
+  "target_agent": "ORCHESTRATOR",
+  "correlation_id": "CONSOLE-af2a7abc-cab9-4d00-af53-7cb6dae65050",
+  "schema_version": "2.0-provisional"
+}

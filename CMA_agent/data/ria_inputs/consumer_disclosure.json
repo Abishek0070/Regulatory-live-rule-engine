@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "model": "qwen/qwen3.8-27b",
+  "scanner": "ClamAV 1.5.5/28195/Sun Nov 29 03:12:08 2026",
+  "job_id": "SYNTHETIC-consumer_disclosure",
+  "sha256": "62d8508590e88ab26b26e3c3a9f1560112acd5deb8ab1001bca46d2569357fb2",
+  "document": {
+    "regulator": "Example Consumer Regulator",
+    "source_url": "https://example.invalid/consumer_disclosure",
+    "expected_sha256": null
+  },
+  "obligations": [
+    {
+      "obligation_id": "SYN-consumer_disclosure-1",
+      "statement": "Disclose annual account fees to customers before enrollment.",
+      "deadline": null,
+      "citation": {
+        "end": 60,
+        "ref": "#/texts/1",
+        "bbox": {
+          "b": 841.9199829101562,
+          "l": 0.0,
+          "r": 595.3200073242188,
+          "t": 0.0,
+          "coord_origin": "TOPLEFT"
+        },
+        "kind": "page_markdown",
+        "page": 1,
+        "text": "Disclose annual account fees to customers before enrollment.",
+        "quote": "Disclose annual account fees to customers before enrollment.",
+        "start": 0,
+        "heading": null,
+        "document_sha256": "62d8508590e88ab26b26e3c3a9f1560112acd5deb8ab1001bca46d2569357fb2"
+      },
+      "potential_change": {
+        "area": "consumer_disclosure",
+        "action": "Assess policy coverage",
+        "system": "Synthetic System"
+      }
+    },
+    {
+      "obligation_id": "SYN-consumer_disclosure-2",
+      "statement": "Report aggregate complaints to the regulator each quarter.",
+      "deadline": null,
+      "citation": {
+        "end": 58,
+        "ref": "#/texts/2",
+        "bbox": {
+          "b": 841.9199829101562,
+          "l": 0.0,
+          "r": 595.3200073242188,
+          "t": 0.0,
+          "coord_origin": "TOPLEFT"
+        },
+        "kind": "page_markdown",
+        "page": 2,
+        "text": "Report aggregate complaints to the regulator each quarter.",
+        "quote": "Report aggregate complaints to the regulator each quarter.",
+        "start": 0,
+        "heading": null,
+        "document_sha256": "62d8508590e88ab26b26e3c3a9f1560112acd5deb8ab1001bca46d2569357fb2"
+      },
+      "potential_change": {
+        "area": "consumer_disclosure",
+        "action": "Assess policy coverage",
+        "system": "Synthetic System"
+      }
+    }
+  ]
+}

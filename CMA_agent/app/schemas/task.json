@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workflow_id",
+    "task_id",
+    "tenant_id",
+    "source_agent",
+    "target_agent",
+    "task_type",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {"const":"1.0"},
+    "workflow_id": {"type":"string","minLength":1},
+    "task_id": {"type":"string","minLength":1},
+    "tenant_id": {"type":"string","minLength":1},
+    "source_agent": {"const":"RIA"},
+    "target_agent": {"const":"CMA"},
+    "task_type": {"const":"COMPLIANCE_MAPPING"},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["circular_id","regulator","effective_date","obligations"],
+      "properties": {
+        "circular_id": {"type":"string","minLength":1},
+        "regulator": {"type":"string","minLength":1},
+        "effective_date": {"type":"string","format":"date"},
+        "obligations": {"type":"array","items":{"$ref":"#/$defs/obligation"},"minItems":1}
+      }
+    }
+  },
+  "$defs": {
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field","operator","value"],
+      "properties": {
+        "field": {"type":"string","minLength":1},
+        "operator": {"enum":["EQ","NE","GT","GTE","LT","LTE","IN"]},
+        "value": {
+          "anyOf": [
+            {"type":["string","number","boolean"]},
+            {"type":"array","items":{"type":["string","number","boolean"]},"minItems":1}
+          ]
+        },
+        "currency": {"type":"string","pattern":"^[A-Z]{3}$"},
+        "unit": {"type":"string","minLength":1}
+      }
+    },
+    "obligation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "obligation_id",
+        "clause_id",
+        "obligation_type",
+        "description",
+        "applicability",
+        "change_type",
+        "conditions",
+        "condition_logic",
+        "required_action",
+        "severity",
+        "source_evidence"
+      ],
+      "properties": {
+        "obligation_id": {"type":"string","minLength":1},
+        "clause_id": {"type":"string","minLength":1},
+        "obligation_type": {"enum":["TRANSACTION_RULE","PROCESS_TASK","MIXED"]},
+        "description": {"type":"string","minLength":1},
+        "applicability": {"enum":["APPLICABLE","NOT_APPLICABLE","UNKNOWN"]},
+        "change_type": {"enum":["NEW","AMENDS","REITERATES"]},
+        "conditions": {"type":"array","items":{"$ref":"#/$defs/condition"},"minItems":0},
+        "condition_logic": {"enum":["AND","OR"]},
+        "required_action": {"anyOf":[{"enum":["BLOCK","FLAG","HOLD"]},{"type":"null"}]},
+        "severity": {"enum":["LOW","MEDIUM","HIGH","CRITICAL"]},
+        "source_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["page","clause","quote"],
+          "properties": {
+            "page": {"type":"integer","minimum":1},
+            "clause": {"type":"string","minLength":1},
+            "quote": {"type":"string","minLength":1}
+          }
+        }
+      }
+    }
+  }
+}

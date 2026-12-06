@@ -1,0 +1,482 @@
+[
+  {
+    "channel": "CASH",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "CASH",
+    "required": 50000,
+    "existing": 50001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "CASH",
+    "required": 50000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "CASH",
+    "required": 50000,
+    "existing": 49999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "CASH",
+    "required": 50000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "CASH",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "CASH",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "CASH",
+    "required": 100000,
+    "existing": 100001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "CASH",
+    "required": 100000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "CASH",
+    "required": 100000,
+    "existing": 99999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "CASH",
+    "required": 100000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "CASH",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "UPI",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "UPI",
+    "required": 50000,
+    "existing": 50001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "UPI",
+    "required": 50000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "UPI",
+    "required": 50000,
+    "existing": 49999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "UPI",
+    "required": 50000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "UPI",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "UPI",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "UPI",
+    "required": 100000,
+    "existing": 100001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "UPI",
+    "required": 100000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "UPI",
+    "required": 100000,
+    "existing": 99999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "UPI",
+    "required": 100000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "UPI",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "NEFT",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "NEFT",
+    "required": 50000,
+    "existing": 50001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "NEFT",
+    "required": 50000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "NEFT",
+    "required": 50000,
+    "existing": 49999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "NEFT",
+    "required": 50000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "NEFT",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "NEFT",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "NEFT",
+    "required": 100000,
+    "existing": 100001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "NEFT",
+    "required": 100000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "NEFT",
+    "required": 100000,
+    "existing": 99999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "NEFT",
+    "required": 100000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "NEFT",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "RTGS",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "RTGS",
+    "required": 50000,
+    "existing": 50001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "RTGS",
+    "required": 50000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "RTGS",
+    "required": 50000,
+    "existing": 49999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "RTGS",
+    "required": 50000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "RTGS",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "RTGS",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "RTGS",
+    "required": 100000,
+    "existing": 100001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "RTGS",
+    "required": 100000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "RTGS",
+    "required": 100000,
+    "existing": 99999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "RTGS",
+    "required": 100000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "RTGS",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "IMPS",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "IMPS",
+    "required": 50000,
+    "existing": 50001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "IMPS",
+    "required": 50000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "IMPS",
+    "required": 50000,
+    "existing": 49999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "IMPS",
+    "required": 50000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "IMPS",
+    "required": 50000,
+    "existing": 50000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "IMPS",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": true,
+    "expected": "FULL"
+  },
+  {
+    "channel": "IMPS",
+    "required": 100000,
+    "existing": 100001,
+    "complete": true,
+    "consistent": true,
+    "expected": "PARTIAL"
+  },
+  {
+    "channel": "IMPS",
+    "required": 100000,
+    "existing": null,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEW"
+  },
+  {
+    "channel": "IMPS",
+    "required": 100000,
+    "existing": 99999,
+    "complete": true,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "IMPS",
+    "required": 100000,
+    "existing": null,
+    "complete": false,
+    "consistent": true,
+    "expected": "NEEDS_REVIEW"
+  },
+  {
+    "channel": "IMPS",
+    "required": 100000,
+    "existing": 100000,
+    "complete": true,
+    "consistent": false,
+    "expected": "NEEDS_REVIEW"
+  }
+]

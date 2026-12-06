@@ -1,0 +1,86 @@
+# C1 and SEBI evidence comparison
+
+Generated from actual persisted CMA results. The synthetic evaluation input is separate from both original RIA artifacts.
+The controlled FULL result selects a fictional dematerialised-note policy; PARTIAL selects an ASBA form control and reports a missing downloadable-form condition; NEW has no applicable coverage under the complete fictional SECURITISATION policy scope; the ambiguous duty remains HUMAN_REVIEW. These are local pipeline proofs, not real-bank compliance findings.
+Original C1 and SEBI obligations remain HUMAN_REVIEW where provenance, semantics or bank inventory are insufficient. Retrieval candidates alone do not establish coverage.
+
+## Original C1 v1
+
+- Input SHA256: `567d6a1f3dd94fd37be92c954b63a3f046a2a8dadced3ec6dc5599cbe0ba77ef`
+- Task: `03a67205-2444-413a-bc53-3ba378ede96b`
+- Obligations: 6; approval: PENDING
+
+| Obligation | Requirement type | Comparison | Classification | Matched policy | Matched control | Coverage evidence | Gap | Blocker | Completeness |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| c9bb9731-49ec-5a84-a05b-d37e9e7ebd29 | EXECUTABLE_RULE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION, EXECUTABLE_PROOF_UNAVAILABLE | PARTIAL |
+| 9f48ee0f-a1c9-53bc-9993-f5504f4386c0 | — | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | NORMALIZATION_UNAVAILABLE, NORMALIZATION_GROUNDING_INVALID, UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 93d51c6d-f2bd-513f-8c9d-f1f68b0f09f7 | EXECUTABLE_RULE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION, EXECUTABLE_PROOF_UNAVAILABLE | PARTIAL |
+| 77c370de-0006-5b1b-af5e-aad75dfa0dfd | — | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | NORMALIZATION_UNAVAILABLE, NORMALIZATION_GROUNDING_INVALID, UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 9191b9d3-7d97-55ae-8881-7d93d6464305 | EXTERNAL_REGULATORY_REFERENCE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION, UNSUPPORTED_REQUIREMENT_TYPE | PARTIAL |
+| 701b2892-f396-5c57-883c-f08abf560893 | EXTERNAL_REGULATORY_REFERENCE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_REQUIREMENT_TYPE | PARTIAL |
+
+The policy/control IDs above are evidence actually selected by CMA. A retrieval candidate alone does not prove coverage.
+
+## Original SEBI v3
+
+- Input SHA256: `ef0b67217d360c64aa78bf279b440dd59834997288d08d4a9cd8e89d34682b68`
+- Task: `7c804607-859f-44d7-bbfa-e6286e7652a7`
+- Obligations: 31; approval: PENDING
+
+| Obligation | Requirement type | Comparison | Classification | Matched policy | Matched control | Coverage evidence | Gap | Blocker | Completeness |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 80510f6c-c94b-5656-975a-3bb3413c6e0b | REPORTING_REQUIREMENT | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| d1782735-5b3c-5826-9f2b-2fcd48606b78 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 1fc3f925-fb51-5648-8433-992b6491284d | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | RETRIEVAL_COMPLETENESS_UNPROVEN | PARTIAL |
+| d0bf434c-872b-5844-af65-76a01470c5f6 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 2695db40-67ce-5475-9de6-a85b3fed7ba6 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | RETRIEVAL_COMPLETENESS_UNPROVEN | PARTIAL |
+| 51b973ae-cfb3-5575-9b4d-0a6e346c30dc | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | RETRIEVAL_COMPLETENESS_UNPROVEN | PARTIAL |
+| 8ceb4027-250e-557a-aea1-07ffc960a7e3 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | RETRIEVAL_COMPLETENESS_UNPROVEN | PARTIAL |
+| 6efe8ded-7be4-54f7-b27e-6dd3dd1ce5c2 | EXECUTABLE_RULE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION, EXECUTABLE_PROOF_UNAVAILABLE | PARTIAL |
+| 7aad6268-40f6-508b-81b4-da28d9fdd4fe | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 59ef416c-7a1c-5be6-bd9c-9fba516668a5 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 64c2b0a1-3388-5375-9470-5243fd71fb6e | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 2a37cd19-d9f0-5fb2-aaa5-02c50bc63901 | POLICY_REQUIREMENT | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| b90e6604-741d-5f12-86a5-a357c9ec7ab3 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| dcc717dc-4ddd-574b-9bf8-cb7590127aa5 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| b45b32aa-5241-5e1d-bc54-f9720cc6c5b8 | EXECUTABLE_RULE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION, EXECUTABLE_PROOF_UNAVAILABLE | PARTIAL |
+| 4b90b8f6-f3be-5846-980b-f8dccff63420 | EXECUTABLE_RULE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION, EXECUTABLE_PROOF_UNAVAILABLE | PARTIAL |
+| c298d984-b6de-5fcf-8aa0-80da8bc9225a | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | RETRIEVAL_COMPLETENESS_UNPROVEN | PARTIAL |
+| 58df0cf9-6c05-53ee-a3ab-5131037ca5f6 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 8b6a321b-ffdd-5469-b25a-a32491f5bb1f | EXECUTABLE_RULE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | EXECUTABLE_PROOF_UNAVAILABLE | PARTIAL |
+| 36130b8f-29d6-59f8-9f88-21ebda53d5f8 | EXECUTABLE_RULE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | EXECUTABLE_PROOF_UNAVAILABLE | PARTIAL |
+| f569c0fb-12fd-5f0b-8379-b4ceeaf37707 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 973cadd7-7bf7-5e6c-88eb-0592e1317aa0 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | RETRIEVAL_COMPLETENESS_UNPROVEN | PARTIAL |
+| 0b1b4a52-032d-5104-9870-ef721bdaf141 | EXECUTABLE_RULE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | EXECUTABLE_PROOF_UNAVAILABLE | PARTIAL |
+| dc6a7bb3-18bb-57a4-a3b5-d010b43d5083 | APPLICATION_VALIDATION | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 8db76354-86d3-5b60-b03e-ab6096412beb | APPLICATION_VALIDATION | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 14feab64-c773-525b-8374-bbb004e22c62 | EXECUTABLE_RULE | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION, EXECUTABLE_PROOF_UNAVAILABLE | PARTIAL |
+| 08875409-cc04-564b-81b0-865f459296d2 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 56e0b3e9-a53d-58b2-85f6-3566408a186b | APPLICATION_VALIDATION | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| e9ac8218-0d34-5832-a870-8d1d26581c5c | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+| 7eadcab1-d13d-59c7-933b-e11fd43a400b | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | RETRIEVAL_COMPLETENESS_UNPROVEN | PARTIAL |
+| 5f46c25b-02af-5a29-9b57-d436cfa943c9 | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | UNSUPPORTED_NORMALIZATION | PARTIAL |
+
+The policy/control IDs above are evidence actually selected by CMA. A retrieval candidate alone does not prove coverage.
+
+## Controlled fictional evaluation
+
+- Input SHA256: `413be8ff17b30800b79edd993d6b1958e53da3e89c54744211cd513ffa033404`
+- Task: `20148aff-a2c2-4d64-8232-20af82ab59dc`
+- Obligations: 4; approval: PENDING
+
+| Obligation | Requirement type | Comparison | Classification | Matched policy | Matched control | Coverage evidence | Gap | Blocker | Completeness |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DEV-C1-SEBI-FULL-DEMAT | POLICY_REQUIREMENT | COVERED | FULL | DEV-C1SEBI-SECURITISATION-DEMAT-POL | none | COVERED:DEV-C1SEBI-SECURITISATION-DEMAT-POLICY-COV | none | none | SUFFICIENT |
+| DEV-C1-SEBI-PARTIAL-ASBA | OPERATIONAL_CONTROL | PARTIALLY_COVERED | PARTIAL | none | DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CTRL | PARTIALLY_COVERED:DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CONTROL-COV | MISSING_CONDITION | none | SUFFICIENT |
+| DEV-C1-SEBI-NEW-NOTE-FEATURE | POLICY_REQUIREMENT | NOT_COVERED | NEW | none | none | none | NO_APPLICABLE_COVERAGE | none | SUFFICIENT |
+| DEV-C1-SEBI-REVIEW-AMBIGUOUS | OPERATIONAL_CONTROL | NOT_VERIFIED | HUMAN_REVIEW | none | none | none | INSUFFICIENT_EVIDENCE | NORMALIZATION_REVIEW, UNSUPPORTED_NORMALIZATION | PARTIAL |
+
+The policy/control IDs above are evidence actually selected by CMA. A retrieval candidate alone does not prove coverage.
+
+## Remaining mapping limits
+
+- Normalization: C1 had two provider grounding review cases; many original statements lack safe, source-grounded machine conditions or actions. Those cases remain HUMAN_REVIEW.
+- Coverage: fictional policy/control records are not authoritative bank evidence for the original RIA artifacts. No match is inferred solely from semantic search.
+- Executable proof: rule-like C1/SEBI duties cannot be claimed covered without an applicable supported rule and the provisional DSL representation cannot express every requirement.
+- Completeness: the new COMPLETE manifests cover only the fictional development dataset and declared domain/source types. They do not prove the complete real-bank repository or an executable-rule inventory, so originals cannot be declared NEW.

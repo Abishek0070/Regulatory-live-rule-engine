@@ -1,0 +1,411 @@
+{
+  "$defs": {
+    "Approval": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "PENDING",
+          "default": "PENDING",
+          "title": "Status",
+          "type": "string"
+        },
+        "approved_by": {
+          "default": null,
+          "title": "Approved By",
+          "type": "null"
+        },
+        "approved_at": {
+          "default": null,
+          "title": "Approved At",
+          "type": "null"
+        }
+      },
+      "title": "Approval",
+      "type": "object"
+    },
+    "Processing": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "REVIEW_REQUIRED",
+          "default": "REVIEW_REQUIRED",
+          "title": "Status",
+          "type": "string"
+        },
+        "error": {
+          "default": null,
+          "title": "Error",
+          "type": "null"
+        }
+      },
+      "title": "Processing",
+      "type": "object"
+    },
+    "REACompatibility": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_needed": {
+          "enum": [
+            "YES",
+            "NOT_ESTABLISHED",
+            "UNDETERMINED"
+          ],
+          "title": "Rule Needed",
+          "type": "string"
+        },
+        "dsl_status": {
+          "enum": [
+            "SUPPORTED",
+            "UNSUPPORTED",
+            "NOT_ASSESSED",
+            "NOT_APPLICABLE"
+          ],
+          "title": "Dsl Status",
+          "type": "string"
+        },
+        "proposal_status": {
+          "const": "NOT_GENERATED",
+          "title": "Proposal Status",
+          "type": "string"
+        },
+        "human_approval_required": {
+          "const": true,
+          "title": "Human Approval Required",
+          "type": "boolean"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_needed",
+        "dsl_status",
+        "proposal_status",
+        "human_approval_required",
+        "reason"
+      ],
+      "title": "REACompatibility",
+      "type": "object"
+    },
+    "ReviewOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "obligation_id": {
+          "minLength": 1,
+          "title": "Obligation Id",
+          "type": "string"
+        },
+        "obligation_description": {
+          "minLength": 1,
+          "title": "Obligation Description",
+          "type": "string"
+        },
+        "regulatory_source": {
+          "additionalProperties": true,
+          "title": "Regulatory Source",
+          "type": "object"
+        },
+        "source_evidence": {
+          "additionalProperties": true,
+          "title": "Source Evidence",
+          "type": "object"
+        },
+        "requirement_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Requirement Type"
+        },
+        "classification": {
+          "const": "HUMAN_REVIEW",
+          "title": "Classification",
+          "type": "string"
+        },
+        "normalized_requirement": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Normalized Requirement"
+        },
+        "retrieved_evidence": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Retrieved Evidence",
+          "type": "array"
+        },
+        "retrieval_status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "UNAVAILABLE",
+            "NO_MATCH"
+          ],
+          "title": "Retrieval Status",
+          "type": "string"
+        },
+        "registry_supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Registry Supported"
+        },
+        "registry": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Registry"
+        },
+        "matched_policies": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Matched Policies",
+          "type": "array"
+        },
+        "matched_controls": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Matched Controls",
+          "type": "array"
+        },
+        "matched_rules": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Matched Rules",
+          "type": "array"
+        },
+        "identified_gaps": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Identified Gaps",
+          "type": "array"
+        },
+        "executable_rule_applicability": {
+          "const": "NOT_ASSESSED",
+          "default": "NOT_ASSESSED",
+          "title": "Executable Rule Applicability",
+          "type": "string"
+        },
+        "comparison_status": {
+          "const": "NOT_VERIFIED",
+          "default": "NOT_VERIFIED",
+          "title": "Comparison Status",
+          "type": "string"
+        },
+        "comparison_eligible": {
+          "default": false,
+          "title": "Comparison Eligible",
+          "type": "boolean"
+        },
+        "comparison_blockers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Comparison Blockers",
+          "type": "array"
+        },
+        "evidence_trust": {
+          "default": "UNVERIFIED",
+          "title": "Evidence Trust",
+          "type": "string"
+        },
+        "retrieval_completeness": {
+          "additionalProperties": true,
+          "title": "Retrieval Completeness",
+          "type": "object"
+        },
+        "comparison_attempted": {
+          "default": false,
+          "title": "Comparison Attempted",
+          "type": "boolean"
+        },
+        "comparison_completed": {
+          "default": false,
+          "title": "Comparison Completed",
+          "type": "boolean"
+        },
+        "comparison_evidence": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Comparison Evidence",
+          "type": "array"
+        },
+        "existing_rule": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Existing Rule"
+        },
+        "routing_recommendation": {
+          "default": "OWNER_REVIEW",
+          "enum": [
+            "OWNER_REVIEW",
+            "OWNER_APPROVAL"
+          ],
+          "title": "Routing Recommendation",
+          "type": "string"
+        },
+        "human_review_required": {
+          "const": true,
+          "title": "Human Review Required",
+          "type": "boolean"
+        },
+        "human_review_reason": {
+          "minLength": 1,
+          "title": "Human Review Reason",
+          "type": "string"
+        },
+        "rea_compatibility": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/REACompatibility"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "obligation_id",
+        "obligation_description",
+        "regulatory_source",
+        "source_evidence",
+        "requirement_type",
+        "classification",
+        "normalized_requirement",
+        "retrieved_evidence",
+        "retrieval_status",
+        "registry_supported",
+        "human_review_required",
+        "human_review_reason"
+      ],
+      "title": "ReviewOutcome",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0-provisional",
+      "default": "2.0-provisional",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "message_id": {
+      "title": "Message Id",
+      "type": "string"
+    },
+    "workflow_id": {
+      "title": "Workflow Id",
+      "type": "string"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "correlation_id": {
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "tenant_id": {
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "source_agent": {
+      "const": "CMA",
+      "default": "CMA",
+      "title": "Source Agent",
+      "type": "string"
+    },
+    "target_agent": {
+      "const": "ORCHESTRATOR",
+      "default": "ORCHESTRATOR",
+      "title": "Target Agent",
+      "type": "string"
+    },
+    "message_type": {
+      "const": "CMA_RESULT",
+      "default": "CMA_RESULT",
+      "title": "Message Type",
+      "type": "string"
+    },
+    "status": {
+      "const": "REVIEW",
+      "default": "REVIEW",
+      "title": "Status",
+      "type": "string"
+    },
+    "reason": {
+      "default": "One or more obligations require human review",
+      "title": "Reason",
+      "type": "string"
+    },
+    "processing": {
+      "$ref": "#/$defs/Processing"
+    },
+    "obligations": {
+      "items": {
+        "$ref": "#/$defs/ReviewOutcome"
+      },
+      "minItems": 1,
+      "title": "Obligations",
+      "type": "array"
+    },
+    "approval": {
+      "$ref": "#/$defs/Approval"
+    }
+  },
+  "required": [
+    "workflow_id",
+    "task_id",
+    "correlation_id",
+    "tenant_id",
+    "obligations"
+  ],
+  "title": "CMAReviewResult",
+  "type": "object"
+}

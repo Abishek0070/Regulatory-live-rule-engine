@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "VERIFY-WF-NEW",
+  "task_id": "VERIFY-NEW",
+  "tenant_id": "BANK-001",
+  "source_agent": "RIA",
+  "target_agent": "CMA",
+  "task_type": "COMPLIANCE_MAPPING",
+  "payload": {
+    "circular_id": "SYN-CARD-PROPOSED",
+    "regulator": "Fictional Payments Council",
+    "effective_date": "2027-01-01",
+    "obligations": [
+      {
+        "obligation_id": "SYN-CARD-PROPOSED-1",
+        "clause_id": "1",
+        "obligation_type": "TRANSACTION_RULE",
+        "description": "Synthetic requirement: block unverified CARD transfers at or above INR 50000.",
+        "applicability": "APPLICABLE",
+        "change_type": "AMENDS",
+        "conditions": [
+          {
+            "field": "txn.channel",
+            "operator": "EQ",
+            "value": "CARD"
+          },
+          {
+            "field": "txn.amount",
+            "operator": "GTE",
+            "value": 50000,
+            "currency": "INR"
+          },
+          {
+            "field": "customer.pan_verified",
+            "operator": "EQ",
+            "value": false
+          }
+        ],
+        "condition_logic": "AND",
+        "required_action": "BLOCK",
+        "severity": "HIGH",
+        "source_evidence": {
+          "page": 1,
+          "clause": "1",
+          "quote": "Synthetic requirement: block unverified CARD transfers at or above INR 50000."
+        }
+      }
+    ]
+  }
+}

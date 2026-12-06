@@ -1,0 +1,36 @@
+{
+  "schema_version": "3.0",
+  "artifact_version": 1,
+  "validation_status": "validated",
+  "job_id": "DEV-CMA-C1-SEBI-EVALUATION-1",
+  "document": {
+    "regulator": "Fictional Development Authority",
+    "source_url": "https://example.invalid/prism-cma-development/c1-sebi-evaluation",
+    "development_scope": {"dataset_id": "DEV-CMA-C1-SEBI", "dataset_version": "1.0"}
+  },
+  "obligations": [
+    {
+      "obligation_id": "DEV-C1-SEBI-FULL-DEMAT",
+      "requirement_type": "POLICY_REQUIREMENT",
+      "statement": "Fictional development obligation. Regulatory domain: SECURITISATION. Applicable entity: BANK. Applicable operation: ISSUE_NOTE. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: REQUIRE. Effective date: 2026-01-01. Condition: note.dematerialised EQ true.",
+      "conditions": [{"field": "note.dematerialised", "operator": "EQ", "value": true}]
+    },
+    {
+      "obligation_id": "DEV-C1-SEBI-PARTIAL-ASBA",
+      "requirement_type": "OPERATIONAL_CONTROL",
+      "statement": "Fictional development obligation. Regulatory domain: SECURITIES. Applicable entity: BANK. Applicable operation: PUBLISH_ASBA_FORM. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: PUBLISH. Effective date: 2026-01-01. Both conditions are required (AND): asba.form.available EQ true; asba.form.downloadable EQ true.",
+      "conditions": [{"field": "asba.form.available", "operator": "EQ", "value": true}, {"field": "asba.form.downloadable", "operator": "EQ", "value": true}]
+    },
+    {
+      "obligation_id": "DEV-C1-SEBI-NEW-NOTE-FEATURE",
+      "requirement_type": "POLICY_REQUIREMENT",
+      "statement": "Fictional development obligation. Regulatory domain: SECURITISATION. Applicable entity: BANK. Applicable operation: CHECK_NEW_NOTE_FEATURE. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: VERIFY. Effective date: 2026-01-01. Condition: note.new_feature_verified EQ true.",
+      "conditions": [{"field": "note.new_feature_verified", "operator": "EQ", "value": true}]
+    },
+    {
+      "obligation_id": "DEV-C1-SEBI-REVIEW-AMBIGUOUS",
+      "requirement_type": "OPERATIONAL_CONTROL",
+      "statement": "In the FICTIONAL_BANK_DEVELOPMENT scope, BANK should review securities controls when appropriate; the condition and action are to be determined."
+    }
+  ]
+}
