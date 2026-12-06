@@ -1,0 +1,458 @@
+{
+  "$defs": {
+    "Parameter": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "source_excerpt": {
+          "title": "Source Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "source_excerpt"
+      ],
+      "title": "Parameter",
+      "type": "object"
+    },
+    "Predicate": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operator"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "source_excerpt": {
+          "title": "Source Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_excerpt"
+      ],
+      "title": "Predicate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "obligation_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Obligation Id"
+    },
+    "original_statement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Original Statement"
+    },
+    "regulator": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Regulator"
+    },
+    "document_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document Reference"
+    },
+    "deadline": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deadline"
+    },
+    "source_evidence": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Evidence"
+    },
+    "requirement_type": {
+      "enum": [
+        "EXECUTABLE_RULE",
+        "POLICY_REQUIREMENT",
+        "OPERATIONAL_CONTROL",
+        "CONTRACTUAL_CONTROL",
+        "REPORTING_REQUIREMENT",
+        "DISCLOSURE_REQUIREMENT",
+        "EXTERNAL_REGULATORY_REFERENCE",
+        "APPLICABILITY_REQUIREMENT",
+        "APPLICATION_VALIDATION",
+        "OTHER",
+        "UNSUPPORTED"
+      ],
+      "title": "Requirement Type",
+      "type": "string"
+    },
+    "duty_categories": {
+      "items": {
+        "enum": [
+          "THRESHOLD",
+          "CONDITIONAL",
+          "VERIFICATION",
+          "PROHIBITION",
+          "DISCLOSURE",
+          "REPORTING",
+          "RETENTION",
+          "DEADLINE",
+          "CONSENT",
+          "ELIGIBILITY",
+          "APPROVAL",
+          "MONITORING",
+          "ESCALATION",
+          "PROCEDURE",
+          "OTHER"
+        ],
+        "type": "string"
+      },
+      "title": "Duty Categories",
+      "type": "array"
+    },
+    "regulatory_domain": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Regulatory Domain"
+    },
+    "clause_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clause Id"
+    },
+    "effective_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective Date"
+    },
+    "applicability": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Applicability"
+    },
+    "change_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Change Type"
+    },
+    "affected_entities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Affected Entities",
+      "type": "array"
+    },
+    "affected_operations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Affected Operations",
+      "type": "array"
+    },
+    "affected_systems": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Affected Systems",
+      "type": "array"
+    },
+    "parameters": {
+      "items": {
+        "$ref": "#/$defs/Parameter"
+      },
+      "title": "Parameters",
+      "type": "array"
+    },
+    "conditions": {
+      "items": {
+        "$ref": "#/$defs/Predicate"
+      },
+      "title": "Conditions",
+      "type": "array"
+    },
+    "condition_logic": {
+      "anyOf": [
+        {
+          "enum": [
+            "AND",
+            "OR"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Condition Logic"
+    },
+    "required_action": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Required Action"
+    },
+    "action_excerpt": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Action Excerpt"
+    },
+    "exceptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exceptions",
+      "type": "array"
+    },
+    "related_obligations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Related Obligations",
+      "type": "array"
+    },
+    "external_references": {
+      "items": {
+        "type": "string"
+      },
+      "title": "External References",
+      "type": "array"
+    },
+    "unsupported_concepts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unsupported Concepts",
+      "type": "array"
+    },
+    "extraction_confidence": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "title": "Extraction Confidence",
+      "type": "string"
+    },
+    "normalization_status": {
+      "enum": [
+        "COMPLETE",
+        "AMBIGUOUS",
+        "UNSUPPORTED"
+      ],
+      "title": "Normalization Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "requirement_type",
+    "extraction_confidence",
+    "normalization_status"
+  ],
+  "title": "NormalizedObligation",
+  "type": "object"
+}

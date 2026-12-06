@@ -1,0 +1,19 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: prism_cma
+      POSTGRES_USER: prism_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local database administrator password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - prism_db:/var/lib/postgresql/data
+      - ./migrations/001_extensions.sql:/docker-entrypoint-initdb.d/001_extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prism_admin -d prism_cma"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  prism_db:

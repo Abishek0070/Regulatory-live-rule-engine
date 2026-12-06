@@ -1,0 +1,35 @@
+{
+  "schema_version": "3.0",
+  "artifact_version": 1,
+  "validation_status": "validated",
+  "job_id": "DEV-CMA-MULTIDOMAIN-LIVE-1",
+  "document": {
+    "regulator": "Fictional Development Authority",
+    "source_url": "https://example.invalid/prism-cma-development/multidomain-1"
+  },
+  "obligations": [
+    {
+      "obligation_id": "DEV-LIVE-FULL-KYC",
+      "requirement_type": "POLICY_REQUIREMENT",
+      "statement": "Fictional development obligation. Regulatory domain: KYC. Applicable entity: BANK. Applicable operation: IDENTITY_VERIFICATION. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: MAINTAIN. Effective date: 2026-01-01. Condition: dev.kyc.01.implemented EQ true.",
+      "conditions": [{"field":"dev.kyc.01.implemented","operator":"EQ","value":true}]
+    },
+    {
+      "obligation_id": "DEV-LIVE-PARTIAL-AML",
+      "requirement_type": "OPERATIONAL_CONTROL",
+      "statement": "Fictional development obligation. Regulatory domain: AML. Applicable entity: BANK. Applicable operation: TRANSACTION_MONITORING. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: MAINTAIN. Effective date: 2026-01-01. Condition: dev.aml.01.implemented EQ false.",
+      "conditions": [{"field":"dev.aml.01.implemented","operator":"EQ","value":false}]
+    },
+    {
+      "obligation_id": "DEV-LIVE-NEW-KYC",
+      "requirement_type": "POLICY_REQUIREMENT",
+      "statement": "Fictional development obligation. Regulatory domain: KYC. Applicable entity: BANK. Applicable operation: NEW_PRODUCT_DUE_DILIGENCE. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: MAINTAIN. Effective date: 2026-01-01. Condition: dev.kyc.99.implemented EQ true.",
+      "conditions": [{"field":"dev.kyc.99.implemented","operator":"EQ","value":true}]
+    },
+    {
+      "obligation_id": "DEV-LIVE-REVIEW-CARDS",
+      "requirement_type": "OPERATIONAL_CONTROL",
+      "statement": "In the FICTIONAL_BANK_DEVELOPMENT scope, BANK should review CARD controls when appropriate; the condition and action are to be determined."
+    }
+  ]
+}

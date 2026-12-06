@@ -1,0 +1,41 @@
+{
+  "name": "prism-cma-console",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0",
+    "lucide-react": "^0.468.0",
+    "framer-motion": "^12.0.0",
+    "recharts": "^3.0.0",
+    "axios": "^1.9.0",
+    "@tanstack/react-query": "^5.80.0",
+    "react-hook-form": "^7.56.0",
+    "zod": "^3.25.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "@radix-ui/react-slot": "^1.2.0",
+    "class-variance-authority": "^0.7.1"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "@vitejs/plugin-react": "^4.4.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^3.4.17",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.0",
+    "eslint": "^9.27.0",
+    "typescript-eslint": "^8.32.0",
+    "vitest": "^3.2.0",
+    "playwright": "^1.52.0"
+  }
+}

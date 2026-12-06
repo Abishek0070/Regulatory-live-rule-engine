@@ -1,0 +1,2359 @@
+{
+  "reason": "One or more obligations require human review",
+  "status": "REVIEW",
+  "task_id": "20148aff-a2c2-4d64-8232-20af82ab59dc",
+  "approval": {
+    "status": "PENDING",
+    "approved_at": null,
+    "approved_by": null
+  },
+  "tenant_id": "BANK-001",
+  "message_id": "e79e373b-d101-4aa9-89d6-517bd84bc4c2",
+  "processing": {
+    "error": null,
+    "status": "REVIEW_REQUIRED"
+  },
+  "obligations": [
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "DEV-C1-SEBI-FULL-DEMAT",
+      "classification": "FULL",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [],
+      "source_evidence": {},
+      "matched_controls": [],
+      "matched_policies": [
+        {
+          "source_id": "DEV-C1SEBI-SECURITISATION-DEMAT-POL",
+          "coverage_id": "DEV-C1SEBI-SECURITISATION-DEMAT-POLICY-COV",
+          "source_version": "1.0"
+        }
+      ],
+      "requirement_type": "POLICY_REQUIREMENT",
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "COVERED",
+      "rea_compatibility": {
+        "reason": "Policy or procedural coverage does not itself establish a need for an executable rule",
+        "dsl_status": "NOT_APPLICABLE",
+        "rule_needed": "NOT_ESTABLISHED",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "Fictional Development Authority",
+        "claimed_sha256": null,
+        "document_reference": "https://example.invalid/prism-cma-development/c1-sebi-evaluation"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-KYC-SOURCE 1 ACTIVE 2026-01-01\nFictional KYC policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Investor identification. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-KYC-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-AML-SOURCE 1 ACTIVE 2026-01-01\nFictional AML policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Securities subscription monitoring. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-AML-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-PAYMENTS-SOURCE 1 ACTIVE 2026-01-01\nFictional PAYMENTS development source\nFICTIONAL DEVELOPMENT DATASET DEV-CMA-MULTIDOMAIN 1.0. payment validation; transfer authorization; payment limits; beneficiary review; payment exceptions",
+          "source_key": {
+            "document_id": "DEV-CMA-PAYMENTS-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 POOL\nAsset pool eligibility\nFictional bank development procedure for asset pool eligibility. The bank records pool.asset_eligible for operation VALIDATE_POOL; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "POOL",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-SECURITIES-SOURCE 1 2\nBid Validation\nFictional bank SECURITIES requirement to maintain bid validation; development example only.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "DEV-CMA-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-CUSTOMER_PROTECTION-SOURCE 1 4\nConsent Handling\nFictional bank CUSTOMER_PROTECTION requirement to maintain consent handling; development example only.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "DEV-CMA-CUSTOMER_PROTECTION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-OPERATIONAL_RISK-SOURCE 1 5\nIssue Remediation\nFictional bank OPERATIONAL_RISK requirement to maintain issue remediation; development example only.",
+          "source_key": {
+            "clause_id": "5",
+            "document_id": "DEV-CMA-OPERATIONAL_RISK-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-KYC-SOURCE 1 3\nDue Diligence\nFictional bank KYC requirement to maintain due diligence; development example only.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "DEV-CMA-KYC-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-CMA-SECURITIES-02-POL 1.0 1\nBid Validation\nFictional bank SECURITIES requirement to maintain bid validation; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-SECURITIES-02-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-SECURITIES-03-POL 1.0 1\nAllotment Review\nFictional bank SECURITIES requirement to maintain allotment review; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-SECURITIES-03-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-OPERATIONAL_RISK-05-POL 1.0 1\nIssue Remediation\nFictional bank OPERATIONAL_RISK requirement to maintain issue remediation; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-OPERATIONAL_RISK-05-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-SECURITIES-01-POL 1.0 1\nInvestor Eligibility\nFictional bank SECURITIES requirement to maintain investor eligibility; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-SECURITIES-01-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-KYC-03-POL 1.0 1\nDue Diligence\nFictional bank KYC requirement to maintain due diligence; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-KYC-03-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-CMA-LENDING-01-CTRL 1 DEV-CMA-LENDING-01-POL\nMANUAL\nFictional operational control: review loan eligibility.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-LENDING-01-POL",
+            "control_id": "DEV-CMA-LENDING-01-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-SECURITIES-01-CTRL 1 DEV-CMA-SECURITIES-01-POL\nMANUAL\nFictional operational control: review investor eligibility.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-01-POL",
+            "control_id": "DEV-CMA-SECURITIES-01-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-SECURITIES-02-CTRL 1 DEV-CMA-SECURITIES-02-POL\nMANUAL\nFictional operational control: review bid validation.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-02-POL",
+            "control_id": "DEV-CMA-SECURITIES-02-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-LENDING-04-CTRL 1 DEV-CMA-LENDING-04-POL\nMANUAL\nFictional operational control: review loan disclosures.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-LENDING-04-POL",
+            "control_id": "DEV-CMA-LENDING-04-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-LENDING-05-CTRL 1 DEV-CMA-LENDING-05-POL\nMANUAL\nFictional operational control: review delinquency escalation.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-LENDING-05-POL",
+            "control_id": "DEV-CMA-LENDING-05-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-UPI-4 1 POL-UPI-4 SYN-CIRC-2 4 HISTORICAL 2026-01-01 2027-01-01\nUPI tier 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.\nProtect unverified transfers\nUnverified UPI transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-UPI-4",
+            "clause_id": "4",
+            "policy_id": "POL-UPI-4",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-UPI-4 2 POL-UPI-4 SYN-CIRC-2 4 ACTIVE 2027-01-01\nUPI tier 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.\nProtect unverified transfers\nUnverified UPI transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-UPI-4",
+            "clause_id": "4",
+            "policy_id": "POL-UPI-4",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-UPI-3 1 POL-UPI-3 SYN-CIRC-2 3 HISTORICAL 2026-01-01 2027-01-01\nUPI tier 3\nSynthetic requirement: block unverified UPI transfers at or above INR 150000.\nProtect unverified transfers\nUnverified UPI transfers from INR 300000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-UPI-3",
+            "clause_id": "3",
+            "policy_id": "POL-UPI-3",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-CASH-4 2 POL-CASH-4 SYN-CIRC-1 4 ACTIVE 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-UPI-2 1 POL-UPI-2 SYN-CIRC-2 2 HISTORICAL 2026-01-01 2027-01-01\nUPI tier 2\nSynthetic requirement: block unverified UPI transfers at or above INR 100000.\nProtect unverified transfers\nUnverified UPI transfers from INR 200000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-UPI-2",
+            "clause_id": "2",
+            "policy_id": "POL-UPI-2",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-2-4 SYN-CIRC-2 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-2",
+            "obligation_id": "SYN-CIRC-2-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1-3 SYN-CIRC-1 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-2-3 SYN-CIRC-2 3\nSynthetic requirement: block unverified UPI transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-2",
+            "obligation_id": "SYN-CIRC-2-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CIRC-3-4 SYN-CIRC-3 4\nSynthetic requirement: block unverified NEFT transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-3",
+            "obligation_id": "SYN-CIRC-3-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-DEMAT-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-DEMAT-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-RETENTION-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-RETENTION-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": ": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-TICKET-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-TICKET-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY_REQUIREMENT\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [],
+      "comparison_eligible": true,
+      "comparison_evidence": [
+        {
+          "gaps": [],
+          "outcome": "COVERED",
+          "source_id": "DEV-C1SEBI-SECURITISATION-DEMAT-POL",
+          "coverage_id": "DEV-C1SEBI-SECURITISATION-DEMAT-POLICY-COV",
+          "source_type": "POLICY",
+          "existing_scope": "FICTIONAL_BANK_DEVELOPMENT",
+          "required_scope": "FICTIONAL_BANK_DEVELOPMENT",
+          "source_version": "1.0",
+          "existing_action": "REQUIRE",
+          "required_action": "REQUIRE",
+          "existing_predicates": [
+            {
+              "unit": null,
+              "value": true,
+              "concept": "note.dematerialised",
+              "currency": null,
+              "operator": "EQ"
+            }
+          ],
+          "required_predicates": [
+            {
+              "unit": null,
+              "value": true,
+              "concept": "note.dematerialised",
+              "currency": null,
+              "operator": "EQ"
+            }
+          ]
+        }
+      ],
+      "human_review_reason": "",
+      "comparison_attempted": true,
+      "comparison_completed": true,
+      "human_review_required": false,
+      "normalized_requirement": {
+        "deadline": null,
+        "clause_id": null,
+        "regulator": "Fictional Development Authority",
+        "conditions": [
+          {
+            "unit": null,
+            "field": "note.dematerialised",
+            "value": true,
+            "currency": null,
+            "operator": "EQ",
+            "source_excerpt": "note.dematerialised EQ true"
+          }
+        ],
+        "exceptions": [],
+        "parameters": [],
+        "change_type": null,
+        "applicability": "FICTIONAL_BANK_DEVELOPMENT",
+        "obligation_id": "DEV-C1-SEBI-FULL-DEMAT",
+        "action_excerpt": "REQUIRE",
+        "effective_date": null,
+        "condition_logic": null,
+        "duty_categories": [
+          "CONDITIONAL"
+        ],
+        "required_action": "REQUIRE",
+        "source_evidence": null,
+        "affected_systems": [],
+        "requirement_type": "POLICY_REQUIREMENT",
+        "affected_entities": [
+          "BANK"
+        ],
+        "regulatory_domain": "SECURITISATION",
+        "document_reference": "https://example.invalid/prism-cma-development/c1-sebi-evaluation",
+        "original_statement": "Fictional development obligation. Regulatory domain: SECURITISATION. Applicable entity: BANK. Applicable operation: ISSUE_NOTE. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: REQUIRE. Effective date: 2026-01-01. Condition: note.dematerialised EQ true.",
+        "affected_operations": [
+          "ISSUE_NOTE"
+        ],
+        "external_references": [],
+        "related_obligations": [
+          "DEV-C1-SEBI-NEW-NOTE-FEATURE",
+          "DEV-C1-SEBI-PARTIAL-ASBA",
+          "DEV-C1-SEBI-REVIEW-AMBIGUOUS"
+        ],
+        "normalization_status": "COMPLETE",
+        "unsupported_concepts": [],
+        "extraction_confidence": "HIGH"
+      },
+      "obligation_description": "Fictional development obligation. Regulatory domain: SECURITISATION. Applicable entity: BANK. Applicable operation: ISSUE_NOTE. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: REQUIRE. Effective date: 2026-01-01. Condition: note.dematerialised EQ true.",
+      "retrieval_completeness": {
+        "reason": "All source chunks, structured records and searches verified",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "SYNTHETIC_DEVELOPMENT_ONLY:DEV-CMA-C1-SEBI:1.0:SECURITISATION",
+        "candidate_count": 35,
+        "regulatory_domain": "SECURITISATION",
+        "completeness_status": "SUFFICIENT",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 138,
+        "structured_inventory_status": "COMPLETE"
+      },
+      "routing_recommendation": "OWNER_APPROVAL",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    },
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "DEV-C1-SEBI-PARTIAL-ASBA",
+      "classification": "PARTIAL",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [
+        {
+          "concept": "asba.form.downloadable",
+          "existing": null,
+          "gap_type": "MISSING_CONDITION",
+          "required": {
+            "unit": null,
+            "value": true,
+            "concept": "asba.form.downloadable",
+            "currency": null,
+            "operator": "EQ"
+          }
+        }
+      ],
+      "source_evidence": {},
+      "matched_controls": [
+        {
+          "source_id": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CTRL",
+          "coverage_id": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CONTROL-COV",
+          "source_version": "1"
+        }
+      ],
+      "matched_policies": [],
+      "requirement_type": "OPERATIONAL_CONTROL",
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "PARTIALLY_COVERED",
+      "rea_compatibility": {
+        "reason": "Policy or procedural coverage does not itself establish a need for an executable rule",
+        "dsl_status": "NOT_APPLICABLE",
+        "rule_needed": "NOT_ESTABLISHED",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "Fictional Development Authority",
+        "claimed_sha256": null,
+        "document_reference": "https://example.invalid/prism-cma-development/c1-sebi-evaluation"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-KYC-SOURCE 1 ACTIVE 2026-01-01\nFictional KYC policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Investor identification. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-KYC-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-AML-SOURCE 1 ACTIVE 2026-01-01\nFictional AML policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Securities subscription monitoring. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-AML-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES development source\nFICTIONAL DEVELOPMENT DATASET DEV-CMA-MULTIDOMAIN 1.0. investor eligibility; bid validation; allotment review; settlement checks; investor disclosures",
+          "source_key": {
+            "document_id": "DEV-CMA-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ASBA-ONLINE\nASBA form publication\nFictional bank development procedure for asba form publication. The bank records asba.form.available for operation PUBLISH_ASBA_FORM; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "ASBA-ONLINE",
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ASBA-NUMBER\nASBA application numbering\nFictional bank development procedure for asba application numbering. The bank records asba.application_number.unique for operation ISSUE_ASBA_FORM; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "ASBA-NUMBER",
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-SECURITIES-SOURCE 1 2\nBid Validation\nFictional bank SECURITIES requirement to maintain bid validation; development example only.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "DEV-CMA-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 POOL\nAsset pool eligibility\nFictional bank development procedure for asset pool eligibility. The bank records pool.asset_eligible for operation VALIDATE_POOL; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "POOL",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-SECURITIES-SOURCE 1 3\nAllotment Review\nFictional bank SECURITIES requirement to maintain allotment review; development example only.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "DEV-CMA-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-POL 1.0 1\nASBA form publication\nFictional bank development procedure for asba form publication. The bank records asba.form.available for operation PUBLISH_ASBA_FORM; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-SECURITIES-02-POL 1.0 1\nBid Validation\nFictional bank SECURITIES requirement to maintain bid validation; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-SECURITIES-02-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-SECURITIES-01-POL 1.0 1\nInvestor Eligibility\nFictional bank SECURITIES requirement to maintain investor eligibility; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-SECURITIES-01-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITIES-ASBA-NUMBER-POL 1.0 1\nASBA application numbering\nFictional bank development procedure for asba application numbering. The bank records asba.application_number.unique for operation ISSUE_ASBA_FORM; this is not a regulator mandate.",
+          "source_key": {
+            "policy_id": "DEV-C1SEBI-SECURITIES-ASBA-NUMBER-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-SECURITIES-03-POL 1.0 1\nAllotment Review\nFictional bank SECURITIES requirement to maintain allotment review; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-SECURITIES-03-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CTRL 1 DEV-C1SEBI-SECURITIES-ASBA-ONLINE-POL\nMANUAL\nFictional operational control for asba form publication.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-POL",
+            "control_id": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-SECURITIES-01-CTRL 1 DEV-CMA-SECURITIES-01-POL\nMANUAL\nFictional operational control: review investor eligibility.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-01-POL",
+            "control_id": "DEV-CMA-SECURITIES-01-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITIES-ASBA-NUMBER-CTRL 1 DEV-C1SEBI-SECURITIES-ASBA-NUMBER-POL\nMANUAL\nFictional operational control for asba application numbering.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-C1SEBI-SECURITIES-ASBA-NUMBER-POL",
+            "control_id": "DEV-C1SEBI-SECURITIES-ASBA-NUMBER-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-SECURITIES-02-CTRL 1 DEV-CMA-SECURITIES-02-POL\nMANUAL\nFictional operational control: review bid validation.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-02-POL",
+            "control_id": "DEV-CMA-SECURITIES-02-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-LENDING-01-CTRL 1 DEV-CMA-LENDING-01-POL\nMANUAL\nFictional operational control: review loan eligibility.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-LENDING-01-POL",
+            "control_id": "DEV-CMA-LENDING-01-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-UPI-4 2 POL-UPI-4 SYN-CIRC-2 4 ACTIVE 2027-01-01\nUPI tier 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.\nProtect unverified transfers\nUnverified UPI transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-UPI-4",
+            "clause_id": "4",
+            "policy_id": "POL-UPI-4",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-UPI-4 1 POL-UPI-4 SYN-CIRC-2 4 HISTORICAL 2026-01-01 2027-01-01\nUPI tier 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.\nProtect unverified transfers\nUnverified UPI transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-UPI-4",
+            "clause_id": "4",
+            "policy_id": "POL-UPI-4",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-CASH-4 2 POL-CASH-4 SYN-CIRC-1 4 ACTIVE 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-CASH-4 1 POL-CASH-4 SYN-CIRC-1 4 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-CASH-3 2 POL-CASH-3 SYN-CIRC-1 3 ACTIVE 2027-01-01\nCASH tier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nProtect unverified transfers\nUnverified CASH transfers from INR 150000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-3",
+            "clause_id": "3",
+            "policy_id": "POL-CASH-3",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-2-4 SYN-CIRC-2 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-2",
+            "obligation_id": "SYN-CIRC-2-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1-3 SYN-CIRC-1 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-2-3 SYN-CIRC-2 3\nSynthetic requirement: block unverified UPI transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-2",
+            "obligation_id": "SYN-CIRC-2-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CIRC-3-4 SYN-CIRC-3 4\nSynthetic requirement: block unverified NEFT transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-3",
+            "obligation_id": "SYN-CIRC-3-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "value\": true}], \"regulatory_domain\": \"SECURITIES\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "true}], \"regulatory_domain\": \"OPERATIONAL_RISK\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-CMA-OPERATIONAL_RISK-02-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-CMA-OPERATIONAL_RISK-02-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "true}], \"regulatory_domain\": \"OPERATIONAL_RISK\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-CMA-OPERATIONAL_RISK-05-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-CMA-OPERATIONAL_RISK-05-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": ", \"value\": true}], \"regulatory_domain\": \"SECURITIES\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITIES-ASBA-NUMBER-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITIES-ASBA-NUMBER-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [],
+      "comparison_eligible": true,
+      "comparison_evidence": [
+        {
+          "gaps": [
+            {
+              "concept": "asba.form.downloadable",
+              "existing": null,
+              "gap_type": "MISSING_CONDITION",
+              "required": {
+                "unit": null,
+                "value": true,
+                "concept": "asba.form.downloadable",
+                "currency": null,
+                "operator": "EQ"
+              }
+            }
+          ],
+          "outcome": "PARTIALLY_COVERED",
+          "source_id": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CTRL",
+          "coverage_id": "DEV-C1SEBI-SECURITIES-ASBA-ONLINE-CONTROL-COV",
+          "source_type": "CONTROL",
+          "existing_scope": "FICTIONAL_BANK_DEVELOPMENT",
+          "required_scope": "FICTIONAL_BANK_DEVELOPMENT",
+          "source_version": "1",
+          "existing_action": "PUBLISH",
+          "required_action": "PUBLISH",
+          "existing_predicates": [
+            {
+              "unit": null,
+              "value": true,
+              "concept": "asba.form.available",
+              "currency": null,
+              "operator": "EQ"
+            }
+          ],
+          "required_predicates": [
+            {
+              "unit": null,
+              "value": true,
+              "concept": "asba.form.available",
+              "currency": null,
+              "operator": "EQ"
+            },
+            {
+              "unit": null,
+              "value": true,
+              "concept": "asba.form.downloadable",
+              "currency": null,
+              "operator": "EQ"
+            }
+          ]
+        }
+      ],
+      "human_review_reason": "",
+      "comparison_attempted": true,
+      "comparison_completed": true,
+      "human_review_required": false,
+      "normalized_requirement": {
+        "deadline": null,
+        "clause_id": null,
+        "regulator": "Fictional Development Authority",
+        "conditions": [
+          {
+            "unit": null,
+            "field": "asba.form.available",
+            "value": true,
+            "currency": null,
+            "operator": "EQ",
+            "source_excerpt": "asba.form.available EQ true"
+          },
+          {
+            "unit": null,
+            "field": "asba.form.downloadable",
+            "value": true,
+            "currency": null,
+            "operator": "EQ",
+            "source_excerpt": "asba.form.downloadable EQ true"
+          }
+        ],
+        "exceptions": [],
+        "parameters": [],
+        "change_type": null,
+        "applicability": "FICTIONAL_BANK_DEVELOPMENT",
+        "obligation_id": "DEV-C1-SEBI-PARTIAL-ASBA",
+        "action_excerpt": "Required action: PUBLISH",
+        "effective_date": null,
+        "condition_logic": "AND",
+        "duty_categories": [
+          "CONDITIONAL",
+          "PROCEDURE"
+        ],
+        "required_action": "PUBLISH",
+        "source_evidence": null,
+        "affected_systems": [],
+        "requirement_type": "OPERATIONAL_CONTROL",
+        "affected_entities": [
+          "BANK"
+        ],
+        "regulatory_domain": "SECURITIES",
+        "document_reference": "https://example.invalid/prism-cma-development/c1-sebi-evaluation",
+        "original_statement": "Fictional development obligation. Regulatory domain: SECURITIES. Applicable entity: BANK. Applicable operation: PUBLISH_ASBA_FORM. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: PUBLISH. Effective date: 2026-01-01. Both conditions are required (AND): asba.form.available EQ true; asba.form.downloadable EQ true.",
+        "affected_operations": [
+          "PUBLISH_ASBA_FORM"
+        ],
+        "external_references": [],
+        "related_obligations": [
+          "DEV-C1-SEBI-FULL-DEMAT",
+          "DEV-C1-SEBI-NEW-NOTE-FEATURE",
+          "DEV-C1-SEBI-REVIEW-AMBIGUOUS"
+        ],
+        "normalization_status": "COMPLETE",
+        "unsupported_concepts": [],
+        "extraction_confidence": "HIGH"
+      },
+      "obligation_description": "Fictional development obligation. Regulatory domain: SECURITIES. Applicable entity: BANK. Applicable operation: PUBLISH_ASBA_FORM. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: PUBLISH. Effective date: 2026-01-01. Both conditions are required (AND): asba.form.available EQ true; asba.form.downloadable EQ true.",
+      "retrieval_completeness": {
+        "reason": "All source chunks, structured records and searches verified",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "SYNTHETIC_DEVELOPMENT_ONLY:DEV-CMA-C1-SEBI:1.0:SECURITIES",
+        "candidate_count": 35,
+        "regulatory_domain": "SECURITIES",
+        "completeness_status": "SUFFICIENT",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 138,
+        "structured_inventory_status": "COMPLETE"
+      },
+      "routing_recommendation": "OWNER_APPROVAL",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    },
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "DEV-C1-SEBI-NEW-NOTE-FEATURE",
+      "classification": "NEW",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [
+        {
+          "gap_type": "NO_APPLICABLE_COVERAGE",
+          "description": "No applicable structured coverage in SYNTHETIC_DEVELOPMENT_ONLY:DEV-CMA-C1-SEBI:1.0:SECURITISATION"
+        }
+      ],
+      "source_evidence": {},
+      "matched_controls": [],
+      "matched_policies": [],
+      "requirement_type": "POLICY_REQUIREMENT",
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "NOT_COVERED",
+      "rea_compatibility": {
+        "reason": "Policy or procedural coverage does not itself establish a need for an executable rule",
+        "dsl_status": "NOT_APPLICABLE",
+        "rule_needed": "NOT_ESTABLISHED",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "Fictional Development Authority",
+        "claimed_sha256": null,
+        "document_reference": "https://example.invalid/prism-cma-development/c1-sebi-evaluation"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-KYC-SOURCE 1 ACTIVE 2026-01-01\nFictional KYC policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Investor identification. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-KYC-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-AML-SOURCE 1 ACTIVE 2026-01-01\nFictional AML policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Securities subscription monitoring. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-AML-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-PAYMENTS-SOURCE 1 ACTIVE 2026-01-01\nFictional PAYMENTS development source\nFICTIONAL DEVELOPMENT DATASET DEV-CMA-MULTIDOMAIN 1.0. payment validation; transfer authorization; payment limits; beneficiary review; payment exceptions",
+          "source_key": {
+            "document_id": "DEV-CMA-PAYMENTS-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 POOL\nAsset pool eligibility\nFictional bank development procedure for asset pool eligibility. The bank records pool.asset_eligible for operation VALIDATE_POOL; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "POOL",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-SECURITIES-SOURCE 1 2\nBid Validation\nFictional bank SECURITIES requirement to maintain bid validation; development example only.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "DEV-CMA-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-SECURITIES-SOURCE 1 3\nAllotment Review\nFictional bank SECURITIES requirement to maintain allotment review; development example only.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "DEV-CMA-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-CUSTOMER_PROTECTION-SOURCE 1 4\nConsent Handling\nFictional bank CUSTOMER_PROTECTION requirement to maintain consent handling; development example only.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "DEV-CMA-CUSTOMER_PROTECTION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-LENDING-SOURCE 1 2\nCollateral Review\nFictional bank LENDING requirement to maintain collateral review; development example only.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "DEV-CMA-LENDING-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-CMA-SECURITIES-02-POL 1.0 1\nBid Validation\nFictional bank SECURITIES requirement to maintain bid validation; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-SECURITIES-02-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-SECURITIES-03-POL 1.0 1\nAllotment Review\nFictional bank SECURITIES requirement to maintain allotment review; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-SECURITIES-03-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-PAYMENTS-01-POL 1.0 1\nPayment Validation\nFictional bank PAYMENTS requirement to maintain payment validation; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-PAYMENTS-01-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-PAYMENTS-04-POL 1.0 1\nBeneficiary Review\nFictional bank PAYMENTS requirement to maintain beneficiary review; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-PAYMENTS-04-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-LENDING-02-POL 1.0 1\nCollateral Review\nFictional bank LENDING requirement to maintain collateral review; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-LENDING-02-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-CMA-LENDING-01-CTRL 1 DEV-CMA-LENDING-01-POL\nMANUAL\nFictional operational control: review loan eligibility.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-LENDING-01-POL",
+            "control_id": "DEV-CMA-LENDING-01-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-PAYMENTS-01-CTRL 1 DEV-CMA-PAYMENTS-01-POL\nMANUAL\nFictional operational control: review payment validation.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-PAYMENTS-01-POL",
+            "control_id": "DEV-CMA-PAYMENTS-01-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-SECURITIES-01-CTRL 1 DEV-CMA-SECURITIES-01-POL\nMANUAL\nFictional operational control: review investor eligibility.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-01-POL",
+            "control_id": "DEV-CMA-SECURITIES-01-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-SECURITIES-02-CTRL 1 DEV-CMA-SECURITIES-02-POL\nMANUAL\nFictional operational control: review bid validation.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-02-POL",
+            "control_id": "DEV-CMA-SECURITIES-02-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-LENDING-04-CTRL 1 DEV-CMA-LENDING-04-POL\nMANUAL\nFictional operational control: review loan disclosures.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-LENDING-04-POL",
+            "control_id": "DEV-CMA-LENDING-04-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-CASH-4 2 POL-CASH-4 SYN-CIRC-1 4 ACTIVE 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-CASH-3 2 POL-CASH-3 SYN-CIRC-1 3 ACTIVE 2027-01-01\nCASH tier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nProtect unverified transfers\nUnverified CASH transfers from INR 150000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-3",
+            "clause_id": "3",
+            "policy_id": "POL-CASH-3",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-UPI-4 2 POL-UPI-4 SYN-CIRC-2 4 ACTIVE 2027-01-01\nUPI tier 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.\nProtect unverified transfers\nUnverified UPI transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-UPI-4",
+            "clause_id": "4",
+            "policy_id": "POL-UPI-4",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-UPI-4 1 POL-UPI-4 SYN-CIRC-2 4 HISTORICAL 2026-01-01 2027-01-01\nUPI tier 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.\nProtect unverified transfers\nUnverified UPI transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-UPI-4",
+            "clause_id": "4",
+            "policy_id": "POL-UPI-4",
+            "document_id": "SYN-CIRC-2",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-CASH-4 1 POL-CASH-4 SYN-CIRC-1 4 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-1-3 SYN-CIRC-1 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-2-4 SYN-CIRC-2 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-2",
+            "obligation_id": "SYN-CIRC-2-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-1-2 SYN-CIRC-1 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-2"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CIRC-2-3 SYN-CIRC-2 3\nSynthetic requirement: block unverified UPI transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-2",
+            "obligation_id": "SYN-CIRC-2-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-RETENTION-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-RETENTION-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-DEMAT-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-DEMAT-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": ": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-TICKET-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-TICKET-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"POLICY_REQUIREMENT\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-POL\", \"source_type\": \"POLICY\", \"source_version\": \"1.0\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-POLICY-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [],
+      "comparison_eligible": true,
+      "comparison_evidence": [],
+      "human_review_reason": "",
+      "comparison_attempted": true,
+      "comparison_completed": true,
+      "human_review_required": false,
+      "normalized_requirement": {
+        "deadline": null,
+        "clause_id": null,
+        "regulator": "Fictional Development Authority",
+        "conditions": [
+          {
+            "unit": null,
+            "field": "note.new_feature_verified",
+            "value": true,
+            "currency": null,
+            "operator": "EQ",
+            "source_excerpt": "note.new_feature_verified EQ true"
+          }
+        ],
+        "exceptions": [],
+        "parameters": [],
+        "change_type": null,
+        "applicability": "FICTIONAL_BANK_DEVELOPMENT",
+        "obligation_id": "DEV-C1-SEBI-NEW-NOTE-FEATURE",
+        "action_excerpt": "VERIFY",
+        "effective_date": null,
+        "condition_logic": null,
+        "duty_categories": [
+          "VERIFICATION",
+          "CONDITIONAL"
+        ],
+        "required_action": "VERIFY",
+        "source_evidence": null,
+        "affected_systems": [],
+        "requirement_type": "POLICY_REQUIREMENT",
+        "affected_entities": [
+          "BANK"
+        ],
+        "regulatory_domain": "SECURITISATION",
+        "document_reference": "https://example.invalid/prism-cma-development/c1-sebi-evaluation",
+        "original_statement": "Fictional development obligation. Regulatory domain: SECURITISATION. Applicable entity: BANK. Applicable operation: CHECK_NEW_NOTE_FEATURE. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: VERIFY. Effective date: 2026-01-01. Condition: note.new_feature_verified EQ true.",
+        "affected_operations": [
+          "CHECK_NEW_NOTE_FEATURE"
+        ],
+        "external_references": [],
+        "related_obligations": [
+          "DEV-C1-SEBI-FULL-DEMAT",
+          "DEV-C1-SEBI-PARTIAL-ASBA",
+          "DEV-C1-SEBI-REVIEW-AMBIGUOUS"
+        ],
+        "normalization_status": "COMPLETE",
+        "unsupported_concepts": [],
+        "extraction_confidence": "HIGH"
+      },
+      "obligation_description": "Fictional development obligation. Regulatory domain: SECURITISATION. Applicable entity: BANK. Applicable operation: CHECK_NEW_NOTE_FEATURE. Applicability: FICTIONAL_BANK_DEVELOPMENT. Required action: VERIFY. Effective date: 2026-01-01. Condition: note.new_feature_verified EQ true.",
+      "retrieval_completeness": {
+        "reason": "All source chunks, structured records and searches verified",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "SYNTHETIC_DEVELOPMENT_ONLY:DEV-CMA-C1-SEBI:1.0:SECURITISATION",
+        "candidate_count": 35,
+        "regulatory_domain": "SECURITISATION",
+        "completeness_status": "SUFFICIENT",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 138,
+        "structured_inventory_status": "COMPLETE"
+      },
+      "routing_recommendation": "OWNER_APPROVAL",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    },
+    {
+      "registry": {
+        "fields": [
+          "customer.pan_verified",
+          "txn.amount",
+          "txn.channel",
+          "txn.currency"
+        ],
+        "actions": [
+          "BLOCK"
+        ],
+        "operators": [
+          "EQ",
+          "GTE"
+        ]
+      },
+      "existing_rule": null,
+      "matched_rules": [],
+      "obligation_id": "DEV-C1-SEBI-REVIEW-AMBIGUOUS",
+      "classification": "HUMAN_REVIEW",
+      "evidence_trust": "LOCAL_DEMO",
+      "identified_gaps": [
+        {
+          "gap_type": "INSUFFICIENT_EVIDENCE",
+          "description": "Regulatory interpretation needs human review"
+        }
+      ],
+      "source_evidence": {},
+      "matched_controls": [],
+      "matched_policies": [],
+      "requirement_type": "OPERATIONAL_CONTROL",
+      "retrieval_status": "PARTIAL",
+      "comparison_status": "NOT_VERIFIED",
+      "rea_compatibility": {
+        "reason": "Policy or procedural coverage does not itself establish a need for an executable rule",
+        "dsl_status": "NOT_APPLICABLE",
+        "rule_needed": "NOT_ESTABLISHED",
+        "proposal_status": "NOT_GENERATED",
+        "human_approval_required": true
+      },
+      "regulatory_source": {
+        "regulator": "Fictional Development Authority",
+        "claimed_sha256": null,
+        "document_reference": "https://example.invalid/prism-cma-development/c1-sebi-evaluation"
+      },
+      "registry_supported": false,
+      "retrieved_evidence": [
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITISATION policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Dematerialised note handling; Minimum note ticket check; SPE operational arrangements; Amortised-value transfer exception; Asset pool eligibility; Originator risk retention; Securitisation reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-C1SEBI-AML-SOURCE 1 ACTIVE 2026-01-01\nFictional AML policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Securities subscription monitoring. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-AML-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-C1SEBI-KYC-SOURCE 1 ACTIVE 2026-01-01\nFictional KYC policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; Investor identification. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-KYC-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES policy collection\nFICTIONAL BANK DEVELOPMENT SOURCE DEV-CMA-C1-SEBI 1.0; ASBA form publication; ASBA application numbering; Prospectus access; Investor PAN and depository matching; Bid lot checks; Authorized ASBA fund blocking; Bid revision receipt; Registered-bid allotment check; Issue information reporting. These are not regulatory mandates.",
+          "source_key": {
+            "document_id": "DEV-C1SEBI-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-SECURITIES-SOURCE 1 ACTIVE 2026-01-01\nFictional SECURITIES development source\nFICTIONAL DEVELOPMENT DATASET DEV-CMA-MULTIDOMAIN 1.0. investor eligibility; bid validation; allotment review; settlement checks; investor disclosures",
+          "source_key": {
+            "document_id": "DEV-CMA-SECURITIES-SOURCE",
+            "effective_date": "2026-01-01",
+            "document_status": "ACTIVE",
+            "document_version": 1
+          },
+          "source_type": "documents",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-CMA-SECURITIES-SOURCE 1 3\nAllotment Review\nFictional bank SECURITIES requirement to maintain allotment review; development example only.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "DEV-CMA-SECURITIES-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-AML-SOURCE 1 4\nCase Review\nFictional bank AML requirement to maintain case review; development example only.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "DEV-CMA-AML-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-CUSTOMER_PROTECTION-SOURCE 1 4\nConsent Handling\nFictional bank CUSTOMER_PROTECTION requirement to maintain consent handling; development example only.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "DEV-CMA-CUSTOMER_PROTECTION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-C1SEBI-SECURITISATION-SOURCE 1 POOL\nAsset pool eligibility\nFictional bank development procedure for asset pool eligibility. The bank records pool.asset_eligible for operation VALIDATE_POOL; this is not a regulator mandate.",
+          "source_key": {
+            "clause_id": "POOL",
+            "document_id": "DEV-C1SEBI-SECURITISATION-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-LENDING-SOURCE 1 2\nCollateral Review\nFictional bank LENDING requirement to maintain collateral review; development example only.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "DEV-CMA-LENDING-SOURCE",
+            "document_version": 1
+          },
+          "source_type": "clauses",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-CMA-SECURITIES-03-POL 1.0 1\nAllotment Review\nFictional bank SECURITIES requirement to maintain allotment review; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-SECURITIES-03-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-AML-04-POL 1.0 1\nCase Review\nFictional bank AML requirement to maintain case review; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-AML-04-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-LENDING-02-POL 1.0 1\nCollateral Review\nFictional bank LENDING requirement to maintain collateral review; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-LENDING-02-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-PAYMENTS-04-POL 1.0 1\nBeneficiary Review\nFictional bank PAYMENTS requirement to maintain beneficiary review; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-PAYMENTS-04-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-CUSTOMER_PROTECTION-04-POL 1.0 1\nConsent Handling\nFictional bank CUSTOMER_PROTECTION requirement to maintain consent handling; development example only.",
+          "source_key": {
+            "policy_id": "DEV-CMA-CUSTOMER_PROTECTION-04-POL",
+            "policy_version": "1.0",
+            "policy_section_id": "1"
+          },
+          "source_type": "sections",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "DEV-CMA-SECURITIES-01-CTRL 1 DEV-CMA-SECURITIES-01-POL\nMANUAL\nFictional operational control: review investor eligibility.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-01-POL",
+            "control_id": "DEV-CMA-SECURITIES-01-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "DEV-CMA-LENDING-02-CTRL 1 DEV-CMA-LENDING-02-POL\nMANUAL\nFictional operational control: review collateral review.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-LENDING-02-POL",
+            "control_id": "DEV-CMA-LENDING-02-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "DEV-CMA-SECURITIES-03-CTRL 1 DEV-CMA-SECURITIES-03-POL\nMANUAL\nFictional operational control: review allotment review.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-03-POL",
+            "control_id": "DEV-CMA-SECURITIES-03-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "DEV-CMA-LENDING-04-CTRL 1 DEV-CMA-LENDING-04-POL\nMANUAL\nFictional operational control: review loan disclosures.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-LENDING-04-POL",
+            "control_id": "DEV-CMA-LENDING-04-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "DEV-CMA-SECURITIES-05-CTRL 1 DEV-CMA-SECURITIES-05-POL\nMANUAL\nFictional operational control: review investor disclosures.",
+          "source_key": {
+            "version": 1,
+            "policy_id": "DEV-CMA-SECURITIES-05-POL",
+            "control_id": "DEV-CMA-SECURITIES-05-CTRL"
+          },
+          "source_type": "controls",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "RULE-CASH-4 2 POL-CASH-4 SYN-CIRC-1 4 ACTIVE 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 200000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "RULE-CASH-3 2 POL-CASH-3 SYN-CIRC-1 3 ACTIVE 2027-01-01\nCASH tier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nProtect unverified transfers\nUnverified CASH transfers from INR 150000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-3",
+            "clause_id": "3",
+            "policy_id": "POL-CASH-3",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "RULE-CASH-4 1 POL-CASH-4 SYN-CIRC-1 4 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.\nProtect unverified transfers\nUnverified CASH transfers from INR 400000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-4",
+            "clause_id": "4",
+            "policy_id": "POL-CASH-4",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "RULE-CASH-3 1 POL-CASH-3 SYN-CIRC-1 3 HISTORICAL 2026-01-01 2027-01-01\nCASH tier 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.\nProtect unverified transfers\nUnverified CASH transfers from INR 300000\nBlock qualifying transfers\nInitial synthetic baseline",
+          "source_key": {
+            "rule_id": "RULE-CASH-3",
+            "clause_id": "3",
+            "policy_id": "POL-CASH-3",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "HISTORICAL",
+            "effective_to": "2027-01-01",
+            "rule_version": 1,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "RULE-CASH-1 2 POL-CASH-1 SYN-CIRC-1 1 ACTIVE 2027-01-01\nCASH tier 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.\nProtect unverified transfers\nUnverified CASH transfers from INR 50000\nBlock qualifying transfers\nLower synthetic threshold",
+          "source_key": {
+            "rule_id": "RULE-CASH-1",
+            "clause_id": "1",
+            "policy_id": "POL-CASH-1",
+            "document_id": "SYN-CIRC-1",
+            "rule_status": "ACTIVE",
+            "effective_to": null,
+            "rule_version": 2,
+            "effective_from": "2027-01-01"
+          },
+          "source_type": "rules",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "SYN-CIRC-1-4 SYN-CIRC-1 4\nSynthetic requirement: block unverified CASH transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "SYN-CIRC-1-3 SYN-CIRC-1 3\nSynthetic requirement: block unverified CASH transfers at or above INR 150000.",
+          "source_key": {
+            "clause_id": "3",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-3"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "SYN-CIRC-1-2 SYN-CIRC-1 2\nSynthetic requirement: block unverified CASH transfers at or above INR 100000.",
+          "source_key": {
+            "clause_id": "2",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-2"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "SYN-CIRC-1-1 SYN-CIRC-1 1\nSynthetic requirement: block unverified CASH transfers at or above INR 50000.",
+          "source_key": {
+            "clause_id": "1",
+            "document_id": "SYN-CIRC-1",
+            "obligation_id": "SYN-CIRC-1-1"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "SYN-CIRC-2-4 SYN-CIRC-2 4\nSynthetic requirement: block unverified UPI transfers at or above INR 200000.",
+          "source_key": {
+            "clause_id": "4",
+            "document_id": "SYN-CIRC-2",
+            "obligation_id": "SYN-CIRC-2-4"
+          },
+          "source_type": "obligations",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.01639344262295082,
+          "excerpt": "true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-POOL-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-POOL-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.016129032258064516,
+          "excerpt": "value\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-SPE-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-SPE-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015873015873015872,
+          "excerpt": "regulatory_domain\": \"KYC\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-CMA-KYC-01-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-CMA-KYC-01-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015625,
+          "excerpt": "\": true}], \"regulatory_domain\": \"SECURITISATION\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-C1SEBI-SECURITISATION-DEMAT-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"threshold_policy\": \"EXACT\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-C1SEBI-SECURITISATION-DEMAT-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        },
+        {
+          "score": 0.015384615384615385,
+          "excerpt": "true}], \"regulatory_domain\": \"OPERATIONAL_RISK\", \"requirement_type\": \"OPERATIONAL_CONTROL\", \"scope\": \"FICTIONAL_BANK_DEVELOPMENT\", \"source_id\": \"DEV-CMA-OPERATIONAL_RISK-02-CTRL\", \"source_type\": \"CONTROL\", \"source_version\": \"1\", \"synthetic\": true, \"tenant_id\": \"BANK-001\", \"verification_state\": \"DEVELOPMENT_TRUSTED\"}",
+          "source_key": {
+            "coverage_id": "DEV-CMA-OPERATIONAL_RISK-02-CONTROL-COV",
+            "effective_to": null,
+            "effective_from": "2026-01-01"
+          },
+          "source_type": "cma_coverage",
+          "verification_state": "CANDIDATE"
+        }
+      ],
+      "comparison_blockers": [
+        "NORMALIZATION_REVIEW",
+        "UNSUPPORTED_NORMALIZATION"
+      ],
+      "comparison_eligible": false,
+      "comparison_evidence": [],
+      "human_review_reason": "Regulatory interpretation needs human review",
+      "comparison_attempted": false,
+      "comparison_completed": false,
+      "human_review_required": true,
+      "normalized_requirement": {
+        "deadline": null,
+        "clause_id": null,
+        "regulator": "Fictional Development Authority",
+        "conditions": [],
+        "exceptions": [],
+        "parameters": [],
+        "change_type": null,
+        "applicability": "FICTIONAL_BANK_DEVELOPMENT",
+        "obligation_id": "DEV-C1-SEBI-REVIEW-AMBIGUOUS",
+        "action_excerpt": "review securities controls",
+        "effective_date": null,
+        "condition_logic": null,
+        "duty_categories": [],
+        "required_action": "review securities controls",
+        "source_evidence": null,
+        "affected_systems": [],
+        "requirement_type": "OPERATIONAL_CONTROL",
+        "affected_entities": [
+          "BANK"
+        ],
+        "regulatory_domain": null,
+        "document_reference": "https://example.invalid/prism-cma-development/c1-sebi-evaluation",
+        "original_statement": "In the FICTIONAL_BANK_DEVELOPMENT scope, BANK should review securities controls when appropriate; the condition and action are to be determined.",
+        "affected_operations": [],
+        "external_references": [],
+        "related_obligations": [
+          "DEV-C1-SEBI-FULL-DEMAT",
+          "DEV-C1-SEBI-PARTIAL-ASBA",
+          "DEV-C1-SEBI-NEW-NOTE-FEATURE"
+        ],
+        "normalization_status": "AMBIGUOUS",
+        "unsupported_concepts": [
+          "condition and action are to be determined"
+        ],
+        "extraction_confidence": "HIGH"
+      },
+      "obligation_description": "In the FICTIONAL_BANK_DEVELOPMENT scope, BANK should review securities controls when appropriate; the condition and action are to be determined.",
+      "retrieval_completeness": {
+        "reason": "Structured coverage inventory is incomplete",
+        "index_status": "CURRENT",
+        "search_errors": [],
+        "declared_scope": "BANKING_REPOSITORY_UNPROVEN",
+        "candidate_count": 35,
+        "regulatory_domain": null,
+        "completeness_status": "PARTIAL",
+        "repositories_checked": [
+          "banking"
+        ],
+        "source_types_checked": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "repositories_required": [
+          "banking"
+        ],
+        "source_types_required": [
+          "documents",
+          "clauses",
+          "sections",
+          "controls",
+          "rules",
+          "obligations",
+          "cma_coverage"
+        ],
+        "semantic_search_status": "COMPLETE",
+        "structured_search_status": "COMPLETE",
+        "structured_candidate_count": 138,
+        "structured_inventory_status": "INCOMPLETE"
+      },
+      "routing_recommendation": "OWNER_REVIEW",
+      "executable_rule_applicability": "NOT_ASSESSED"
+    }
+  ],
+  "workflow_id": "65cdda4b-be44-465b-8e55-bd9fef08b06c",
+  "message_type": "CMA_RESULT",
+  "source_agent": "CMA",
+  "target_agent": "ORCHESTRATOR",
+  "correlation_id": "CONSOLE-20148aff-a2c2-4d64-8232-20af82ab59dc",
+  "schema_version": "2.0-provisional"
+}

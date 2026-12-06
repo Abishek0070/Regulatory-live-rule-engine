@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "message_id": "e141edc3-3319-4c90-a9d8-0d7b4c7e5e33",
+  "workflow_id": "SAMPLE-WF",
+  "task_id": "SAMPLE-PARTIAL",
+  "correlation_id": "SAMPLE-CORR",
+  "tenant_id": "BANK-001",
+  "source_agent": "CMA",
+  "target_agent": "ORCHESTRATOR",
+  "message_type": "CMA_RESULT",
+  "processing": {
+    "status": "COMPLETED",
+    "error": null
+  },
+  "obligations": [
+    {
+      "obligation_id": "SAMPLE-PARTIAL",
+      "classification": "PARTIAL",
+      "regulatory_source": {
+        "document_id": "SYNTHETIC-EXAMPLE",
+        "clause_id": "1"
+      },
+      "obligation_description": "Synthetic example: block unverified INR CASH transfers at or above 50000.",
+      "matched_policies": [
+        {
+          "policy_id": "POL-CASH-1",
+          "version": "1.0",
+          "section": "1"
+        }
+      ],
+      "existing_rule": {
+        "rule_id": "RULE-CASH-1",
+        "version": 1
+      },
+      "identified_gaps": [
+        {
+          "field": "txn.amount",
+          "operator": "GTE",
+          "existing_value": 100000,
+          "required_value": 50000,
+          "gap_type": "THRESHOLD_MISMATCH"
+        }
+      ],
+      "rule_requirements": {
+        "conditions": [
+          {
+            "field": "txn.channel",
+            "operator": "EQ",
+            "value": "CASH"
+          },
+          {
+            "field": "txn.currency",
+            "operator": "EQ",
+            "value": "INR"
+          },
+          {
+            "field": "customer.pan_verified",
+            "operator": "EQ",
+            "value": false
+          },
+          {
+            "field": "txn.amount",
+            "operator": "GTE",
+            "value": 50000
+          }
+        ],
+        "condition_logic": "AND",
+        "required_action": "BLOCK",
+        "severity": "HIGH",
+        "effective_date": "2026-06-01"
+      },
+      "evidence": {
+        "regulatory_clause": "1",
+        "comparison_method": "DETERMINISTIC"
+      }
+    }
+  ],
+  "approval": {
+    "status": "PENDING",
+    "approved_by": null,
+    "approved_at": null
+  }
+}

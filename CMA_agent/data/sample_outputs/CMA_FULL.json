@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "message_id": "f96d69d7-fd24-43b8-b1ea-9cfce9b22aa8",
+  "workflow_id": "VERIFY-WF-FULL",
+  "task_id": "VERIFY-FULL",
+  "correlation_id": "6d70257f-e10a-4dc6-b397-c9005d0a9229",
+  "tenant_id": "BANK-001",
+  "source_agent": "CMA",
+  "target_agent": "ORCHESTRATOR",
+  "message_type": "CMA_RESULT",
+  "processing": {
+    "status": "COMPLETED",
+    "error": null
+  },
+  "obligations": [
+    {
+      "obligation_id": "SYN-CIRC-1-1",
+      "classification": "FULL",
+      "regulatory_source": {
+        "document_id": "SYN-CIRC-1",
+        "clause_id": "1"
+      },
+      "obligation_description": "Synthetic requirement: block unverified CASH transfers at or above INR 50000.",
+      "matched_policies": [
+        {
+          "policy_id": "POL-CASH-1",
+          "version": "1.0",
+          "section": "1"
+        }
+      ],
+      "existing_rule": {
+        "rule_id": "RULE-CASH-1",
+        "version": 2
+      },
+      "identified_gaps": [],
+      "rule_requirements": {
+        "conditions": [
+          {
+            "field": "txn.channel",
+            "operator": "EQ",
+            "value": "CASH"
+          },
+          {
+            "field": "txn.amount",
+            "operator": "GTE",
+            "value": 50000
+          },
+          {
+            "field": "customer.pan_verified",
+            "operator": "EQ",
+            "value": false
+          },
+          {
+            "field": "txn.currency",
+            "operator": "EQ",
+            "value": "INR"
+          }
+        ],
+        "condition_logic": "AND",
+        "required_action": "BLOCK",
+        "severity": "HIGH",
+        "effective_date": "2027-01-01"
+      },
+      "evidence": {
+        "regulatory_clause": "1",
+        "comparison_method": "DETERMINISTIC"
+      }
+    }
+  ],
+  "approval": {
+    "status": "PENDING",
+    "approved_by": null,
+    "approved_at": null
+  }
+}
