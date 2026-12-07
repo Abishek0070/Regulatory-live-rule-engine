@@ -20,7 +20,6 @@ const names = {submitted:'Circular submitted',cached:'Reused verified extraction
  awaiting_approval:'Awaiting human review',ria_completed:'RIA extraction completed',handoff_pending:'Handoff storage pending',ria_stopped:'Extraction stopped',completed:'Mapping completed',reviewed:'Mapping reviewed',failed:'Processing failed',
  ...Object.fromEntries([...stages.RIA,...stages.CMA])}
 const empty = {workflow: {}, ria: null, handoff: null}
-const text = value => Array.isArray(value) ? value.join(', ') : value
 const pretty = value => value?.replaceAll('_',' ').toLowerCase()
 const time = at => new Date(at.replace(' ', 'T') + 'Z').toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})
 
@@ -65,8 +64,6 @@ function Obligation({item, mapped=false}) {
           <code>{e.id}</code>{e.system_id && <p>System · {e.system_id}</p>}<blockquote>{e.quote}</blockquote>
         </div>)}</>}
       </> : <>
-        <dl>{[['Conditions',item.conditions],['Exceptions',item.exceptions],['Deadline',item.deadline]].map(([label,value]) =>
-          <div key={label}><dt>{label}</dt><dd>{text(value) || '—'}</dd></div>)}</dl>
         {(item.citations?.length ? item.citations : item.citation ? [item.citation] : []).map((c,i) => <div className="evidence" key={i}>
           <strong>Source evidence · Page {c.page}</strong><blockquote>{c.quote}</blockquote>
         </div>)}
