@@ -1,7 +1,7 @@
 import hashlib
 import pytest
-from RIA_agent import security
-from RIA_agent.security import target, verify, verdict
+from agents.RIA_agent import security
+from agents.RIA_agent.security import target, verify, verdict
 
 def test_scanner_can_use_local_daemon(monkeypatch):
     monkeypatch.setenv("CLAMAV_HOST", "127.0.0.1")

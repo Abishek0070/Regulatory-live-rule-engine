@@ -132,7 +132,7 @@ async def parse_request(request:Request):
             if len(data)+len(chunk)>16*1024**2:
                 raise HTTPException(413)
             data.extend(chunk)
-        proc=await asyncio.create_subprocess_exec(sys.executable,"-m","RIA_agent.document_parser",
+        proc=await asyncio.create_subprocess_exec(sys.executable,"-m","agents.RIA_agent.document_parser",
             stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.DEVNULL,start_new_session=True)
         try:
