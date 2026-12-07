@@ -10,7 +10,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 
-BUCKET = "ria-artifacts"
+BUCKET = "agent-artifact"
 CMA_BUCKET = "cma-handoffs"
 
 

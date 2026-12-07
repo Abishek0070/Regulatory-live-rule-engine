@@ -1,15 +1,13 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {motion, MotionConfig} from 'motion/react'
-import {ArrowRight, Check, ChevronDown, CircleAlert, Clock3, FileCheck2, FileText, GitBranch, Layers3, ListChecks, LockKeyhole, RotateCw, ShieldCheck, Workflow} from 'lucide-react'
+import {ArrowRight, Check, ChevronDown, CircleAlert, Clock3, FileCheck2, FileText, GitBranch, Layers3, LockKeyhole, RotateCw, ShieldCheck, Workflow} from 'lucide-react'
 import {Button} from './button'
 import './style.css'
 
 const agents = [
   {id: 'RIA', name: 'Regulatory intake', icon: FileText},
   {id: 'CMA', name: 'Compliance mapping', icon: GitBranch},
-  {id: 'REA', name: 'Rule evaluation', icon: ListChecks},
-  {id: 'ARA', name: 'Audit and reporting', icon: ShieldCheck},
 ]
 const stages = {
   RIA: [['verification','Source verification'],['scan','Safety scan'],['parse','Document parsing'],['extract','Extraction and validation'],['storage','Artifact storage']],
@@ -73,7 +71,7 @@ function Obligation({item, mapped=false}) {
 }
 
 function App() {
-  const [selected,setSelected] = useState(() => sessionStorage.getItem("workflow-agent") || "RIA")
+  const [selected,setSelected] = useState(() => sessionStorage.getItem("workflow-agent") === "CMA" ? "CMA" : "RIA")
   const [rows,setRows] = useState([])
   const [key,setKey] = useState(() => new URLSearchParams(location.search).get('workflow') || '')
   const [view,setView] = useState(empty)
@@ -234,13 +232,12 @@ function App() {
             {task.status.state === 'completed' && <div className="actions">
               <Button variant="outline" disabled={reviewed || Boolean(busy)} onClick={() => act('review-cma', () =>
                 api('/'+key+'/cma-review',post({approved:true,sha256:view.cma_checksum})))}><Check size={17}/>{reviewed ? 'Reviewed' : 'Mark reviewed'}</Button>
-              <Button disabled>Proceed to REA <LockKeyhole size={15}/></Button>
             </div>}
           </section>}
         </> : <section className="panel locked">
           <span className="lock-icon"><LockKeyhole size={23}/></span>
           <h2>{selected} is locked</h2>
-          <p>{selected === 'CMA' ? workflow.state === 'RIA_COMPLETED' ? 'This submission is RIA-only.' : 'Approve the extracted RIA handoff to open compliance mapping.' : 'This agent is reserved for a future workflow stage.'}</p>
+          <p>{workflow.state === 'RIA_COMPLETED' ? 'This submission is RIA-only.' : 'Approve the extracted RIA handoff to open compliance mapping.'}</p>
           {selected === 'CMA' && <Button variant="outline" onClick={() => setSelected('RIA')}>Go to RIA <ArrowRight size={16}/></Button>}
         </section>}
         {key && (selected === 'RIA' || selected === 'CMA' && unlocked) && <section className="panel log-panel">

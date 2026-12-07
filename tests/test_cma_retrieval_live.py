@@ -4,7 +4,7 @@ from datetime import date
 
 from bank_repository.connection import connect
 from bank_repository.models import ClauseKey
-from bank_repository.retrieval import Search, get_bank_profile, get_banking_systems, get_clause, get_linked_rules, search_policies
+from agents.cma_agent.retrieval import Search, get_bank_profile, get_banking_systems, get_clause, get_linked_rules, search_policies
 
 
 @unittest.skipUnless(os.getenv("BANK_RUN_INTEGRATION") == "1", "Requires separately seeded bank project")

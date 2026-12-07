@@ -4,9 +4,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from .connection import connect
-from .models import ClauseKey, Predicate, Profile, System
-from .providers import Embeddings
+from bank_repository.connection import connect
+from bank_repository.models import ClauseKey, Predicate, Profile, System
+from bank_repository.providers import Embeddings
 
 
 class Evidence(ClauseKey):

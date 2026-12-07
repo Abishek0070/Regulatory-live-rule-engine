@@ -14,6 +14,7 @@ def test_a2a_dispatch_persists_result_and_replays_once(tmp_path, monkeypatch):
         calls.append(ref)
         return {"obligations": [{"tag": tag} for tag in ("COVERED", "PARTIAL", "NEW")]}
 
+    monkeypatch.setattr(cma_agent, "publish_cma_audit", lambda *_: {"bucket": "agent-artifact"})
     monkeypatch.setattr(cma_agent, "publish_rea_handoff", lambda ref, task: {
         "bucket": "rea-handoff", "object_path": "test.json", "sha256": "b" * 64,
     })
@@ -43,7 +44,7 @@ def test_a2a_dispatch_persists_result_and_replays_once(tmp_path, monkeypatch):
 
 def test_bank_retrieval_includes_versioned_clause_and_rule(monkeypatch):
     from agents.RIA_agent.artifact_storage import Obligation
-    from bank_repository.retrieval import Evidence, LinkedRule, Match, SearchResult
+    from agents.cma_agent.retrieval import Evidence, LinkedRule, Match, SearchResult
     from datetime import date
 
     effective = date(2025, 4, 1)
@@ -96,6 +97,7 @@ def test_provider_failure_preserves_validated_obligations(tmp_path, monkeypatch)
             )
         return result
 
+    monkeypatch.setattr(cma_agent, "publish_cma_audit", lambda *_: {"bucket": "agent-artifact"})
     monkeypatch.setattr(cma_agent, "publish_rea_handoff", lambda ref, task: {
         "bucket": "rea-handoff", "object_path": "test.json", "sha256": "b" * 64,
     })

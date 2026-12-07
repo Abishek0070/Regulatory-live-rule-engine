@@ -1,7 +1,7 @@
 # Regulatory Integration Agent
 For a new Supabase database, apply `schema.sql` and then the files in `migrations/` in order using the migration account. For an existing database, apply only migrations it has not received. Deploy the updated API after the migrations succeed.
 
-Set `SUPABASE_URL` to the project URL and `SUPABASE_STORAGE_KEY` to the project's server-side `service_role` JWT. Keep both in the API environment and store the key in `.env` locally or the deployment secret store. The API uploads completed extraction JSON to the private `ria-artifacts` bucket and records its path, version link, exact SHA-256 and pending status in PostgreSQL. Existing artifacts saved before the Storage migration remain readable from their job records.
+Set `SUPABASE_URL` to the project URL and `SUPABASE_STORAGE_KEY` to the project's server-side `service_role` JWT. Keep both in the API environment and store the key in `.env` locally or the deployment secret store. The API uploads completed extraction JSON to the private `agent-artifact` bucket and records its path, version link, exact SHA-256 and pending status in PostgreSQL. Existing artifacts saved before the Storage migration remain readable from their job records.
 
 Apply schema.sql once using a migration account in PostgreSQL or Supabase. Grant regulatory_runtime to a dedicated login with a strong secret and use its TLS-verified DSN as DATABASE_URL. Keep the regulatory schema private. Set LLM_ENDPOINT to a trusted HTTPS chat-completions endpoint, LLM_MODEL and LLM_KEY through the deployment secret store. Run docker compose up --build. Terminate HTTPS at an authenticated, rate-limited ingress with a 16 MiB request cap and restricted network egress.
 
