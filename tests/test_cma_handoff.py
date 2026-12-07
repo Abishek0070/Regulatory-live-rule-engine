@@ -3,7 +3,7 @@ import json
 from uuid import uuid4
 
 import pytest
-from RIA_agent.artifact_storage import project
+from agents.RIA_agent.artifact_storage import project
 
 
 def test_projection_preserves_source_and_strips_internal_fields():

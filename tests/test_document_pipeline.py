@@ -1,6 +1,6 @@
 ﻿import json
 import pytest
-from RIA_agent.document_pipeline import Budget, Document, ConfigurationError, runtime_budget
+from agents.RIA_agent.document_pipeline import Budget, Document, ConfigurationError, runtime_budget
 
 
 def block(ref, text, **kwargs):
@@ -21,6 +21,8 @@ def test_full_context_on_output_split():
     def extract(targets,messages):
         entries = json.loads(messages[-1]["content"])
         assert [e["ref"] for e in entries] == d.refs
+        assert [e["index"] for e in entries if e["role"] == "target"] == list(range(len(targets)))
+        assert all("index" not in e for e in entries if e["role"] == "context")
         calls.append(len(targets))
         return ([], "output limit" if len(targets)>1 else None)
     report = d.execute(extract)["reconciliation"]

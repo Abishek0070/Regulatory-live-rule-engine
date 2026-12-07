@@ -39,5 +39,29 @@ CMA uses its own authenticated user token. Poll the `cma_ready_events` RPC, down
 To retry failed projections or backfill existing completed artifacts, run the following from the project root. It reuses the saved extraction and returns a nonzero exit code if a pending handoff fails.
 
 ```powershell
-.\.venv\Scripts\python.exe -m RIA_agent.artifact_storage
+.\.venv\Scripts\python.exe -m agents.RIA_agent.artifact_storage
 ```
+
+## Approval-gated orchestrator
+
+Apply migration 006 after the CMA handoff schema. Grant the regulatory_orchestrator group role to a dedicated database login and configure its connection in ORCHESTRATOR_DATABASE_URL. Start the orchestrator with the following command.
+
+    python -m uvicorn orchestrator:app --host 127.0.0.1 --port 8002 --env-file .env
+
+Configure RIA_URL, ORCHESTRATOR_TOKEN, ORCHESTRATOR_REVIEW_TOKEN, CMA_AUTH_USER_ID, CMA_A2A_URL and CMA_A2A_TOKEN. Use separate intake and reviewer tokens. Submit to POST /workflows?regulator=RBI&source_url=... with an optional raw PDF body. The RIA request runs synchronously. Inspect GET /workflows/{id} for the RIA job ID and handoff checksum. Use the unified workflow frontend on port 8002 for human review. Submit the decision to POST /workflows/{id}/review as {"approved":true,"sha256":"<reviewed checksum>"} using the reviewer token. The approved workflow stays available for POST /workflows/{id}/dispatch if the CMA call fails. POST /workflows/{id}/refresh fetches the current A2A task.
+
+Configure CMA to receive A2A 0.3 JSON-RPC message/send and tasks/get. CMA should deduplicate repeated messageId values, use its own Supabase Auth session to fetch the private handoff, and check its SHA-256 before mapping. Use orchestrator dispatch as the trigger for work. Keep the legacy cma_ready_events poller idle for this integration.
+
+## Compliance Mapping Agent v1
+
+Run the CMA separately from RIA and the orchestrator.
+
+    python -m uvicorn agents.cma_agent:app --host 127.0.0.1 --port 8003 --env-file .env
+
+Set CMA_A2A_URL on the orchestrator to http://127.0.0.1:8003/ and configure the same CMA_A2A_TOKEN on both services. Configure SUPABASE_URL, CMA_SUPABASE_PUBLISHABLE_KEY, CMA_AUTH_EMAIL, CMA_AUTH_PASSWORD, CMA_AUTH_USER_ID, CMA_LLM_ENDPOINT, CMA_LLM_KEY, CMA_LLM_MODEL, and CMA_TASK_DB on CMA. CMA_TASK_DB is a writable SQLite file kept across restarts. Give CMA a dedicated Supabase Auth identity with approval-scoped reads via migration 006. The CMA service uses only its user session for handoff downloads. Keep RIA and orchestration secrets in their respective service environments.
+
+CMA retrieves versioned clauses and linked rules from the independent synthetic bank repository. Set CMA_BANK_ID to meridian-demo and configure BANK_PROJECT_REF, BANK_DATABASE_URL and the BANK_EMBEDDING settings using the bank repository setup. Use the dedicated read-only bank login. Seed embeddings before verifying hybrid retrieval. A mapping call returns a completed A2A task with one evidence-backed coverage result per obligation. The request performs mapping synchronously. Completed task IDs can be queried through tasks/get and duplicate message IDs return the saved task.
+
+The unified local frontend lives in the frontend directory and is served by the orchestrator. Set ORCHESTRATOR_LOCAL_CONSOLE=1 and bind the orchestrator to loopback. Open http://127.0.0.1:8002/ to submit, review and approve RIA obligations and read CMA results on one page.
+
+Build the independent React frontend with npm --prefix frontend ci and npm --prefix frontend run build. The orchestrator serves frontend/dist on port 8002 in local-console mode. npm --prefix frontend run dev enables Vite on 127.0.0.1:5173 with an orchestrator-only API proxy. Workflow SSE replay and local CMA reviews use the ignored .venv/workflow-events.sqlite file, or the same WORKFLOW_EVENT_DB path configured for all three services. Existing agent database migrations are not required for this UI.

@@ -1,0 +1,290 @@
+{
+  "bank": {
+    "id": "meridian-demo",
+    "name": "Meridian Banyan Commercial Bank (fictional)",
+    "profile": {
+      "country": "India",
+      "currency": "INR",
+      "segments": [
+        "Retail",
+        "SME"
+      ],
+      "delivery_channels": [
+        "Branch",
+        "Mobile",
+        "Internet"
+      ],
+      "synthetic": true
+    }
+  },
+  "departments": [
+    {
+      "id": "ops",
+      "name": "Payments and Service Operations"
+    },
+    {
+      "id": "risk",
+      "name": "Compliance and Financial Crime"
+    }
+  ],
+  "systems": [
+    {
+      "id": "gateway",
+      "name": "Retail Payment Gateway",
+      "department_id": "ops"
+    },
+    {
+      "id": "disputes",
+      "name": "Card Dispute Case Manager",
+      "department_id": "ops"
+    },
+    {
+      "id": "screen",
+      "name": "Financial Crime Screening",
+      "department_id": "risk"
+    }
+  ],
+  "documents": [
+    {
+      "id": "TRANSFER",
+      "version": 1,
+      "effective_from": "2024-04-01",
+      "effective_to": "2025-04-01",
+      "kind": "policy",
+      "title": "TRANSFER",
+      "clauses": [
+        {
+          "id": "limits",
+          "heading": "limits",
+          "body": "Domestic mobile transfers are capped at INR 50,000 per transfer.",
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "id": "TRANSFER",
+      "version": 2,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "kind": "policy",
+      "title": "TRANSFER",
+      "clauses": [
+        {
+          "id": "scope",
+          "heading": "scope",
+          "body": "Retail domestic mobile transfers.",
+          "parent_id": null
+        },
+        {
+          "id": "limits",
+          "heading": "limits",
+          "body": "Apply the configured domestic mobile transfer cap.",
+          "parent_id": "scope",
+          "conditions": [
+            "The transaction originates in the mobile channel."
+          ],
+          "exceptions": [
+            "Branch transfers use separate controls."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SCREEN",
+      "version": 1,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "kind": "policy",
+      "title": "SCREEN",
+      "clauses": [
+        {
+          "id": "check",
+          "heading": "check",
+          "body": "Domestic transfers must be screened before release.",
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "id": "DISPUTE",
+      "version": 1,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "kind": "policy",
+      "title": "DISPUTE",
+      "clauses": [
+        {
+          "id": "ack",
+          "heading": "ack",
+          "body": "Acknowledge each card dispute within two business days.",
+          "parent_id": null,
+          "references": [
+            {
+              "document_id": "DISPUTE-SOP",
+              "version": 1,
+              "id": "close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DISPUTE-SOP",
+      "version": 1,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "kind": "sop",
+      "title": "DISPUTE-SOP",
+      "clauses": [
+        {
+          "id": "close",
+          "heading": "close",
+          "body": "The case manager records closure. This procedure has no closure deadline.",
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "id": "CHANNEL-SOP",
+      "version": 1,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "kind": "sop",
+      "title": "CHANNEL-SOP",
+      "clauses": [
+        {
+          "id": "cap",
+          "heading": "cap",
+          "body": "The channel processor applies a separate cap of INR 75,000 to domestic mobile transfers.",
+          "parent_id": null
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "mobile-cap",
+      "version": 1,
+      "system_id": "gateway",
+      "effective_from": "2025-04-01",
+      "definition": {
+        "field": "amount_inr",
+        "op": "lte",
+        "value": 100000
+      },
+      "clauses": [
+        {
+          "document_id": "TRANSFER",
+          "version": 2,
+          "id": "limits"
+        }
+      ]
+    },
+    {
+      "id": "channel-cap",
+      "version": 1,
+      "system_id": "gateway",
+      "effective_from": "2025-04-01",
+      "definition": {
+        "field": "amount_inr",
+        "op": "lte",
+        "value": 75000
+      },
+      "clauses": [
+        {
+          "document_id": "CHANNEL-SOP",
+          "version": 1,
+          "id": "cap"
+        }
+      ]
+    },
+    {
+      "id": "pre-release",
+      "version": 1,
+      "system_id": "screen",
+      "effective_from": "2025-04-01",
+      "definition": {
+        "field": "screened",
+        "op": "eq",
+        "value": true
+      },
+      "clauses": [
+        {
+          "document_id": "SCREEN",
+          "version": 1,
+          "id": "check"
+        }
+      ]
+    },
+    {
+      "id": "ack-days",
+      "version": 1,
+      "system_id": "disputes",
+      "effective_from": "2025-04-01",
+      "definition": {
+        "field": "ack_days",
+        "op": "lte",
+        "value": 2
+      },
+      "clauses": [
+        {
+          "document_id": "DISPUTE",
+          "version": 1,
+          "id": "ack"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "full",
+      "expected": "compliant",
+      "obligation": "Screen domestic transfers before release.",
+      "explanation": "The screening predicate matches.",
+      "facts": {
+        "screened": true
+      }
+    },
+    {
+      "id": "weak-cap",
+      "expected": "non-compliant",
+      "obligation": "Cap domestic mobile transfers at INR 40,000 per transfer.",
+      "explanation": "The active controls permit higher amounts.",
+      "facts": {
+        "amount_inr": 60000
+      }
+    },
+    {
+      "id": "ack-only",
+      "expected": "partially-compliant",
+      "obligation": "Acknowledge within two business days and resolve within ten.",
+      "explanation": "The case manager only enforces acknowledgement.",
+      "facts": {
+        "ack_days": 2
+      }
+    },
+    {
+      "id": "retired",
+      "expected": "outdated",
+      "obligation": "Find the historical INR 50,000 mobile transfer cap.",
+      "explanation": "TRANSFER v1 expired when v2 took effect.",
+      "facts": {}
+    },
+    {
+      "id": "conflict",
+      "expected": "conflicting",
+      "obligation": "Identify the active domestic mobile transfer cap.",
+      "explanation": "The policy-linked rule and channel SOP rule set different caps.",
+      "facts": {
+        "amount_inr": 90000
+      }
+    },
+    {
+      "id": "no-control",
+      "expected": "missing-control",
+      "obligation": "Verify continuity drills for third-party cash logistics.",
+      "explanation": "The corpus contains no corresponding control.",
+      "facts": {}
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import pytest
 
-from RIA_agent.document_parser import page_blocks
+from agents.RIA_agent.document_parser import page_blocks
 
 
 def line(text, top, bottom, left=12, right=120):

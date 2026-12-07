@@ -3,7 +3,7 @@ import hashlib
 import json
 import httpx
 import pytest
-from RIA_agent import service
+from agents.RIA_agent import service
 
 
 def test_model_retries_rate_limited_batch(monkeypatch):
@@ -140,8 +140,8 @@ def test_verified_document_produces_revision_bound_evidence(monkeypatch):
     assert citation["quote"] == block["text"]
 
 
-@pytest.mark.parametrize("empty", [False, True])
-def test_local_model_selection_binds_to_server_text(monkeypatch, empty):
+@pytest.mark.parametrize("empty,retry", [(False,False), (True,False), (False,True)])
+def test_local_model_selection_binds_to_server_text(monkeypatch, empty, retry):
     monkeypatch.delenv("PARSER_SOCKET", raising=False)
     monkeypatch.setenv("LLM_ENDPOINT", "https://model.example/extract")
     monkeypatch.setenv("LLM_KEY", "test")
@@ -149,13 +149,20 @@ def test_local_model_selection_binds_to_server_text(monkeypatch, empty):
     monkeypatch.setattr(service, "event", lambda *_: None)
     block = {"page": 1, "ref": "#/texts/0", "text": "Banks shall report."}
 
+    requests = []
+
     def respond(request):
         payload = json.loads(request.content)
         assert json.loads(payload["messages"][1]["content"])[0]["index"] == 0
+        requests.append(payload)
+        if retry and len(requests) == 2:
+            assert "failed evidence validation" in payload["messages"][0]["content"]
         selection = {"ambiguous": False, "picks": [] if empty else [
-            {"index": 0, "area": "return_reconciliation", "system": "Returns Register", "statement": "Submit the required reports."},
-            {"index": 0, "area": "return_reconciliation", "system": "Returns Register", "statement": "File a separate return."},
+            {"source_ref": block["ref"], "area": "return_reconciliation", "system": "Returns Register", "statement": "Submit the required reports."},
+            {"source_ref": block["ref"], "area": "return_reconciliation", "system": "Returns Register", "statement": "File a separate return."},
         ]}
+        if retry and len(requests) == 1:
+            selection["picks"][0]["source_ref"] = "#/texts/1"
         return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(selection)}}]})
 
     client = httpx.Client
@@ -167,6 +174,7 @@ def test_local_model_selection_binds_to_server_text(monkeypatch, empty):
             service.extract(state)
         return
     result = service.extract(state)
+    assert len(requests) == (2 if retry else 1)
     assert result["obligations"][0]["citation"]["quote"] == block["text"]
     assert [item["statement"] for item in result["obligations"]] == [
         "Submit the required reports.", "File a separate return.",
@@ -192,12 +200,15 @@ def test_review_reason_is_audited_without_changing_status(monkeypatch):
 
 def test_duplicate_returns_before_job_creation(monkeypatch):
     source = service.Source(regulator="RBI",source_url="https://rbi.org.in/test.pdf")
-    cached = {"already_processed":True,"result":{"obligations":[{}]}}
+    cached = {"job_id": uuid4(), "already_processed":True,"result":{"obligations":[{}]}}
     monkeypatch.setattr(service,"verified_input",lambda *_:(b"pdf","digest"))
     monkeypatch.setattr(service,"previous_result",lambda owner,src,h: cached if h=="digest" else None)
+    published = []
+    monkeypatch.setattr(service,"try_publish",lambda job, _: published.append(job))
     assert service.process(source,b"pdf","local-console") == cached
+    assert published == [cached["job_id"]]
 
 @pytest.fixture(autouse=True)
 def configured_test_budget(monkeypatch):
-    from RIA_agent.document_pipeline import Budget
+    from agents.RIA_agent.document_pipeline import Budget
     monkeypatch.setattr(service,"runtime_budget",lambda model: Budget(10000,1000,lambda messages:len(json.dumps(messages))))

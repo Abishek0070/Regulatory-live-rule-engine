@@ -168,10 +168,12 @@ class Document:
         primary = tuple(primary)
         targets = set(primary)
         context = tuple(sorted(set(included)-targets))
-        # Primary indexes match the evidence validator; source order is explicit.
-        indexes = {i:n for n,i in enumerate((*primary,*context))}
-        entries = [dict(self.blocks[i], index=indexes[i], order=i, role="target" if i in targets else "context")
-                   for i in sorted(indexes)]
+        indexes = {block_id: index for index, block_id in enumerate(primary)}
+        entries = [
+            dict(self.blocks[i], order=i, role="target", index=indexes[i])
+            if i in targets else dict(self.blocks[i], order=i, role="context")
+            for i in sorted(targets | set(context))
+        ]
         messages = [{"role":"system","content":self.prompt},
                     {"role":"user","content":json.dumps(entries,ensure_ascii=False,separators=(",",":"))}]
         tokens = self.budget.count(messages)
