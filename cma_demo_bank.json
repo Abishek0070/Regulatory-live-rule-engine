@@ -1,0 +1,8 @@
+﻿{
+  "version": "demo-bank-1",
+  "records": [
+    {"id":"PAY-01","revision":"1","scope":"Domestic transfer fraud controls","text":"The bank verifies customer identity and screens all domestic transfers for fraud before release."},
+    {"id":"DISP-02","revision":"1","scope":"Card dispute handling","text":"The bank acknowledges each card dispute within two business days. The current workflow has no dispute resolution deadline."},
+    {"id":"REC-03","revision":"1","scope":"Payment transaction records","text":"The bank archives domestic transfer records for seven years and restricts access to authorized staff."}
+  ]
+}
