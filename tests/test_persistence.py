@@ -35,7 +35,7 @@ def test_persistence_transaction():
         assert len(row[0]) == 64
         stored = conn.execute("""
             INSERT INTO regulatory.artifact_objects(artifact_id,bucket,object_path,sha256)
-            SELECT id,'ria-artifacts',%s,sha256 FROM regulatory.artifact_versions WHERE job_id=%s
+            SELECT id,'agent-artifact',%s,sha256 FROM regulatory.artifact_versions WHERE job_id=%s
             RETURNING review_status
         """, (f"{job}/v1/{row[0]}.json", job)).fetchone()
         assert stored == ("pending",)

@@ -18,14 +18,14 @@ def test_private_upload_uses_content_address_and_disables_overwrite(monkeypatch)
 
     def respond(request):
         assert request.method == "POST"
-        assert request.url.path == f"/storage/v1/object/ria-artifacts/{job}/v1/{digest}.json"
+        assert request.url.path == f"/storage/v1/object/agent-artifact/{job}/v1/{digest}.json"
         assert request.headers["x-upsert"] == "false"
         assert request.headers["authorization"] == "Bearer test-key"
         assert request.content == data
         return httpx.Response(200)
 
     assert upload_artifact(job, 1, data, transport=httpx.MockTransport(respond)) == (
-        "ria-artifacts", f"{job}/v1/{digest}.json", digest,
+        "agent-artifact", f"{job}/v1/{digest}.json", digest,
     )
 
 

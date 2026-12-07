@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from langgraph.graph import StateGraph, START, END
 from workflow_events import emit, workflow_id
 from . import security
-from .artifact_storage import CMA_BUCKET, ArtifactStorageError, upload_artifact, read_artifact, try_publish
+from .artifact_storage import BUCKET, CMA_BUCKET, ArtifactStorageError, upload_artifact, read_artifact, try_publish
 from .document_pipeline import Document, ConfigurationError, runtime_budget
 from .evidence import ReferencedSelection, Selection, SummarizedPick, select, summarize
 
@@ -340,18 +340,18 @@ def verified_input(source, upload):
 def previous_result(identity, source, digest):
     with db() as conn:
         row = conn.execute("""
-            SELECT j.id, a.version, o.sha256
+            SELECT j.id, a.version, o.sha256, o.bucket
             FROM regulatory.document_revisions r
             JOIN regulatory.artifact_versions a ON a.revision_id=r.id
             JOIN regulatory.artifact_objects o ON o.artifact_id=a.id
             JOIN regulatory.jobs j ON j.id=a.job_id
             WHERE r.sha256=%s AND j.owner=%s AND j.source_regulator=%s
-              AND j.status='completed' AND o.bucket='ria-artifacts'
+              AND j.status='completed' AND o.bucket=%s
             ORDER BY j.created_at DESC LIMIT 1
-        """, (digest,identity,source.regulator)).fetchone()
+        """, (digest,identity,source.regulator,BUCKET)).fetchone()
     if row:
         try:
-            artifact = read_artifact(*row)
+            artifact = read_artifact(*row[:3], bucket=row[3])
         except (ArtifactStorageError, httpx.HTTPError, ValueError):
             return None
         if (isinstance(artifact,dict) and artifact.get("job_id")==str(row[0])

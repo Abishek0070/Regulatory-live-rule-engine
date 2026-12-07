@@ -20,9 +20,9 @@ from langgraph.graph import END, START, StateGraph
 
 from agents.RIA_agent.artifact_storage import Handoff
 from workflow_events import emit
-from .artifact_storage import PublicationError, publish_rea_handoff, storage_session
+from .artifact_storage import PublicationError, publish_cma_audit, publish_rea_handoff, storage_session
 
-from bank_repository.retrieval import Search, get_linked_rules, search_policies
+from .retrieval import Search, get_linked_rules, search_policies
 
 
 app = FastAPI(title="Compliance Mapping Agent")
@@ -319,10 +319,13 @@ def task_for(conn, key, ref):
 
 
 def publish_task(conn, key, ref, task):
-    if task.get("rea_handoff"):
+    if task.get("audit_artifact"):
         return task
     try:
-        task["rea_handoff"] = publish_rea_handoff(ref, task)
+        if not task.get("rea_handoff"):
+            task["rea_handoff"] = publish_rea_handoff(ref, task)
+            conn.execute("UPDATE cma_tasks SET task=? WHERE id=?", (json.dumps(task), key))
+        task["audit_artifact"] = publish_cma_audit(ref, task)
     except PublicationError:
         conn.commit()
         raise
@@ -352,7 +355,7 @@ def rpc(payload: dict, authorization: str | None = Header(default=None)):
                 if not row:
                     return {**envelope, "error": {"code": -32001, "message": "Task not found"}}
                 task = json.loads(row[0])
-                if not task.get("rea_handoff"):
+                if not task.get("audit_artifact"):
                     task = {**task, "status": {"state": "working"}, "artifacts": []}
             else:
                 message = params["message"]
