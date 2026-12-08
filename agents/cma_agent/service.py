@@ -6,7 +6,9 @@ import re
 import secrets
 import sqlite3
 from collections.abc import Callable
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import asynccontextmanager, closing
+from threading import Condition, Lock
 from time import monotonic, sleep
 from typing import Literal, TypedDict
 from urllib.parse import urlsplit
@@ -83,26 +85,50 @@ def download(client, ref):
     return artifact
 
 
-# CMA tasks are serialized by the task store in the local worker.
+# Serialize task dispatch in this service process and pace hosted requests independently.
+task_lock = Lock()
+cloud_pacing = Condition()
 next_model_call = 0.0
+model_call_interval = 0.0
+
+
+def classification_workers():
+    default = "2" if os.getenv("CMA_LLM_PROVIDER") == "ollama" else "1"
+    workers = int(os.getenv("CMA_CLASSIFICATION_WORKERS", default))
+    if workers < 1:
+        raise ValueError("CMA_CLASSIFICATION_WORKERS must be a positive integer")
+    return workers
 
 
 def pace_model_call():
-    delay = next_model_call - monotonic()
-    if delay > 0:
-        sleep(delay)
-    return monotonic()
+    global next_model_call
+    with cloud_pacing:
+        while (delay := next_model_call - monotonic()) > 0:
+            cloud_pacing.wait(delay)
+        started = monotonic()
+        next_model_call = started + model_call_interval
+        return started
+
+
+def defer_model_calls(delay):
+    global next_model_call
+    with cloud_pacing:
+        next_model_call = max(next_model_call, monotonic() + delay)
+        cloud_pacing.notify_all()
 
 
 def record_model_usage(response, started):
-    global next_model_call
+    global model_call_interval, next_model_call
     try:
         limit = int(response.headers["x-ratelimit-limit-tokens"])
         tokens = int(response.json()["usage"]["total_tokens"])
     except (KeyError, TypeError, ValueError):
         return
     if limit > 0 and tokens > 0:
-        next_model_call = max(next_model_call, started + 60 * tokens / limit)
+        with cloud_pacing:
+            model_call_interval = 60 * tokens / limit
+            next_model_call = max(next_model_call, started + model_call_interval)
+            cloud_pacing.notify_all()
 
 
 class MappingOutputError(ValueError):
@@ -185,12 +211,20 @@ def compare(client, obligation, records):
                                              "obligation": obligation.model_dump(), "records": records
                                          })},
                                      ]})
+        if started is not None and response.is_success:
+            record_model_usage(response, started)
+        delay = None
+        if attempt < 2 and response.status_code == 429:
+            retry_after = response.headers.get("Retry-After", "5")
+            if retry_after.isascii() and retry_after.isdecimal() and len(retry_after) < 4 and int(retry_after) <= 60:
+                delay = max(2 ** (attempt + 1), int(retry_after))
+                if provider == "api":
+                    defer_model_calls(delay)
+        if delay is not None:
+            if provider == "ollama":
+                sleep(delay)
+            continue
         if attempt < 2:
-            if response.status_code == 429:
-                delay = response.headers.get("Retry-After", "5")
-                if delay.isascii() and delay.isdecimal() and len(delay) < 4 and int(delay) <= 60:
-                    sleep(max(2 ** (attempt + 1), int(delay)))
-                    continue
             if response.status_code == 400:
                 try:
                     code = response.json()["error"]["code"]
@@ -199,8 +233,6 @@ def compare(client, obligation, records):
                 if code == "json_validate_failed":
                     continue
         response.raise_for_status()
-        if started is not None:
-            record_model_usage(response, started)
         try:
             result = validated_mapping(response, records)
         except (KeyError, TypeError, IndexError, ValueError) as exc:
@@ -250,6 +282,7 @@ class MappingState(TypedDict):
     samples: list[dict]
     result: dict
     checkpoint: Callable
+    saved_mappings: dict[str, str]
     resumed: bool
 
 
@@ -322,28 +355,81 @@ def retrieve_controls(state: MappingState):
 
 def classify_obligations(state: MappingState):
     emit("CMA", "analysis", key=state["ref"].workflow_id)
-    results = []
-    for item, records, sample in zip(state["artifact"].obligations, state["retrieved"], state["samples"], strict=True):
-        def classify():
-            if not records:
-                return {"tag": "NEW", "evidence": [], "gaps": [],
-                        "rationale": "The indexed synthetic bank corpus returned no matching controls."}
+    items = list(zip(state["artifact"].obligations, state["retrieved"], state["samples"], strict=True))
+    mappings = [None] * len(items)
+    saved = state.get("saved_mappings", {})
+    pending = []
+    peak_workers = active_workers = 0
+    inference_lock = Lock()
+
+    def infer(index):
+        nonlocal peak_workers, active_workers
+        item, records, sample = items[index]
+        with inference_lock:
+            active_workers += 1
+            peak_workers = max(peak_workers, active_workers)
+        try:
             with measure("LLM analysis", sample):
                 return compare(state["client"], item, records)
+        finally:
+            with inference_lock:
+                active_workers -= 1
 
-        try:
-            with measure("analysis total", sample):
-                mapping = state["checkpoint"](item.obligation_id, classify)
-        except Exception:
-            log_obligation(item.obligation_id, sample, "analysis failed")
-            raise
-        sample["mapping cached"] = bool(records) and "LLM analysis" not in sample
-        log_obligation(item.obligation_id, sample, "mapped")
+    def persist(index, mapping):
+        item, _, sample = items[index]
+        # The graph caller owns the SQLite connection. Workers return plain data.
+        with measure("Checkpoint write", sample):
+            mappings[index] = state["checkpoint"](item.obligation_id, lambda: mapping)
+
+    for index, (item, records, sample) in enumerate(items):
+        if item.obligation_id in saved:
+            mappings[index] = json.loads(saved[item.obligation_id])
+            sample["mapping cached"] = True
+        elif records:
+            pending.append(index)
+        else:
+            persist(index, {"tag": "NEW", "evidence": [], "gaps": [],
+                            "rationale": "The indexed synthetic bank corpus returned no matching controls."})
+
+    workers = classification_workers()
+    errors = {}
+    started = monotonic()
+    if pending:
+        with ThreadPoolExecutor(max_workers=min(workers, len(pending)), thread_name_prefix="cma-llm") as executor:
+            running = {executor.submit(infer, index): index for index in pending[:workers]}
+            remaining = iter(pending[workers:])
+            while running:
+                done, _ = wait(running, return_when=FIRST_COMPLETED)
+                for future in done:
+                    index = running.pop(future)
+                    try:
+                        persist(index, future.result())
+                    except Exception as exc:
+                        errors[index] = exc
+                    next_index = next(remaining, None)
+                    if next_index is not None:
+                        running[executor.submit(infer, next_index)] = next_index
+
+    logging.getLogger("uvicorn.error").info(
+        "[CMA] Workflow %s classification workers=%d peak_workers=%d inference_jobs=%d "
+        "checkpoint_hits=%d failures=%d elapsed_ms=%.1f",
+        state["ref"].workflow_id, workers, peak_workers, len(pending),
+        sum(bool(sample.get("mapping cached")) for _, _, sample in items),
+        len(errors), (monotonic() - started) * 1000,
+    )
+    results = []
+    for index, ((item, records, sample), mapping) in enumerate(zip(items, mappings, strict=True)):
+        sample["analysis total"] = sample.get("LLM analysis", 0) + sample.get("Checkpoint write", 0)
+        log_obligation(item.obligation_id, sample, "analysis failed" if index in errors else "mapped")
+        if index in errors:
+            continue
         sources = {record["id"]: record for record in records}
         evidence = [{"system_id": sources.get(entry["id"], {}).get("system_id"), **entry}
                     for entry in mapping["evidence"]]
         results.append({"obligation_id": item.obligation_id, "statement": item.statement,
                         **mapping, "evidence": evidence})
+    if errors:
+        raise errors[min(errors)]
     ref = state["ref"].model_dump(mode="json", include={"workflow_id", "job_id", "artifact_id", "sha256"})
     return {"result": {**ref, "bank_id": state["bank_id"], "obligations": results}}
 
@@ -364,59 +450,65 @@ def map_handoff(ref, checkpoint=None, *, resumed=False):
         return mapping_graph.invoke({
             "ref": ref, "client": client, "resumed": resumed,
             "checkpoint": checkpoint or (lambda _, classify: classify()),
+            "saved_mappings": checkpoint.saved if isinstance(checkpoint, TaskCheckpoint) else {},
         })["result"]
+
+
+class TaskCheckpoint:
+    def __init__(self, conn, key, request):
+        self.conn = conn
+        self.key = key
+        self.request = request
+        self.saved = dict(conn.execute(
+            "SELECT obligation_id,mapping FROM cma_progress WHERE task_id=? AND request=?",
+            (key, request),
+        ).fetchall())
+
+    def __call__(self, obligation_id, compute):
+        if obligation_id in self.saved:
+            return json.loads(self.saved[obligation_id])
+        value = compute()
+        payload = json.dumps(value)
+        with self.conn:
+            self.conn.execute("INSERT INTO cma_progress VALUES (?, ?, ?, ?)",
+                              (self.key, self.request, obligation_id, payload))
+        self.saved[obligation_id] = payload
+        return value
 
 
 def task_for(conn, key, ref):
     request = ref.model_dump_json()
-    conn.execute("BEGIN IMMEDIATE")
     row = conn.execute("SELECT request, task FROM cma_tasks WHERE id=?", (key,)).fetchone()
     if row:
         if row[0] != request:
             raise ValueError("Message ID already references a different handoff")
         return publish_task(conn, key, ref, json.loads(row[1]))
-    saved = dict(conn.execute(
-        "SELECT obligation_id,mapping FROM cma_progress WHERE task_id=? AND request=?",
-        (key, request),
-    ).fetchall())
-    if saved:
-        count = sum(not identifier.startswith("retrieval:") for identifier in saved)
+    checkpoint = TaskCheckpoint(conn, key, request)
+    if checkpoint.saved:
+        count = sum(not identifier.startswith("retrieval:") for identifier in checkpoint.saved)
         emit("CMA", "resumed", f"{count} saved mappings", key=ref.workflow_id)
 
-    def checkpoint(obligation_id, classify):
-        if obligation_id in saved:
-            return json.loads(saved[obligation_id])
-        value = classify()
-        conn.execute("INSERT INTO cma_progress VALUES (?, ?, ?, ?)",
-                     (key, request, obligation_id, json.dumps(value)))
-        return value
-
-    try:
-        result = map_handoff(ref, checkpoint, resumed=bool(saved))
-    except (httpx.HTTPError, psycopg.Error, ValueError, KeyError, TypeError, IndexError):
-        conn.commit()
-        raise
+    result = map_handoff(ref, checkpoint, resumed=bool(checkpoint.saved))
     task = {"kind": "task", "id": key, "contextId": str(ref.workflow_id),
             "status": {"state": "completed"},
             "artifacts": [{"artifactId": str(ref.artifact_id),
                            "parts": [{"kind": "data", "data": result}]}]}
-    conn.execute("INSERT INTO cma_tasks VALUES (?, ?, ?)", (key, request, json.dumps(task)))
-    conn.execute("DELETE FROM cma_progress WHERE task_id=?", (key,))
+    with conn:
+        conn.execute("INSERT INTO cma_tasks VALUES (?, ?, ?)", (key, request, json.dumps(task)))
+        conn.execute("DELETE FROM cma_progress WHERE task_id=?", (key,))
     return publish_task(conn, key, ref, task)
 
 
 def publish_task(conn, key, ref, task):
     if task.get("audit_artifact"):
         return task
-    try:
-        if not task.get("rea_handoff"):
-            task["rea_handoff"] = publish_rea_handoff(ref, task)
+    if not task.get("rea_handoff"):
+        task["rea_handoff"] = publish_rea_handoff(ref, task)
+        with conn:
             conn.execute("UPDATE cma_tasks SET task=? WHERE id=?", (json.dumps(task), key))
-        task["audit_artifact"] = publish_cma_audit(ref, task)
-    except PublicationError:
-        conn.commit()
-        raise
-    conn.execute("UPDATE cma_tasks SET task=? WHERE id=?", (json.dumps(task), key))
+    task["audit_artifact"] = publish_cma_audit(ref, task)
+    with conn:
+        conn.execute("UPDATE cma_tasks SET task=? WHERE id=?", (json.dumps(task), key))
     return task
 
 
@@ -449,7 +541,8 @@ def rpc(payload: dict, authorization: str | None = Header(default=None)):
                 part, = message["parts"]
                 if message["kind"] != "message" or message["role"] != "user" or part["kind"] != "data":
                     raise ValueError("Invalid mapping message")
-                task = task_for(conn, str(UUID(message["messageId"])), Reference.model_validate(part["data"]))
+                with task_lock:
+                    task = task_for(conn, str(UUID(message["messageId"])), Reference.model_validate(part["data"]))
         return {**envelope, "result": task}
     except (KeyError, ValueError, TypeError, IndexError, httpx.HTTPError, sqlite3.Error, psycopg.Error, PublicationError) as exc:
         message = "CMA could not complete the mapping task"

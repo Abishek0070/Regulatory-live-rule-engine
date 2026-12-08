@@ -122,11 +122,104 @@ def test_model_pacing_uses_provider_token_usage(monkeypatch):
     import httpx
 
     monkeypatch.setattr(cma_agent, "next_model_call", 0.0)
-    monkeypatch.setattr(cma_agent, "monotonic", lambda: 104.0)
+    monkeypatch.setattr(cma_agent, "model_call_interval", 0.0)
+    clock = [104.0]
     waits = []
-    monkeypatch.setattr(cma_agent, "sleep", waits.append)
+
+    def wait(delay):
+        waits.append(delay)
+        clock[0] += delay
+
+    monkeypatch.setattr(cma_agent, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(cma_agent.cloud_pacing, "wait", wait)
     response = httpx.Response(200, headers={"x-ratelimit-limit-tokens": "8000"},
                               json={"usage": {"total_tokens": 1600}})
     cma_agent.record_model_usage(response, started=100.0)
     cma_agent.pace_model_call()
     assert waits == [8.0]
+    cma_agent.pace_model_call()
+    assert waits == [8.0, 12.0]
+    cma_agent.defer_model_calls(20)
+    cma_agent.pace_model_call()
+    assert waits == [8.0, 12.0, 20.0]
+
+
+def test_classification_worker_defaults_and_override(monkeypatch):
+    monkeypatch.delenv("CMA_CLASSIFICATION_WORKERS", raising=False)
+    monkeypatch.setenv("CMA_LLM_PROVIDER", "api")
+    assert cma_agent.classification_workers() == 1
+    monkeypatch.setenv("CMA_LLM_PROVIDER", "ollama")
+    assert cma_agent.classification_workers() == 2
+    monkeypatch.setenv("CMA_CLASSIFICATION_WORKERS", "3")
+    assert cma_agent.classification_workers() == 3
+
+
+def test_parallel_mapping_checkpoints_independent_successes_and_preserves_order(tmp_path, monkeypatch):
+    import sqlite3
+    from threading import Barrier, Lock, get_ident
+    from types import SimpleNamespace
+
+    import pytest
+
+    key, job = uuid4(), uuid4()
+    digest = "a" * 64
+    ref = cma_agent.Reference(
+        operation="map_obligations", workflow_id=key, job_id=job, artifact_id=uuid4(),
+        bucket="cma-handoffs", schema_version="3.0", sha256=digest,
+        object_path=f"{job}/v1/{digest}.json",
+    )
+    items = [SimpleNamespace(obligation_id=str(i), statement=f"obligation {i}") for i in range(4)]
+    monkeypatch.setenv("CMA_LLM_PROVIDER", "ollama")
+    monkeypatch.setenv("CMA_CLASSIFICATION_WORKERS", "2")
+    monkeypatch.setenv("CMA_BANK_ID", "test-bank")
+    monkeypatch.setattr(cma_agent, "download", lambda *_: SimpleNamespace(obligations=items))
+    monkeypatch.setattr(cma_agent, "emit", lambda *args, **kwargs: None)
+    monkeypatch.setattr(cma_agent, "publish_cma_audit", lambda *_: {"bucket": "agent-artifact"})
+    monkeypatch.setattr(cma_agent, "publish_rea_handoff", lambda *_: {"bucket": "rea-handoff"})
+    path = tmp_path / "parallel.sqlite"
+    barrier = Barrier(2)
+    lock = Lock()
+    caller = get_ident()
+    calls = []
+    retrievals = []
+    retry = False
+
+    def retrieve(bank, item, **kwargs):
+        retrievals.append(item.obligation_id)
+        return [{"id": "rule:" + item.obligation_id, "system_id": "bank"}]
+
+    def compare(client, item, records):
+        identifier = item.obligation_id
+        assert get_ident() != caller
+        assert records[0]["id"] == "rule:" + identifier
+        with lock:
+            calls.append(identifier)
+        if not retry and identifier in ("0", "1"):
+            barrier.wait(timeout=4)
+        # A second connection can acquire a writer lock during inference.
+        with sqlite3.connect(path, timeout=1) as other:
+            other.execute("BEGIN IMMEDIATE")
+        if identifier == "0" and not retry:
+            raise ValueError("first mapping failed")
+        return {"tag": "COVERED", "evidence": [{"id": records[0]["id"]}],
+                "rationale": "test mapping", "gaps": []}
+
+    monkeypatch.setattr(cma_agent, "retrieve_obligation", retrieve)
+    monkeypatch.setattr(cma_agent, "compare", compare)
+    with sqlite3.connect(path) as conn:
+        conn.execute("CREATE TABLE cma_tasks (id TEXT PRIMARY KEY, request TEXT, task TEXT)")
+        conn.execute("CREATE TABLE cma_progress (task_id TEXT, request TEXT, obligation_id TEXT, mapping TEXT, PRIMARY KEY(task_id, request, obligation_id))")
+        with pytest.raises(ValueError, match="first mapping failed"):
+            cma_agent.task_for(conn, str(key), ref)
+        assert conn.execute(
+            "SELECT obligation_id FROM cma_progress WHERE obligation_id NOT LIKE 'retrieval:%' ORDER BY 1"
+        ).fetchall() == [("1",), ("2",), ("3",)]
+        retry = True
+        task = cma_agent.task_for(conn, str(key), ref)
+        assert conn.execute("SELECT count(*) FROM cma_progress").fetchone() == (0,)
+        assert calls.count("0") == 2
+        assert sorted(calls) == ["0", "0", "1", "2", "3"]
+        assert retrievals == ["0", "1", "2", "3"]
+        result = task["artifacts"][0]["parts"][0]["data"]["obligations"]
+        assert [row["obligation_id"] for row in result] == ["0", "1", "2", "3"]
+        assert [row["evidence"][0]["id"] for row in result] == ["rule:0", "rule:1", "rule:2", "rule:3"]
