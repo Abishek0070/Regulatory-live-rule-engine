@@ -70,6 +70,73 @@ function Obligation({item, mapped=false}) {
   </details>
 }
 
+function RiaReview({ria, handoff, obligations, canApprove, busy, onApprove}) {
+  const [selectedRef, setSelectedRef] = useState(null)
+  const selected = obligations.find(item => item.obligation_id === selectedRef)
+  const citations = selected?.citations?.length ? selected.citations
+    : selected?.citation ? [selected.citation] : []
+  const issue = ria.status === 'REVIEW_REQUIRED'
+  const source = ria.source_url
+  const sourceName = source ? source.split(/[/?]/).filter(Boolean).at(-1) : ''
+  const regulator = handoff?.document?.regulator ?? ria.regulator
+  return <div className="ria-review-grid">
+    <section className="panel ria-obligations">
+      <div className="section-heading"><h2>Extracted obligations</h2><span className="muted">{obligations.length} extracted</span></div>
+      <div className="ria-table-scroll">
+        <table className="ria-table">
+          <thead><tr><th scope="col">Obligation</th><th scope="col">Classification</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>{obligations.map(item => {
+            const citation = item.citations?.[0] ?? item.citation
+            return <tr key={item.obligation_id} data-selected={item.obligation_id === selectedRef}>
+              <td>{item.statement}</td>
+              <td>{item.potential_change?.area ? <span className="ria-category">{pretty(item.potential_change.area)}</span> : '?'}</td>
+              <td>{citation ? <button className="ria-evidence-link" aria-pressed={item.obligation_id === selectedRef}
+                onClick={() => setSelectedRef(item.obligation_id)}><FileText size={15}/> Page {citation.page}</button> : '?'}</td>
+            </tr>
+          })}</tbody>
+        </table>
+        {!obligations.length && <p className="ria-empty muted">No obligations to review.</p>}
+      </div>
+      <div className="ria-review-footer">
+        <div className={issue ? 'ria-validation warning' : 'ria-validation'}>
+          <ShieldCheck size={17}/>
+          <span>{issue ? 'Review required' : ria.status === 'completed' ? 'Validation passed' : pretty(ria.status)}
+            {ria.review_reason ? ' ? ' + pretty(ria.review_reason) : ''}</span>
+        </div>
+        {canApprove && <Button onClick={onApprove} disabled={busy}>Approve & proceed to CMA <ArrowRight size={17}/></Button>}
+      </div>
+      {!!ria.validation_issues?.length && <ul className="validation-issues">
+        {ria.validation_issues.map(issue => <li key={issue}>{issue}</li>)}
+      </ul>}
+    </section>
+    <aside className="panel ria-evidence" aria-label="Source document and evidence">
+      <h2>Source document</h2>
+      {source?.startsWith('https://') && <a className="ria-source-link" href={source} target="_blank" rel="noreferrer">
+        <FileText size={18}/><span>{sourceName}</span><ArrowRight size={15}/>
+      </a>}
+      {regulator && <p className="muted">Regulator ? {regulator}</p>}
+      <div className="ria-excerpts" aria-live="polite">
+        <h3>Evidence excerpts</h3>
+        {citations.length ? citations.map((citation, index) => <div className="ria-excerpt" key={index}>
+          <strong>Page {citation.page}</strong>
+          <blockquote>{citation.quote}</blockquote>
+        </div>) : <p className="muted">Select a page in the obligations table to inspect its source excerpt.</p>}
+      </div>
+    </aside>
+  </div>
+}
+
+function RiaSteps({state, unlocked, hasResult}) {
+  const current = unlocked ? 3 : hasResult ? 2 : state === 'Processing' ? 1 : 0
+  return <ol className="ria-steps" aria-label="RIA workflow progress">
+    {['Submit source', 'Extract and validate', 'Review evidence', 'Handoff to CMA'].map((label, index) =>
+      <li key={label} data-step={index < current || unlocked ? 'done' : index === current ? 'current' : 'pending'}
+        aria-current={index === current && !unlocked ? 'step' : undefined}>
+        <span>{index < current || unlocked ? <Check size={13}/> : index + 1}</span>{label}
+      </li>)}
+  </ol>
+}
+
 function App() {
   const [selected,setSelected] = useState(() => sessionStorage.getItem("workflow-agent") === "CMA" ? "CMA" : "RIA")
   const [rows,setRows] = useState([])
@@ -80,6 +147,7 @@ function App() {
   const [busy,setBusy] = useState('')
   const [connecting,setConnecting] = useState(true)
   const [streamError,setStreamError] = useState(false)
+  const [duplicate,setDuplicate] = useState(null)
   const current = useRef(key)
   current.current = key
 
@@ -91,6 +159,7 @@ function App() {
     if (id) url.searchParams.set('workflow',id)
     else url.searchParams.delete('workflow')
     history.replaceState(null,'',url)
+    setDuplicate(null)
     setView(empty); setEvents([]); setError(''); setStreamError(false); setKey(id)
     setConnecting(Boolean(id))
   }
@@ -150,14 +219,26 @@ function App() {
     finally {setBusy('')}
   }
 
+  async function submitCircular(fields, reprocessFrom) {
+    const params = new URLSearchParams(fields)
+    if (reprocessFrom) params.set('reprocess_from', reprocessFrom)
+    const result = await api('?'+params, post({}))
+    if (result.already_processed) {
+      choose(result.id)
+      setSelected('CMA')
+      setDuplicate({id:result.id, fields})
+      return
+    }
+    setDuplicate(null)
+    setRows(previous => [{id:result.id,state:result.state},...previous.filter(row => row.id !== result.id)])
+    choose(result.id)
+    setSelected('RIA')
+  }
+
   function submit(event) {
     event.preventDefault()
-    const fields = new FormData(event.currentTarget)
-    act('submit', async () => {
-      const result = await api('?'+new URLSearchParams(fields), post({}))
-      setRows(previous => [{id:result.id,state:result.state},...previous])
-      choose(result.id)
-    })
+    const fields = Object.fromEntries(new FormData(event.currentTarget))
+    act('submit', () => submitCircular(fields))
   }
 
   function sendToCMA(retry=false) {
@@ -189,8 +270,8 @@ function App() {
           {rows.map(r => <option key={r.id} value={r.id}>{(r.job_id || r.id).slice(0,8)} · {r.id === key && workflow.state ? pretty(workflow.state) : pretty(r.state)}</option>)}
         </select></label>
       </header>
-      <main className="workspace">
-        <div className="page-heading"><div><span className="agent-code">{selected}</span><h1>{activeAgent.name}</h1></div>
+      <main className={selected === 'RIA' ? 'workspace ria-workspace' : 'workspace'}>
+        <div className="page-heading"><div><span className="agent-code">{selected}</span><h1>{selected === 'RIA' ? 'Regulatory Integration Agent' : activeAgent.name}</h1></div>
           <Badge state={selected === 'RIA' ? riaState : selected === 'CMA' ? cmaState : 'Pending'}/>
         </div>
         {error && <div className="alert" role="alert"><CircleAlert size={18}/>{error}<button onClick={() => key && act('reload', () => load(key))}>Reload</button></div>}
@@ -198,6 +279,7 @@ function App() {
         {connecting && key && <p className="muted" role="status">Loading workflow…</p>}
         <motion.div key={selected} initial={{opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:.18}}>
         {selected === 'RIA' ? <>
+          <RiaSteps state={riaState} unlocked={unlocked} hasResult={Boolean(view.ria)}/>
           <section className="panel">
             <h2>Submit a circular</h2>
             <form className="intake" onSubmit={submit}>
@@ -208,18 +290,9 @@ function App() {
             </form>
           </section>
           {key && <section className="panel"><h2>Execution pipeline</h2><Pipeline agent="RIA" events={events} state={riaState}/></section>}
-          {view.ria && <section className="panel">
-            <div className="section-heading"><h2>Extracted obligations</h2><span className="muted">{obligations.length} obligations</span></div>
-            {view.ria.source_url && <p className="source">{view.ria.source_url}</p>}
-            <p className="validation"><ShieldCheck size={16}/> {view.ria.review_reason ? 'Review required · '+pretty(view.ria.review_reason) : 'Validation · '+pretty(view.ria.status)}</p>
-            {!!view.ria.validation_issues?.length && <ul className="validation-issues">
-              {view.ria.validation_issues.map(issue => <li key={issue}>{issue}</li>)}
-            </ul>}
-            {obligations.map(item => <Obligation key={item.obligation_id} item={item}/>)}
-            {workflow.state === 'AWAITING_APPROVAL' && view.handoff && <div className="actions">
-              <Button onClick={() => sendToCMA()} disabled={Boolean(busy)}>Approve & proceed to CMA <ArrowRight size={17}/></Button>
-            </div>}
-          </section>}
+          {view.ria && <RiaReview key={key} ria={view.ria} handoff={view.handoff} obligations={obligations}
+            canApprove={workflow.state === 'AWAITING_APPROVAL' && Boolean(view.handoff)}
+            busy={Boolean(busy)} onApprove={() => sendToCMA()}/>}
         </> : selected === 'CMA' && unlocked ? <>
           <section className="panel"><h2>Execution pipeline</h2><Pipeline agent="CMA" events={events} state={cmaState}/>
             {lastCMA?.stage === 'failed' && <p className="alert"><CircleAlert size={18}/>{lastCMA.detail}</p>}
@@ -227,6 +300,15 @@ function App() {
               <Button variant="outline" disabled={Boolean(busy)} onClick={() => sendToCMA(true)}><RotateCw size={16}/>Retry mapping</Button>}
           </section>
           {task && <section className="panel"><div className="section-heading"><h2>Obligation comparisons</h2><span className="muted">{mappings.length} mapped</span></div>
+            {duplicate?.id === key && <div className="panel">
+              <h3>Already processed</h3>
+              <p className="muted">This PDF has a saved CMA mapping. Do you want to run extraction and mapping again?</p>
+              <div className="actions">
+                <Button variant="outline" disabled={Boolean(busy)} onClick={() => setDuplicate(null)}>Keep saved result</Button>
+                <Button disabled={Boolean(busy)} onClick={() => act('reprocess', () =>
+                  submitCircular(duplicate.fields, duplicate.id))}><RotateCw size={16}/>{busy === 'reprocess' ? 'Starting...' : 'Reprocess PDF'}</Button>
+              </div>
+            </div>}
             {mappings.map(item => <Obligation item={item} mapped key={item.obligation_id}/>)}
             {task.rea_handoff && <p className="validation"><ShieldCheck size={16}/> REA handoff saved in <code>{task.rea_handoff.bucket}</code></p>}
             {task.status.state === 'completed' && <div className="actions">

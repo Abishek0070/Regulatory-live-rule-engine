@@ -54,11 +54,12 @@ def test_bank_retrieval_includes_versioned_clause_and_rule(monkeypatch):
     rule = LinkedRule(id="ack-days", version=1, system_id="disputes",
                       effective_from=effective, effective_to=None,
                       definition={"field":"ack_days","op":"lte","value":2})
-    def search(query):
+    def search(query, *, observe=None):
         assert query.bank_id == "meridian-demo" and "dispute" in query.query
-        return SearchResult(status="FOUND", matches=[Match(evidence=clause, context=[])])
-    monkeypatch.setattr(cma_agent, "search_policies", search)
-    monkeypatch.setattr(cma_agent, "get_linked_rules", lambda *args: [rule])
+        return SearchResult(status="FOUND", matches=[Match(evidence=clause, context=[])]), {
+            ("DISPUTE", 1, "ack"): [rule],
+        }
+    monkeypatch.setattr(cma_agent, "search_policies_with_rules", search)
     item = Obligation(obligation_id=str(uuid4()), statement="Resolve each card dispute.")
     records = cma_agent.retrieve_obligation("meridian-demo", item)
     assert [record["id"] for record in records] == ["clause:DISPUTE:v1:ack", "rule:ack-days:v1"]

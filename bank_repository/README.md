@@ -19,3 +19,5 @@ Run unit tests using python -m unittest discover -s bank_repository/tests. A liv
 For a read-only smoke test after approved provisioning and seeding, set BANK_RUN_INTEGRATION=1 and run python -m pytest tests/test_cma_retrieval_live.py using the dedicated runtime DSN and embedding configuration. It exercises hybrid search, effective versions, linked rules and evaluation-schema isolation.
 
 CMA can use BAAI/bge-small-en-v1.5 by installing fastembed==0.9.1 in its environment and setting BANK_EMBEDDING_ID=local-bge-small-en-v1.5. Use that same ID when indexing clauses. The model runs locally. Hybrid search ranks clauses with BM25 keyword scoring and pgvector cosine similarity, then combines ranks using reciprocal rank fusion.
+
+CMA reuses read-only bank connections for the lifetime of its service. Set BANK_POOL_MIN_SIZE and BANK_POOL_MAX_SIZE to tune the per-process pool, which defaults to one warm connection and four maximum. The CMA DB connection timing measures acquisition, including any wait for a pooled connection. Migration and ingestion use their dedicated connections.

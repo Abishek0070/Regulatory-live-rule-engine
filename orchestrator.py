@@ -1,5 +1,6 @@
 import asyncio
 from contextlib import contextmanager
+from functools import partial
 import hashlib
 import json
 import os
@@ -91,7 +92,7 @@ def start_workflow():
     return key
 
 
-def extract(regulator, source_url, pdf, key=None, *, ria_only=False):
+def extract(regulator, source_url, pdf, key=None, *, ria_only=False, expected_sha256=None, force=False):
     endpoint = config("RIA_URL").rstrip("/")
     key = key or start_workflow()
     source = {"regulator": regulator, "source_url": source_url}
@@ -101,7 +102,12 @@ def extract(regulator, source_url, pdf, key=None, *, ria_only=False):
             result = send(endpoint + "/v1/jobs/upload", method="POST", params=source,
                           content=pdf, headers={"Content-Type": "application/pdf"})
         else:
-            result = send(endpoint + "/v1/jobs/url", method="POST", json=source, headers={"X-Workflow-ID": str(key)})
+            headers = {"X-Workflow-ID": str(key)}
+            if expected_sha256:
+                source["expected_sha256"] = expected_sha256
+            if force:
+                headers["X-Reprocess"] = "1"
+            result = send(endpoint + "/v1/jobs/url", method="POST", json=source, headers=headers)
         job = UUID(result["job_id"])
         result_status = result["status"]
     except (HTTPException, KeyError, TypeError, ValueError):
@@ -288,14 +294,47 @@ def console_workflows():
         """).fetchall()
 
 
+def completed_cma_run(jobs, key=None):
+    if not jobs:
+        return None
+    with db() as conn:
+        rows = conn.execute("""
+            SELECT r.id,r.state,r.handoff_sha256,r.cma_result
+            FROM regulatory.agent_runs r
+            JOIN regulatory.cma_ready e ON e.artifact_id=r.artifact_id AND e.job_id=r.job_id
+            WHERE r.job_id=ANY(%s::uuid[]) AND r.state='CMA_DISPATCHED'
+                AND (%s::uuid IS NULL OR r.id=%s)
+                AND r.cma_result #>> '{status,state}' = 'completed'
+                AND r.cma_result #>> '{rea_handoff,bucket}' = 'rea-handoff'
+            ORDER BY e.created_at DESC,r.id
+        """, (jobs, key, key)).fetchall()
+    for row in rows:
+        try:
+            validate_cma_completion(row["id"], row["handoff_sha256"], row["cma_result"])
+        except HTTPException:
+            continue
+        return {"id": row["id"], "state": row["state"], "already_processed": True}
+    return None
+
+
 @app.post("/local-console/workflows", status_code=202, dependencies=[Depends(local_console)])
 async def console_submit(background: BackgroundTasks, regulator: Literal["RBI", "SEBI"],
-                         source_url: str, mode: Literal["ria", "ria-cma"] = "ria"):
+                         source_url: str, mode: Literal["ria", "ria-cma"] = "ria",
+                         reprocess_from: UUID | None = None):
     if len(source_url) > 2048:
         raise HTTPException(422, "Circular URL is too long")
+    origin = config("RIA_URL").rstrip("/")
+    verified = await run_in_threadpool(send, origin + "/v1/jobs/console-matches", method="POST",
+                                       json={"regulator": regulator, "source_url": source_url})
+    existing = await run_in_threadpool(completed_cma_run, verified["jobs"], reprocess_from)
+    if reprocess_from is not None and existing is None:
+        raise HTTPException(409, "The PDF no longer matches the saved mapping. Submit it as a new circular.")
+    if existing and reprocess_from is None:
+        return existing
     key = await run_in_threadpool(start_workflow)
-    from functools import partial
-    action = partial(extract, regulator, source_url, b"", key, ria_only=(mode == "ria"))
+    action = partial(extract, regulator, source_url, b"", key,
+                     ria_only=(mode == "ria" and reprocess_from is None),
+                     expected_sha256=verified["sha256"], force=reprocess_from is not None)
     background.add_task(console_run, key, "RIA", action)
     return {"id": key, "state": "EXTRACTING"}
 
