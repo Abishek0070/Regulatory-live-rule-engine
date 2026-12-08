@@ -360,7 +360,7 @@ def previous_result(identity, source, digest):
     return None
 
 
-def process(source,upload,identity):
+def process(source,upload,identity, *, force=False):
     emit("RIA", "verification")
     verification_error = None
     try:
@@ -368,7 +368,7 @@ def process(source,upload,identity):
     except Exception as exc:
         verification_error = exc
     else:
-        cached = previous_result(identity,source,digest)
+        cached = None if force else previous_result(identity,source,digest)
         if cached:
             emit("RIA", "cached")
             try_publish(cached["job_id"], db)
@@ -412,6 +412,26 @@ def process(source,upload,identity):
         response["review_reason"] = review_reason
     return response
 
+@app.post("/v1/jobs/console-matches", include_in_schema=False, dependencies=[Depends(check_origin)])
+def console_matches(source: Source, request: Request):
+    if (request.client is None or request.client.host not in {"127.0.0.1", "::1"}
+            or request.url.hostname not in {"localhost", "127.0.0.1", "::1"}):
+        raise HTTPException(403)
+    try:
+        _, digest = verified_input(source, None)
+    except (ValueError, OSError, security.urllib3.exceptions.HTTPError):
+        # Normal intake records source verification failures on the job.
+        return {"sha256": None, "jobs": []}
+    with db() as conn:
+        rows = conn.execute("""
+            SELECT j.id FROM regulatory.jobs j
+            JOIN regulatory.job_revisions b ON b.job_id=j.id
+            JOIN regulatory.document_revisions r ON r.id=b.revision_id
+            WHERE r.sha256=%s AND j.owner=%s AND j.source_regulator=%s AND j.status='completed'
+        """, (digest, JOB_OWNER, source.regulator)).fetchall()
+    return {"sha256": digest, "jobs": [row[0] for row in rows]}
+
+
 @app.post("/v1/jobs/url", dependencies=[Depends(check_origin)])
 def from_url(source:Source, request:Request):
     trace = None
@@ -424,6 +444,10 @@ def from_url(source:Source, request:Request):
                 raise HTTPException(400, "Invalid workflow ID") from None
     token = workflow_id.set(trace)
     try:
+        if trace is not None and request.headers.get("X-Reprocess") == "1":
+            if not source.expected_sha256:
+                raise HTTPException(422, "Reprocessing requires a verified PDF checksum")
+            return process(source,None,JOB_OWNER,force=True)
         return process(source,None,JOB_OWNER)
     finally:
         workflow_id.reset(token)

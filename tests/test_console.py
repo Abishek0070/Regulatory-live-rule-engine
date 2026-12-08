@@ -92,3 +92,65 @@ def test_orchestrator_requires_cma_storage_confirmation():
         orchestrator.validate_cma_completion(key, "a" * 64, result)
     result["rea_handoff"] = {"bucket": "rea-handoff", "object_path": f"{key}/v1/{'b' * 64}.json", "sha256": "b" * 64}
     orchestrator.validate_cma_completion(key, "a" * 64, result)
+
+def test_repeat_pdf_opens_saved_cma_and_requires_explicit_reprocess(monkeypatch):
+    from uuid import uuid4
+    import orchestrator
+
+    monkeypatch.setenv("ORCHESTRATOR_LOCAL_CONSOLE", "1")
+    monkeypatch.setenv("RIA_URL", "http://127.0.0.1:8000")
+    source = "https://rbi.org.in/another-copy.pdf"
+    saved, job, fresh = uuid4(), uuid4(), uuid4()
+    digest = "a" * 64
+    starts = []
+    runs = []
+
+    def verify(url, **kwargs):
+        assert url.endswith("/console-matches")
+        assert kwargs["json"] == {"regulator": "RBI", "source_url": source}
+        return {"sha256": digest, "jobs": [job]}
+
+    def completed(jobs, key):
+        assert jobs == [job]
+        if key in (None, saved):
+            return {"id": saved, "state": "CMA_DISPATCHED", "already_processed": True}
+
+    def start():
+        starts.append(fresh)
+        return fresh
+
+    monkeypatch.setattr(orchestrator, "send", verify)
+    monkeypatch.setattr(orchestrator, "completed_cma_run", completed)
+    monkeypatch.setattr(orchestrator, "start_workflow", start)
+    monkeypatch.setattr(orchestrator, "extract", lambda *args, **kwargs: runs.append((args, kwargs)))
+    local = TestClient(orchestrator.app, base_url="http://127.0.0.1:8002",
+                       client=("127.0.0.1", 54321))
+
+    def submit(**extra):
+        return local.post("/local-console/workflows",
+                          headers={"Origin": "http://127.0.0.1:8002"},
+                          params={"regulator": "RBI", "source_url": source, **extra})
+
+    assert submit().json() == {"id": str(saved), "state": "CMA_DISPATCHED", "already_processed": True}
+    assert submit(reprocess_from=str(uuid4())).status_code == 409
+    assert starts == runs == []
+    assert submit(reprocess_from=str(saved)).json() == {"id": str(fresh), "state": "EXTRACTING"}
+    assert starts == [fresh]
+    assert runs == [(("RBI", source, b"", fresh),
+                     {"ria_only": False, "expected_sha256": digest, "force": True})]
+
+
+def test_ria_reprocess_requires_local_verified_request(monkeypatch):
+    from uuid import uuid4
+    from agents.RIA_agent import service
+
+    calls = []
+    monkeypatch.setattr(service, "process", lambda *args, **kwargs: calls.append(kwargs) or {})
+    local = TestClient(app, base_url="http://127.0.0.1:8000", client=("127.0.0.1", 54321))
+    headers = {"X-Workflow-ID": str(uuid4()), "X-Reprocess": "1"}
+    source = {"regulator": "RBI", "source_url": "https://rbi.org.in/test.pdf"}
+    assert local.post("/v1/jobs/url", headers=headers, json=source).status_code == 422
+    source["expected_sha256"] = "a" * 64
+    assert local.post("/v1/jobs/url", headers=headers, json=source).status_code == 200
+    assert TestClient(app).post("/v1/jobs/url", headers=headers, json=source).status_code == 200
+    assert calls == [{"force": True}, {}]
