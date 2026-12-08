@@ -5,7 +5,7 @@ from time import perf_counter_ns
 
 timings = ContextVar("cma_timings", default=None)
 LABELS = ("Embedding", "DB connection", "Hybrid retrieval",
-          "Clause retrieval", "Context retrieval", "Rule retrieval", "LLM analysis")
+          "Clause retrieval", "Context retrieval", "Rule retrieval", "LLM analysis", "Checkpoint write")
 
 
 @contextmanager
@@ -26,7 +26,7 @@ def log_obligation(identifier, sample, outcome):
     for label in LABELS:
         if label in sample:
             value = f"{sample[label] / 1_000_000:.1f} ms"
-        elif sample.get("retrieval cached") and label != "LLM analysis" or sample.get("mapping cached") and label == "LLM analysis":
+        elif sample.get("retrieval cached") and label not in {"LLM analysis", "Checkpoint write"} or sample.get("mapping cached") and label in {"LLM analysis", "Checkpoint write"}:
             value = "cached"
         else:
             value = "not run"
