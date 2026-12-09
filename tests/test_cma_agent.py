@@ -223,3 +223,33 @@ def test_parallel_mapping_checkpoints_independent_successes_and_preserves_order(
         result = task["artifacts"][0]["parts"][0]["data"]["obligations"]
         assert [row["obligation_id"] for row in result] == ["0", "1", "2", "3"]
         assert [row["evidence"][0]["id"] for row in result] == ["rule:0", "rule:1", "rule:2", "rule:3"]
+
+
+def test_openrouter_rate_limit_falls_back_to_ollama_without_forwarding_key(monkeypatch):
+    import httpx
+    from agents.RIA_agent.artifact_storage import Obligation
+
+    monkeypatch.setenv("CMA_LLM_PROVIDER", "api")
+    monkeypatch.setenv("CMA_LLM_ENDPOINT", "https://openrouter.ai/api/v1/chat/completions")
+    monkeypatch.setenv("CMA_LLM_MODEL", "remote-model")
+    monkeypatch.setenv("CMA_LLM_KEY", "cloud-token")
+    monkeypatch.setenv("CMA_OLLAMA_MODEL", "qwen3.5:2b")
+    monkeypatch.setattr(cma_agent, "pace_model_call", lambda: 0)
+    monkeypatch.setattr(cma_agent, "defer_model_calls", lambda _: None)
+    hosts = []
+
+    def respond(request):
+        hosts.append(request.url.host)
+        if request.url.host == "openrouter.ai":
+            assert request.headers["authorization"] == "Bearer cloud-token"
+            return httpx.Response(429)
+        assert request.url.host == "127.0.0.1"
+        assert "authorization" not in request.headers
+        return httpx.Response(200, json={"choices": [{"message": {"content":
+            '{"tag":"NEW","rationale":"No matching control","gaps":[],"evidence":[]}'}}]})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        item = Obligation(obligation_id=str(uuid4()), statement="Verify beneficiary identity.")
+        records = [{"id": "rule:limit", "kind": "business_rule", "text": "Apply a transfer cap."}]
+        assert cma_agent.compare(client, item, records)["tag"] == "NEW"
+    assert hosts == ["openrouter.ai", "127.0.0.1"]

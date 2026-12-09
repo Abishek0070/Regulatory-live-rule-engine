@@ -280,7 +280,7 @@ def console_page():
     if not entrypoint.is_file():
         raise HTTPException(503, "Build the frontend with npm --prefix frontend run build")
     return FileResponse(entrypoint, headers={
-        "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
         "Cache-Control": "no-store",
     })
 
