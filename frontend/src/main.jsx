@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {motion, MotionConfig} from 'motion/react'
 import {ArrowRight, Check, ChevronDown, CircleAlert, Clock3, FileCheck2, FileText, GitBranch, Layers3, LockKeyhole, RotateCw, ShieldCheck, Workflow} from 'lucide-react'
 import {Button} from './button'
+import '@fontsource-variable/nunito'
 import './style.css'
 
 const agents = [
