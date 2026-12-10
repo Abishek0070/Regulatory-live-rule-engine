@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {motion, MotionConfig} from 'motion/react'
 import {ArrowRight, Check, ChevronDown, CircleAlert, Clock3, FileCheck2, FileText, GitBranch, Layers3, LockKeyhole, RotateCw, ShieldCheck, Workflow} from 'lucide-react'
+import ReaWorkspace from './ReaWorkspace'
 import {Button} from './button'
 import '@fontsource-variable/nunito'
 import './style.css'
@@ -9,6 +10,7 @@ import './style.css'
 const agents = [
   {id: 'RIA', name: 'Regulatory intake', icon: FileText},
   {id: 'CMA', name: 'Compliance mapping', icon: GitBranch},
+  {id: 'REA', name: 'Rule engineering', icon: Layers3},
 ]
 const stages = {
   RIA: [['verification','Source verification'],['scan','Safety scan'],['parse','Document parsing'],['extract','Extraction and validation'],['storage','Artifact storage']],
@@ -211,6 +213,9 @@ function App() {
   const cmaState = task?.status?.state === 'completed' ? reviewed ? 'Completed' : 'Awaiting review'
     : lastCMA?.stage === 'failed' || ['failed','rejected','canceled'].includes(task?.status?.state) ? 'Failed'
     : unlocked && (lastCMA || busy === 'cma') ? 'Processing' : 'Pending'
+  const lastRea = events.filter(event => event.agent === 'REA').at(-1)
+  const reaState = busy === 'rea' ? 'Processing' : !lastRea ? 'Pending'
+    : lastRea.stage === 'failed' ? 'Failed' : lastRea.stage === 'REA_COMPLETED' ? 'Completed' : 'Processing'
   const activeAgent = agents.find(agent => agent.id === selected) || agents[0]
   const obligations = view.ria?.obligations ?? view.handoff?.obligations ?? []
 
@@ -220,8 +225,9 @@ function App() {
     finally {setBusy('')}
   }
 
-  async function submitCircular(fields, reprocessFrom) {
+  async function submitCircular(fields, reprocessFrom, retry=false) {
     const params = new URLSearchParams(fields)
+    if (retry) params.set('retry_extraction','true')
     if (reprocessFrom) params.set('reprocess_from', reprocessFrom)
     const result = await api('?'+params, post({}))
     if (result.already_processed) {
@@ -230,6 +236,7 @@ function App() {
       setDuplicate({id:result.id, fields})
       return
     }
+    localStorage.setItem('ria-source:'+result.id,JSON.stringify({...fields,mode:reprocessFrom ? 'ria-cma' : fields.mode}))
     setDuplicate(null)
     setRows(previous => [{id:result.id,state:result.state},...previous.filter(row => row.id !== result.id)])
     choose(result.id)
@@ -240,6 +247,22 @@ function App() {
     event.preventDefault()
     const fields = Object.fromEntries(new FormData(event.currentTarget))
     act('submit', () => submitCircular(fields))
+  }
+
+  function retryExtraction() {
+    act('retry-ria', async () => {
+      let fields = JSON.parse(localStorage.getItem('ria-source:'+key) || 'null')
+      if (!fields && view.ria?.source_url && view.ria?.regulator) {
+        fields = {source_url:view.ria.source_url, regulator:view.ria.regulator,
+          mode:workflow.state === 'RIA_COMPLETED' ? 'ria' : 'ria-cma'}
+      }
+      if (!fields) {
+        const form = document.getElementById('circular-intake')
+        if (!form.reportValidity()) return
+        fields = Object.fromEntries(new FormData(form))
+      }
+      await submitCircular(fields, null, true)
+    })
   }
 
   function sendToCMA(retry=false) {
@@ -256,10 +279,10 @@ function App() {
       <a className="brand" href="/" aria-label="Regulatory workspace home"><span className="brand-icon"><Workflow size={22}/></span><span>Rule Engine<small>Regulatory workspace</small></span></a>
       <nav aria-label="Agent workspace">
         {agents.map(({id,name,icon:Icon}) => {
-          const state = id === 'RIA' ? riaState : id === 'CMA' ? cmaState : 'Pending'
+          const state = id === 'RIA' ? riaState : id === 'CMA' ? cmaState : reaState
           return <button key={id} type="button" aria-label={id + " ? " + name} className="nav-item" aria-current={selected === id ? 'page' : undefined} onClick={() => setSelected(id)}>
             <Icon size={19}/><span><strong>{id}</strong><small>{name}</small></span>
-            {id === 'RIA' || id === 'CMA' && unlocked ? <i className="nav-state" data-state={state} aria-label={state}/> : <LockKeyhole size={15} className="nav-lock"/>}
+            {id === 'RIA' || id === 'CMA' && unlocked || id === 'REA' && task?.rea_handoff ? <i className="nav-state" data-state={state} aria-label={state}/> : <LockKeyhole size={15} className="nav-lock"/>}
           </button>
         })}
       </nav>
@@ -273,7 +296,7 @@ function App() {
       </header>
       <main className={selected === 'RIA' ? 'workspace ria-workspace' : 'workspace'}>
         <div className="page-heading"><div><span className="agent-code">{selected}</span><h1>{selected === 'RIA' ? 'Regulatory Integration Agent' : activeAgent.name}</h1></div>
-          <Badge state={selected === 'RIA' ? riaState : selected === 'CMA' ? cmaState : 'Pending'}/>
+          <Badge state={selected === 'RIA' ? riaState : selected === 'CMA' ? cmaState : reaState}/>
         </div>
         {error && <div className="alert" role="alert"><CircleAlert size={18}/>{error}<button onClick={() => key && act('reload', () => load(key))}>Reload</button></div>}
         {streamError && <p className="muted" role="status">Live connection interrupted. Reconnecting…</p>}
@@ -283,14 +306,17 @@ function App() {
           <RiaSteps state={riaState} unlocked={unlocked} hasResult={Boolean(view.ria)}/>
           <section className="panel">
             <h2>Submit a circular</h2>
-            <form className="intake" onSubmit={submit}>
+            <form id="circular-intake" className="intake" onSubmit={submit}>
               <label>Regulator<select name="regulator"><option>RBI</option><option>SEBI</option></select></label>
               <label>Workflow<select name="mode"><option value="ria">RIA only</option><option value="ria-cma">RIA and CMA</option></select></label>
               <label className="grow">Official circular URL<input name="source_url" type="url" maxLength={2048} required placeholder="https://…"/></label>
               <Button type="submit" disabled={Boolean(busy)}><FileCheck2 size={17}/>{busy === 'submit' ? 'Submitting…' : 'Start extraction'}</Button>
             </form>
           </section>
-          {key && <section className="panel"><h2>Execution pipeline</h2><Pipeline agent="RIA" events={events} state={riaState}/></section>}
+          {key && <section className="panel"><div className="section-heading"><h2>Execution pipeline</h2>
+            <Button variant="outline" disabled={Boolean(busy) || !workflow.state || workflow.state === 'EXTRACTING'}
+              onClick={retryExtraction}><RotateCw size={16}/>{busy === 'retry-ria' ? 'Retrying…' : 'Retry extraction'}</Button>
+            </div><Pipeline agent="RIA" events={events} state={riaState}/></section>}
           {view.ria && <RiaReview key={key} ria={view.ria} handoff={view.handoff} obligations={obligations}
             canApprove={workflow.state === 'AWAITING_APPROVAL' && Boolean(view.handoff)}
             busy={Boolean(busy)} onApprove={() => sendToCMA()}/>}
@@ -311,13 +337,13 @@ function App() {
               </div>
             </div>}
             {mappings.map(item => <Obligation item={item} mapped key={item.obligation_id}/>)}
-            {task.rea_handoff && <p className="validation"><ShieldCheck size={16}/> REA handoff saved in <code>{task.rea_handoff.bucket}</code></p>}
+            {task.rea_handoff && <p className="validation"><ShieldCheck size={16}/> CMA mapping artifact saved</p>}
             {task.status.state === 'completed' && <div className="actions">
               <Button variant="outline" disabled={reviewed || Boolean(busy)} onClick={() => act('review-cma', () =>
                 api('/'+key+'/cma-review',post({approved:true,sha256:view.cma_checksum})))}><Check size={17}/>{reviewed ? 'Reviewed' : 'Mark reviewed'}</Button>
             </div>}
           </section>}
-        </> : <section className="panel locked">
+        </> : selected === 'REA' && task?.rea_handoff ? <ReaWorkspace key={key} events={events} mappings={mappings} runCase={payload => api('/'+key+'/rea/test-case',post(payload))} generate={id => api('/'+key+'/rea/obligations/'+id,post({approved:true,sha256:view.cma_checksum}))}/> : <section className="panel locked">
           <span className="lock-icon"><LockKeyhole size={23}/></span>
           <h2>{selected} is locked</h2>
           <p>{workflow.state === 'RIA_COMPLETED' ? 'This submission is RIA-only.' : 'Approve the extracted RIA handoff to open compliance mapping.'}</p>

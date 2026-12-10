@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\bank_repository\providers.py
+# hypothesis_version: 6.135.20
+
+[0.0, 256, 384, 'Authorization', 'BANK_EMBEDDING_CACHE', 'BANK_EMBEDDING_ID', 'BANK_EMBEDDING_KEY', 'BANK_EMBEDDING_MODEL', 'BANK_EMBEDDING_URL', 'Bearer ', '[^\\W_]+', 'data', 'embedding', 'input', 'local-hash-256-v1', 'model', 'utf-8']
