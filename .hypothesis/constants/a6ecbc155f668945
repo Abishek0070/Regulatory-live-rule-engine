@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\REA_agent\catalogue.py
+# hypothesis_version: 6.135.20
+
+[',', ':', '_', 'access_denied', 'attname', 'base', 'bool', 'cols', 'comment', 'conname', 'contype', 'date', 'datetime', 'decimal', 'definition', 'incompatible_type', 'int2', 'int4', 'int8', 'invalid_relationship', 'json', 'limit_exceeded', 'missing_dependency', 'nullable', 'numeric', 'p', 'refs', 'relname', 'sql_type', 'string', 'table_comment', 'target_schema', 'target_table', 'text', 'timestamptz', 'varchar']

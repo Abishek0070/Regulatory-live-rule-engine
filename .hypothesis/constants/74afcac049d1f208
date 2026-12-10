@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\cma_agent\artifact_storage.py
+# hypothesis_version: 6.135.20
+
+[400, 409, ',', '/', '/auth/v1/token', '1.0', ':', 'Authorization', 'Bearer ', 'CMA', 'CMA_AUTH_EMAIL', 'CMA_AUTH_PASSWORD', 'CMA_AUTH_USER_ID', 'Content-Type', 'SUPABASE_URL', 'access_token', 'agent-artifact', 'apikey', 'application/json', 'approved_input', 'artifacts', 'bucket', 'data', 'email', 'false', 'grant_type', 'id', 'json', 'kind', 'mapping', 'object_path', 'obligations', 'parts', 'password', 'rea-handoff', 'schema_version', 'sha256', 'source_agent', 'storage', 'task', 'user', 'utf-8', 'workflow_id', 'x-upsert']

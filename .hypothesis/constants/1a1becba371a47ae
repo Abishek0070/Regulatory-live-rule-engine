@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\REA_agent\syntax.py
+# hypothesis_version: 6.135.20
+
+['.', 'AND', 'Expr', 'NEG', 'NOT', 'Non-finite decimal', 'OR', 'call', 'days', 'event', 'field', 'forbid', 'grammar.lark', 'hours', 'kind', 'lalr', 'literal', 'minutes', 'number', 'schedule', 'seconds', 'value']
