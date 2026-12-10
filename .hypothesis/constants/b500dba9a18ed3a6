@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\cma_agent\retrieval.py
+# hypothesis_version: 6.135.20
+
+[0.45, '\n        JOIN (', 'BANK_EMBEDDING_URL', 'Clause retrieval', 'Context retrieval', 'DB connection', 'Embedding', 'FOUND', 'Hybrid retrieval', 'Rule retrieval', 'SQL queries', 'clause', 'context', 'dimension', 'document_id', 'embedding', 'id', 'json', 'local', 'match_document', 'match_id', 'match_version', 'model', 'policy', 'policy_retrieval', 'rule_retrieval', 'rules', 'search', 'semantic', 'sop', 'version']

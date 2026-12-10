@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\REA_agent\access.py
+# hypothesis_version: 6.135.20
+
+[1000, '.', 'AVG', 'COUNT', 'MAX', 'MIN', 'SUM', 'Unknown aggregate', 'access_denied', 'bool', 'date', 'datetime', 'eq', 'f', 'ge', 'gt', 'incompatible_type', 'invalid_relationship', 'le', 'limit_exceeded', 'list[', 'lt', 'missing_dependency']

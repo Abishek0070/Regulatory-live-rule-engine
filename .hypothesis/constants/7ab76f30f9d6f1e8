@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\cma_agent\retrieval_cache.py
+# hypothesis_version: 6.135.20
+
+[512, 1024, 'cma_retrieval_cache', 'entries', 'evictions', 'peak_bytes', 'retrieval cache', 'uvicorn.error']

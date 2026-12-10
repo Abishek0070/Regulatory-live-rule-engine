@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\RIA_agent\artifact_storage.py
+# hypothesis_version: 6.135.20
+
+[400, 409, ',', '/', '3.0', ':', 'Authorization', 'Content-Type', 'SUPABASE_STORAGE_KEY', 'SUPABASE_URL', '^[0-9a-f]{64}$', '__main__', 'agent-artifact', 'apikey', 'application/json', 'area', 'citation', 'citations', 'cma-handoffs', 'document', 'false', 'https', 'ignore', 'job_id', 'obligations', 'potential_change', 'schema_version', 'sha256', 'utf-8', 'validated', 'x-upsert']
