@@ -311,7 +311,7 @@ function App() {
               </div>
             </div>}
             {mappings.map(item => <Obligation item={item} mapped key={item.obligation_id}/>)}
-            {task.rea_handoff && <p className="validation"><ShieldCheck size={16}/> REA handoff saved in <code>{task.rea_handoff.bucket}</code></p>}
+            {task.rea_handoff && <p className="validation"><ShieldCheck size={16}/> CMA mapping artifact saved</p>}
             {task.status.state === 'completed' && <div className="actions">
               <Button variant="outline" disabled={reviewed || Boolean(busy)} onClick={() => act('review-cma', () =>
                 api('/'+key+'/cma-review',post({approved:true,sha256:view.cma_checksum})))}><Check size={17}/>{reviewed ? 'Reviewed' : 'Mark reviewed'}</Button>

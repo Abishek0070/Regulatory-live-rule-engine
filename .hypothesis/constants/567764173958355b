@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\REA_agent\testing.py
+# hypothesis_version: 6.135.20
+
+[',', ':', 'AS_OF', 'DATA_ERROR', 'Duplicate case IDs', 'NOT_APPLICABLE', 'PASS', 'Unexpected issue', 'VIOLATION', 'above', 'after', 'aggregation', 'applicability', 'at', 'below', 'boundary', 'cases', 'cross_table', 'date', 'datetime', 'decimal', 'duration', 'exception', 'issue_code', 'json', 'list[', 'missing_data', 'negative', 'outcome', 'positive', 'records', 'temporal', 'utf-8']
