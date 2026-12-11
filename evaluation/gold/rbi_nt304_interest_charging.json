@@ -1,0 +1,17 @@
+{
+  "title": "Fair Practices Code for Lenders - Charging of Interest (RBI/2024-25/30)",
+  "regulator": "RBI",
+  "source_url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT304DC5E9FCD1ED493490460FA4A57D092B.PDF",
+  "sha256": "9b211d24a9a3c8611b5f0939db330b31a767e792708ef6990743bf48931fe768",
+  "notes": "Supervisory findings (para 2 a-c) become binding through the para 4 direction to address the issues highlighted above.",
+  "required": [
+    {"id": "2a-disbursement", "basis": "finding", "anchors": ["not from the date of actual disbursement of the funds"]},
+    {"id": "2a-cheque", "basis": "finding", "anchors": ["interest was charged from the date of the cheque"]},
+    {"id": "2b-whole-month", "basis": "finding", "anchors": ["charging interest for the entire month"]},
+    {"id": "2c-advance-instalments", "basis": "finding", "anchors": ["reckoning the full loan amount for charging interest"]},
+    {"id": "4-review-and-correct", "basis": "explicit", "anchors": ["directed to review their practices regarding mode of disbursal"]}
+  ],
+  "acceptable": [
+    {"id": "3-refund", "anchors": ["advised REs to refund such excess interest"], "why": "Supervisory advice reported in the circular, not a fresh direction."}
+  ]
+}
