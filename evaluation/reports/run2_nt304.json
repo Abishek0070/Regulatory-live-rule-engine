@@ -1,0 +1,63 @@
+{
+  "rbi_nt304_interest_charging": {
+    "title": "Fair Practices Code for Lenders - Charging of Interest (RBI/2024-25/30)",
+    "seconds": 65.0,
+    "sha256": "9b211d24a9a3c8611b5f0939db330b31a767e792708ef6990743bf48931fe768",
+    "sha256_matches_reference": true,
+    "stale_anchors": [],
+    "chunk_issues": [],
+    "chunks": 1,
+    "model_calls": [
+      {
+        "targets": 7,
+        "seconds": 64.3,
+        "finish_reason": "stop",
+        "prompt_tokens": 3128,
+        "completion_tokens": 10751,
+        "reasoning_tokens": 10031
+      }
+    ],
+    "rejected": [],
+    "recall": 0.8,
+    "precision": 1.0,
+    "required": 5,
+    "found": 4,
+    "extracted": 3,
+    "duplicates": 0,
+    "false_positives": 0,
+    "acceptable": 0,
+    "missed": [
+      "4-review-and-correct"
+    ],
+    "extractions": [
+      {
+        "verdict": "match",
+        "items": [
+          "2a-disbursement",
+          "2a-cheque"
+        ],
+        "statement": "An RE must not charge interest on a loan from the date of sanction of the loan or the date of execution of the loan agreement, and must not charge interest on a loan disbursed by cheque from the date of the cheque before the cheque is handed over to the customer; interest must be charged only from the date of actual disbursement of funds to the customer.",
+        "quote": "a) Charging of interest from the date of sanction of loan or date of execution of loan agreement and not from the date of actual disbursement of the funds to the customer. Similarly, in the case of loans being disbursed by cheque, instances were observed where interest was charged from the date of the cheque whereas the cheque was handed over to the customer several days later.",
+        "basis": "finding"
+      },
+      {
+        "verdict": "match",
+        "items": [
+          "2b-whole-month"
+        ],
+        "statement": "An RE must not charge interest for an entire month where a loan is disbursed or repaid during the course of the month; it must charge interest only for the period for which the loan was actually outstanding.",
+        "quote": "b) In the case of disbursal or repayment of loans during the course of the month, some REs were charging interest for the entire month, rather than charging interest only for the period for which the loan was outstanding.",
+        "basis": "finding"
+      },
+      {
+        "verdict": "match",
+        "items": [
+          "2c-advance-instalments"
+        ],
+        "statement": "An RE must not reckon the full loan amount for charging interest where it has collected one or more instalments in advance; interest must be charged only on the amount actually outstanding.",
+        "quote": "c) In some cases, it was observed that REs were collecting one or more instalments in advance but reckoning the full loan amount for charging interest.",
+        "basis": "finding"
+      }
+    ]
+  }
+}
