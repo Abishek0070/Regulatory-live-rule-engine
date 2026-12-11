@@ -59,6 +59,46 @@ def runtime_budget(model):
     return Budget(min(context-output,provider_input),output,count)
 
 
+@dataclass(frozen=True)
+class ModelSettings:
+    reasoning: str | None
+    structured_output: str
+    timeout: float
+    max_requests: int | None
+
+
+REASONING_LEVELS = {"none", "minimal", "low", "medium", "high"}
+STRUCTURED_OUTPUTS = {"json_object", "json_schema"}
+
+
+def model_settings():
+    """Provider request options from the environment.
+
+    LLM_REASONING: none, minimal, low, medium or high; unset keeps the provider default.
+    LLM_STRUCTURED_OUTPUT: json_object (default) or json_schema (strict schema with
+    source refs constrained to the batch targets).
+    LLM_TIMEOUT_SECONDS: wall-clock limit for each model request, default 60.
+    LLM_MAX_REQUESTS_PER_JOB: most model requests one document may use, including
+    output-limit splits and evidence repairs; unset means no limit.
+    """
+    reasoning = os.getenv("LLM_REASONING") or None
+    structured = os.getenv("LLM_STRUCTURED_OUTPUT") or "json_object"
+    if reasoning is not None and reasoning not in REASONING_LEVELS:
+        raise ConfigurationError("LLM_REASONING must be one of " + ", ".join(sorted(REASONING_LEVELS)))
+    if structured not in STRUCTURED_OUTPUTS:
+        raise ConfigurationError("LLM_STRUCTURED_OUTPUT must be json_object or json_schema")
+    try:
+        timeout = float(os.getenv("LLM_TIMEOUT_SECONDS") or 60)
+        if not 0 < timeout <= 3600:
+            raise ValueError
+    except ValueError as exc:
+        raise ConfigurationError("LLM_TIMEOUT_SECONDS must be a number of seconds up to 3600") from exc
+    limit = os.getenv("LLM_MAX_REQUESTS_PER_JOB") or None
+    if limit is not None and not (limit.isascii() and limit.isdecimal() and int(limit) > 0):
+        raise ConfigurationError("LLM_MAX_REQUESTS_PER_JOB must be a positive whole number")
+    return ModelSettings(reasoning, structured, timeout, int(limit) if limit else None)
+
+
 def heading_level(block):
     if block.get("heading_level") is not None:
         return block["heading_level"]
@@ -67,6 +107,17 @@ def heading_level(block):
         if heading:
             return len(heading[1])
     return 1 if block.get("kind") == "heading" else None
+
+
+# Block fields that carry meaning for the model. Layout geometry and parser
+# bookkeeping stay in the reconciliation record, not in the prompt.
+MODEL_FIELDS = ("ref", "page", "kind", "heading", "text", "table")
+# Fields the planner adds to each entry.
+ENTRY_FIELDS = {"order", "role", "index"}
+
+
+def model_view(block):
+    return {k: block[k] for k in MODEL_FIELDS if block.get(k) is not None}
 
 
 @dataclass
@@ -170,8 +221,8 @@ class Document:
         context = tuple(sorted(set(included)-targets))
         indexes = {block_id: index for index, block_id in enumerate(primary)}
         entries = [
-            dict(self.blocks[i], order=i, role="target", index=indexes[i])
-            if i in targets else dict(self.blocks[i], order=i, role="context")
+            dict(model_view(self.blocks[i]), order=i, role="target", index=indexes[i])
+            if i in targets else dict(model_view(self.blocks[i]), order=i, role="context")
             for i in sorted(targets | set(context))
         ]
         messages = [{"role":"system","content":self.prompt},
@@ -275,8 +326,8 @@ class Document:
             if len(entries) != len(expected) or {e["order"] for e in entries} != expected:
                 raise ValueError("Source membership changed")
             for entry in entries:
-                original = self.blocks[entry["order"]]
-                if any(entry.get(k) != v for k,v in original.items()):
+                view = model_view(self.blocks[entry["order"]])
+                if any(entry.get(k) != v for k,v in view.items()) or set(entry) - set(view) - ENTRY_FIELDS:
                     raise ValueError("Source integrity mismatch")
         return {
             "duplicate_text":[refs for refs in duplicates.values() if len(refs)>1],
