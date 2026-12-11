@@ -60,5 +60,6 @@ def write(level, service, event, *, workflow_id=None, correlation_id=None,
                       else "[REDACTED]" if error is not None else None),
         }
         _logger.log(_LEVELS[level], json.dumps(payload, separators=(",", ":")))
+        return payload
     except Exception:
-        pass
+        return None

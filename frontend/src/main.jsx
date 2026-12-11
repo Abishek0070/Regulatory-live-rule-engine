@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {motion, MotionConfig} from 'motion/react'
 import {ArrowRight, Check, ChevronDown, CircleAlert, Clock3, FileCheck2, FileText, GitBranch, Layers3, LockKeyhole, RotateCw, ShieldCheck, Workflow} from 'lucide-react'
 import {Button} from './button'
-import Traceability, {demoEvents, demoWorkflow} from './traceability'
+import Traceability, {demoEvents, demoLogs, demoWorkflow} from './traceability'
 import '@fontsource-variable/nunito'
 import './style.css'
 
@@ -25,8 +25,18 @@ const time = at => new Date(at.replace(' ', 'T') + 'Z').toLocaleTimeString([], {
 
 async function api(path='', options) {
   const response = await fetch('/local-console/workflows' + path, {cache:'no-store', ...options})
-  const body = await response.json()
-  if (!response.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'The request could not be completed.')
+  return readWorkflowResponse(response)
+}
+
+export async function readWorkflowResponse(response) {
+  const isJson = response.headers.get('content-type')?.includes('application/json')
+  let body = null
+  if (isJson) {
+    try { body = await response.json() }
+    catch { if (response.ok) throw new Error('The workflow service returned incomplete JSON.') }
+  }
+  if (!response.ok) throw new Error(typeof body?.detail === 'string' ? body.detail : `Workflow service returned HTTP ${response.status}.`)
+  if (!isJson) throw new Error('The workflow service returned a non-JSON response.')
   return body
 }
 const post = payload => ({method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)})
@@ -147,6 +157,7 @@ function App() {
   const [view,setView] = useState(empty)
   const [events,setEvents] = useState([])
   const [traceEvents,setTraceEvents] = useState([])
+  const [traceLogs,setTraceLogs] = useState([])
   const [error,setError] = useState('')
   const [busy,setBusy] = useState('')
   const [connecting,setConnecting] = useState(!demo)
@@ -164,7 +175,7 @@ function App() {
     else url.searchParams.delete('workflow')
     history.replaceState(null,'',url)
     setDuplicate(null)
-    setView(empty); setEvents([]); setTraceEvents([]); setError(''); setStreamError(false); setKey(id)
+    setView(empty); setEvents([]); setTraceEvents([]); setTraceLogs([]); setError(''); setStreamError(false); setKey(id)
     setConnecting(Boolean(id))
   }
 
@@ -217,7 +228,7 @@ function App() {
     const controller = new AbortController()
     fetch('/local-console/traces/'+key, {signal: controller.signal, cache:'no-store'})
       .then(response => {if (!response.ok) throw new Error('Could not load the trace.'); return response.json()})
-      .then(data => {if (!controller.signal.aborted) setTraceEvents(data.events)})
+      .then(data => {if (!controller.signal.aborted) {setTraceEvents(data.events); setTraceLogs(data.logs || [])}})
       .catch(e => {if (!controller.signal.aborted) setError(e.message)})
     return () => controller.abort()
   },[key,selected,events,demo])
@@ -306,8 +317,9 @@ function App() {
         {streamError && <p className="muted" role="status">Live connection interrupted. Reconnecting…</p>}
         {connecting && key && <p className="muted" role="status">Loading workflow…</p>}
         <motion.div key={selected} initial={{opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:.18}}>
-        {selected === 'TRACE' ? <Traceability events={demo ? demoEvents : traceEvents} workflowId={demo ? demoWorkflow : key}
-          demo={demo} onSearch={choose} onCorrelationSearch={findCorrelation}/> : selected === 'RIA' ? <>
+        {selected === 'TRACE' ? <Traceability events={demo ? demoEvents : traceEvents} logs={demo ? demoLogs : traceLogs} workflowId={demo ? demoWorkflow : key}
+          demo={demo} initialTab={new URLSearchParams(location.search).get('trace_tab') === 'logs' ? 'logs' : 'trace'}
+          onSearch={choose} onCorrelationSearch={findCorrelation}/> : selected === 'RIA' ? <>
           <RiaSteps state={riaState} unlocked={unlocked} hasResult={Boolean(view.ria)}/>
           <section className="panel">
             <h2>Submit a circular</h2>
@@ -364,4 +376,6 @@ function App() {
   </div>
 }
 
-createRoot(document.getElementById('root')).render(<MotionConfig reducedMotion="user"><App/></MotionConfig>)
+if (typeof document !== 'undefined') {
+  createRoot(document.getElementById('root')).render(<MotionConfig reducedMotion="user"><App/></MotionConfig>)
+}

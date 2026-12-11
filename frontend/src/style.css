@@ -124,6 +124,9 @@ time{color:var(--graphite);min-width:80px;font-variant-numeric:tabular-nums}
 @media(max-width:580px){.ria-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ria-table{min-width:390px}}
 
 .trace-demo{padding:12px 16px;margin-bottom:15px;border:1px solid var(--slate);border-radius:8px;background:var(--wash);font-size:13px}
+.trace-tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.trace-tabs button{padding:10px 17px;font-size:14px;font-weight:700;color:var(--graphite);border-bottom:3px solid transparent}
+.trace-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .trace-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .trace-controls label{display:grid;gap:5px;min-width:150px;font-size:12px;font-weight:700}
 .trace-controls label:first-child,.trace-controls label:nth-child(3){flex:1 1 220px}
@@ -143,3 +146,14 @@ time{color:var(--graphite);min-width:80px;font-variant-numeric:tabular-nums}
 .trace-entry summary{cursor:pointer;color:var(--graphite)}
 .trace-entry dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 12px;margin-top:8px;overflow-wrap:anywhere}
 .trace-entry dt{font-weight:700}.trace-entry dd{margin:0}
+.trace-logs{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.trace-logs li{border-bottom:1px solid var(--line)}
+.trace-logs summary{cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:11px 5px;font-size:13px}
+.trace-logs summary::marker{color:var(--graphite)}
+.trace-logs summary time{min-width:155px}
+.trace-log-event{font-weight:700;flex:1 1 180px;text-transform:capitalize}
+.trace-level{font-size:11px;letter-spacing:.04em;padding:3px 7px;border-radius:4px;background:var(--wash)}
+.trace-logs [data-level=ERROR] .trace-level{background:var(--status-failed);color:var(--surface)}
+.trace-logs [data-level=WARNING] .trace-level{background:var(--status-review)}
+.trace-logs dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;padding:2px 12px 15px;font-size:12px;overflow-wrap:anywhere}
+.trace-logs dd{margin:0}

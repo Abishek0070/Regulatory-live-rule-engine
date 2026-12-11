@@ -7,7 +7,7 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 import pytest
 
-from logging_and_traceability.audit import timeline, workflows_for_correlation
+from logging_and_traceability.audit import timeline, log_entries, workflows_for_correlation
 from logging_and_traceability.logger import safe_text, write
 from logging_and_traceability.tracer import bind_trace, record, span, trace_id
 from workflow_events import emit
@@ -21,7 +21,7 @@ def test_json_logging_redacts_secrets(monkeypatch):
     key = uuid4()
     try:
         monkeypatch.setenv("TRACE_LOG_LEVEL", "DEBUG")
-        write("DEBUG", "RIA", "authorization=Bearer very-secret-token", workflow_id=key,
+        payload = write("DEBUG", "RIA", "authorization=Bearer very-secret-token", workflow_id=key,
               error="password=hunter2 postgresql://user:pass@db.example/test")
         payload = json.loads(output.getvalue())
         assert payload["severity"] == "DEBUG"
@@ -51,6 +51,11 @@ def test_audit_orders_legacy_and_structured_events(monkeypatch, tmp_path):
     assert rows[1]["evidence_refs"] == ["clause:POLICY:v1:7"]
     assert rows[2]["duration_ms"] == 12.5
     assert len(timeline(key, status="retry")) == 1
+    logs = log_entries(key)
+    assert [log["severity"] for log in logs] == ["INFO", "WARNING", "INFO"]
+    assert logs[1]["timestamp"].endswith("+00:00")
+    assert logs[1]["error"] == "ValueError"
+    assert "hunter2" not in json.dumps(logs)
 
 
 def test_invalid_ids_are_ignored_without_database_use(monkeypatch, tmp_path):
@@ -74,6 +79,7 @@ def test_local_trace_endpoint_uses_only_local_events(monkeypatch, tmp_path):
     response = client.get(f"/local-console/traces/{key}")
     assert response.status_code == 200
     assert response.json()["events"][0]["event"] == "workflow_submitted"
+    assert response.json()["logs"][0]["severity"] == "INFO"
     search = client.get("/local-console/trace-search", params={"correlation_id": str(key)})
     assert search.json()["workflows"] == [str(key)]
     assert TestClient(orchestrator.app).get(f"/local-console/traces/{key}").status_code == 403

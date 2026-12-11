@@ -3,6 +3,7 @@
 import json
 import re
 from contextlib import closing
+from datetime import datetime, timedelta
 
 from .logger import safe_id
 
@@ -17,7 +18,7 @@ def _safe_reference(ref):
 
 
 def encode(*, correlation_id, status, task_id=None, duration_ms=None,
-           error=None, evidence_refs=()):
+           error=None, evidence_refs=(), log=None):
     references = [ref for ref in evidence_refs if _safe_reference(ref)]
     return json.dumps({
         "format": _ENVELOPE, "correlation_id": safe_id(correlation_id),
@@ -27,6 +28,7 @@ def encode(*, correlation_id, status, task_id=None, duration_ms=None,
                   if isinstance(error, str) and re.fullmatch(r"[A-Z][A-Z0-9_]{0,79}", error)
                   else "[REDACTED]" if error is not None else None),
         "evidence_refs": references[:25],
+        "log": log if isinstance(log, dict) else None,
     }, separators=(",", ":"))
 
 
@@ -77,6 +79,43 @@ def timeline(workflow_id, *, agent=None, status=None, after=0):
         cursor = batch[-1]["id"]
     return [row for row in records if (not agent or row["agent"] == agent)
             and (not status or row["status"] == status)]
+
+
+def log_entries(workflow_id):
+    """Project persisted logger output from the same event rows, including legacy rows."""
+    from workflow_events import events
+
+    result = []
+    cursor = 0
+    while batch := events(workflow_id, cursor):
+        for row in batch:
+            event = decode(row, workflow_id)
+            log = {}
+            try:
+                stored = json.loads(row.get("detail") or "")
+                if isinstance(stored, dict) and stored.get("format") == _ENVELOPE:
+                    log = stored.get("log") if isinstance(stored.get("log"), dict) else {}
+            except (TypeError, ValueError):
+                pass
+            fallback_level = "ERROR" if event["status"] == "failed" else "WARNING" if event["status"] == "retry" else "INFO"
+            level = log.get("severity") if log.get("severity") in {"DEBUG", "INFO", "WARNING", "ERROR"} else fallback_level
+            timestamp = None
+            try:
+                candidate = datetime.fromisoformat(log.get("timestamp", ""))
+                if candidate.tzinfo and candidate.utcoffset() == timedelta(0):
+                    timestamp = candidate.isoformat()
+            except (TypeError, ValueError):
+                pass
+            result.append({
+                "id": event["id"], "timestamp": timestamp or event["at"].replace(" ", "T") + "Z",
+                "severity": level, "service": event["agent"], "event": event["event"],
+                "workflow_id": event["workflow_id"], "correlation_id": event["correlation_id"],
+                "task_id": event["task_id"], "status": event["status"],
+                "duration_ms": event["duration_ms"], "error": event["error"],
+                "evidence_refs": event["evidence_refs"],
+            })
+        cursor = batch[-1]["id"]
+    return result
 
 
 def workflows_for_correlation(correlation_id):

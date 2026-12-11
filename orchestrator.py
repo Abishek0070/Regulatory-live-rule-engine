@@ -21,7 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 from workflow_events import emit, events
-from logging_and_traceability.audit import timeline, workflows_for_correlation
+from logging_and_traceability.audit import timeline, log_entries, workflows_for_correlation
 from logging_and_traceability.tracer import record, trace_id, span
 
 app = FastAPI(title="Regulatory workflow orchestrator")
@@ -475,12 +475,12 @@ def console_cma_review(key: UUID, decision: Decision):
 
 @app.get("/workflows/{key}/trace", dependencies=[Depends(intake_access)])
 def workflow_trace(key: UUID):
-    return {"workflow_id": str(key), "events": timeline(key)}
+    return {"workflow_id": str(key), "events": timeline(key), "logs": log_entries(key)}
 
 
 @app.get("/local-console/traces/{key}", dependencies=[Depends(local_console)])
 def console_trace(key: UUID):
-    return {"workflow_id": str(key), "events": timeline(key)}
+    return {"workflow_id": str(key), "events": timeline(key), "logs": log_entries(key)}
 
 
 @app.get("/local-console/trace-search", dependencies=[Depends(local_console)])
