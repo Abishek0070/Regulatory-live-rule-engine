@@ -24,6 +24,8 @@ from langgraph.graph import END, START, StateGraph
 from agents.RIA_agent.artifact_storage import Handoff
 from bank_repository.connection import close_runtime_pool, start_runtime_pool
 from workflow_events import emit
+from logging_and_traceability.tracer import bind_trace, record, span
+from logging_and_traceability.logger import write as trace_log
 from .artifact_storage import PublicationError, publish_cma_audit, publish_rea_handoff, storage_session
 
 from .timing import log_obligation, measure, timings
@@ -46,6 +48,7 @@ app = FastAPI(title="Compliance Mapping Agent", lifespan=lifespan)
 class Reference(BaseModel):
     operation: Literal["map_obligations"]
     workflow_id: UUID
+    correlation_id: UUID | None = Field(default=None, exclude=True)
     artifact_id: UUID
     job_id: UUID
     bucket: Literal["cma-handoffs"]
@@ -308,6 +311,8 @@ class MappingState(TypedDict):
 def load_handoff(state: MappingState):
     if not state["resumed"]:
         emit("CMA", "handoff", key=state["ref"].workflow_id)
+        record("CMA", "approved_handoff_received", state["ref"].workflow_id,
+               correlation_id=state["ref"].correlation_id)
     return {"artifact": download(state["client"], state["ref"])}
 
 
@@ -362,6 +367,8 @@ def retrieve_controls(state: MappingState):
                     raise
                 emit("CMA", "retrieval_retry", "Database connection interrupted; retrying once",
                      key=state["ref"].workflow_id)
+                record("CMA", "bank_retrieval_retry", state["ref"].workflow_id,
+                       correlation_id=state["ref"].correlation_id, status="retry", error=exc)
                 result = retrieve_obligation(bank_id, obligation, observe=observer)
             observed = True
             return result
@@ -370,13 +377,20 @@ def retrieve_controls(state: MappingState):
         try:
             with measure("retrieval total"):
                 records.append(state["checkpoint"]("retrieval:" + obligation.obligation_id, retrieve))
-        except Exception:
+        except Exception as exc:
             log_obligation(obligation.obligation_id, sample, "retrieval failed")
+            record("CMA", "bank_retrieval_failed", state["ref"].workflow_id,
+                   correlation_id=state["ref"].correlation_id, task_id=obligation.obligation_id,
+                   status="failed", error=exc)
             raise
         finally:
             timings.reset(token)
         sample["retrieval cached"] = not ran_retrieval
         samples.append(sample)
+        record("CMA", "bank_evidence_retrieved", state["ref"].workflow_id,
+               correlation_id=state["ref"].correlation_id, task_id=obligation.obligation_id,
+               status="success", duration_ms=sample.get("retrieval total", 0) / 1_000_000,
+               evidence_refs=(entry.get("id", "") for entry in records[-1]))
     return {"bank_id": bank_id, "retrieved": records, "samples": samples}
 
 
@@ -455,6 +469,11 @@ def classify_obligations(state: MappingState):
                     for entry in mapping["evidence"]]
         results.append({"obligation_id": item.obligation_id, "statement": item.statement,
                         **mapping, "evidence": evidence})
+        classification = {"COVERED": "full", "PARTIAL": "partial", "NEW": "new"}.get(mapping["tag"], "unknown")
+        record("CMA", "obligation_classified_" + classification, state["ref"].workflow_id,
+               correlation_id=state["ref"].correlation_id, task_id=item.obligation_id,
+               status="success", duration_ms=sample.get("analysis total", 0) / 1_000_000,
+               evidence_refs=(entry["id"] for entry in evidence))
     if errors:
         raise errors[min(errors)]
     ref = state["ref"].model_dump(mode="json", include={"workflow_id", "job_id", "artifact_id", "sha256"})
@@ -473,12 +492,15 @@ mapping_graph = builder.compile()
 
 
 def map_handoff(ref, checkpoint=None, *, resumed=False):
-    with workflow_retrieval_cache(ref.workflow_id), httpx.Client(timeout=30, trust_env=False) as client:
-        return mapping_graph.invoke({
-            "ref": ref, "client": client, "resumed": resumed,
-            "checkpoint": checkpoint or (lambda _, classify: classify()),
-            "saved_mappings": checkpoint.saved if isinstance(checkpoint, TaskCheckpoint) else {},
-        })["result"]
+    with bind_trace(ref.workflow_id, ref.correlation_id):
+        with span("CMA", "mapping_completed", ref.workflow_id):
+            with workflow_retrieval_cache(ref.workflow_id), httpx.Client(timeout=30, trust_env=False) as client:
+                result = mapping_graph.invoke({
+                    "ref": ref, "client": client, "resumed": resumed,
+                    "checkpoint": checkpoint or (lambda _, classify: classify()),
+                    "saved_mappings": checkpoint.saved if isinstance(checkpoint, TaskCheckpoint) else {},
+                })["result"]
+            return result
 
 
 class TaskCheckpoint:
@@ -514,6 +536,8 @@ def task_for(conn, key, ref):
     if checkpoint.saved:
         count = sum(not identifier.startswith("retrieval:") for identifier in checkpoint.saved)
         emit("CMA", "resumed", f"{count} saved mappings", key=ref.workflow_id)
+        record("CMA", "mapping_resumed", ref.workflow_id,
+               correlation_id=ref.correlation_id, status="retry")
 
     result = map_handoff(ref, checkpoint, resumed=bool(checkpoint.saved))
     task = {"kind": "task", "id": key, "contextId": str(ref.workflow_id),
@@ -569,7 +593,9 @@ def rpc(payload: dict, authorization: str | None = Header(default=None)):
                 if message["kind"] != "message" or message["role"] != "user" or part["kind"] != "data":
                     raise ValueError("Invalid mapping message")
                 with task_lock:
-                    task = task_for(conn, str(UUID(message["messageId"])), Reference.model_validate(part["data"]))
+                    ref = Reference.model_validate(part["data"])
+                    with bind_trace(ref.workflow_id, ref.correlation_id):
+                        task = task_for(conn, str(UUID(message["messageId"])), ref)
         return {**envelope, "result": task}
     except (KeyError, ValueError, TypeError, IndexError, httpx.HTTPError, sqlite3.Error, psycopg.Error, PublicationError) as exc:
         message = "CMA could not complete the mapping task"
@@ -587,5 +613,5 @@ def rpc(payload: dict, authorization: str | None = Header(default=None)):
             message = str(exc)
         elif isinstance(exc, ValueError):
             message = "CMA received invalid handoff or mapping data"
-        logging.getLogger(__name__).warning("%s (%s)", message, type(exc).__name__)
+        trace_log("WARNING", "CMA", "rpc_failed", error=exc)
         return {**envelope, "error": {"code": -32603, "message": message}}

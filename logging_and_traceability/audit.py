@@ -1,0 +1,103 @@
+"""Read the existing workflow event store as a safe, ordered audit timeline."""
+
+import json
+import re
+from contextlib import closing
+
+from .logger import safe_id
+
+_STATUSES = {"success", "failed", "pending", "review", "retry"}
+_REFERENCE = re.compile(r"^[A-Za-z0-9_:/#.-]{1,120}$")
+_ENVELOPE = "prism.trace.v1"
+
+
+def _safe_reference(ref):
+    return (isinstance(ref, str) and _REFERENCE.fullmatch(ref)
+            and (safe_id(ref) is not None or ref.startswith(("clause:", "rule:", "obligation:", "#/"))))
+
+
+def encode(*, correlation_id, status, task_id=None, duration_ms=None,
+           error=None, evidence_refs=()):
+    references = [ref for ref in evidence_refs if _safe_reference(ref)]
+    return json.dumps({
+        "format": _ENVELOPE, "correlation_id": safe_id(correlation_id),
+        "task_id": safe_id(task_id), "status": status if status in _STATUSES else "pending",
+        "duration_ms": round(max(0, float(duration_ms)), 2) if duration_ms is not None else None,
+        "error": (type(error).__name__ if isinstance(error, BaseException) else error
+                  if isinstance(error, str) and re.fullmatch(r"[A-Z][A-Z0-9_]{0,79}", error)
+                  else "[REDACTED]" if error is not None else None),
+        "evidence_refs": references[:25],
+    }, separators=(",", ":"))
+
+
+def decode(row, workflow_id):
+    raw = row.get("detail")
+    metadata = {}
+    if isinstance(raw, str):
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict) and parsed.get("format") == _ENVELOPE:
+                metadata = parsed
+        except (TypeError, ValueError):
+            pass
+    stage = row["stage"] if isinstance(row["stage"], str) and re.fullmatch(r"[a-z][a-z0-9_]{0,79}", row["stage"]) else "unknown_event"
+    status = metadata.get("status")
+    if status not in _STATUSES:
+        status = ("failed" if stage in {"failed", "ria_error", "ria_stopped", "rejected"}
+                  else "retry" if "retry" in stage
+                  else "review" if stage in {"awaiting_approval", "review_requested"}
+                  else "success" if stage in {"completed", "approved", "reviewed"}
+                  else "pending")
+    duration = metadata.get("duration_ms")
+    references = metadata.get("evidence_refs", [])
+    return {
+        "id": row["id"], "workflow_id": safe_id(workflow_id),
+        "correlation_id": safe_id(metadata.get("correlation_id")) or safe_id(workflow_id),
+        "task_id": safe_id(metadata.get("task_id")),
+        "agent": row["agent"] if row["agent"] in {"RIA", "Orchestrator", "CMA"} else "PRISM", "event": stage, "status": status,
+        "at": row["at"],
+        "duration_ms": duration if isinstance(duration, (int, float)) and 0 <= duration < 1e9 else None,
+        "error": metadata["error"] if isinstance(metadata.get("error"), str)
+        and (re.fullmatch(r"[A-Z][A-Z0-9_]{0,79}", metadata["error"])
+             or re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,70}(?:Error|Exception)", metadata["error"])) else None,
+        "evidence_refs": [ref for ref in references[:25] if _safe_reference(ref)]
+        if isinstance(references, list) else [],
+        # Legacy detail may contain arbitrary text. Never return it to the audit view.
+        "detail": None,
+    }
+
+
+def timeline(workflow_id, *, agent=None, status=None, after=0):
+    from workflow_events import events
+
+    records = []
+    cursor = after
+    while batch := events(workflow_id, cursor):
+        records.extend(decode(row, workflow_id) for row in batch)
+        cursor = batch[-1]["id"]
+    return [row for row in records if (not agent or row["agent"] == agent)
+            and (not status or row["status"] == status)]
+
+
+def workflows_for_correlation(correlation_id):
+    """Search the same local event table; return identifiers, never stored details."""
+    from workflow_events import connect
+
+    key = safe_id(correlation_id)
+    if key is None:
+        return []
+    with closing(connect()) as conn:
+        rows = conn.execute("SELECT workflow,detail FROM events WHERE workflow=? OR detail LIKE ? ORDER BY id DESC",
+                            (key, "%" + key + "%"))
+        found = []
+        for workflow, detail in rows:
+            if workflow == key:
+                found.append(workflow)
+            else:
+                try:
+                    data = json.loads(detail)
+                    if data.get("format") == _ENVELOPE and data.get("correlation_id") == key:
+                        found.append(workflow)
+                except (TypeError, ValueError, AttributeError):
+                    continue
+        return list(dict.fromkeys(found))

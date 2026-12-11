@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {motion, MotionConfig} from 'motion/react'
 import {ArrowRight, Check, ChevronDown, CircleAlert, Clock3, FileCheck2, FileText, GitBranch, Layers3, LockKeyhole, RotateCw, ShieldCheck, Workflow} from 'lucide-react'
 import {Button} from './button'
+import Traceability, {demoEvents, demoWorkflow} from './traceability'
 import '@fontsource-variable/nunito'
 import './style.css'
 
@@ -139,14 +140,16 @@ function RiaSteps({state, unlocked, hasResult}) {
 }
 
 function App() {
-  const [selected,setSelected] = useState(() => sessionStorage.getItem("workflow-agent") === "CMA" ? "CMA" : "RIA")
+  const demo = new URLSearchParams(location.search).get('trace_demo') === '1'
+  const [selected,setSelected] = useState(() => demo ? 'TRACE' : ['CMA','TRACE'].includes(sessionStorage.getItem('workflow-agent')) ? sessionStorage.getItem('workflow-agent') : 'RIA')
   const [rows,setRows] = useState([])
   const [key,setKey] = useState(() => new URLSearchParams(location.search).get('workflow') || '')
   const [view,setView] = useState(empty)
   const [events,setEvents] = useState([])
+  const [traceEvents,setTraceEvents] = useState([])
   const [error,setError] = useState('')
   const [busy,setBusy] = useState('')
-  const [connecting,setConnecting] = useState(true)
+  const [connecting,setConnecting] = useState(!demo)
   const [streamError,setStreamError] = useState(false)
   const [duplicate,setDuplicate] = useState(null)
   const current = useRef(key)
@@ -161,7 +164,7 @@ function App() {
     else url.searchParams.delete('workflow')
     history.replaceState(null,'',url)
     setDuplicate(null)
-    setView(empty); setEvents([]); setError(''); setStreamError(false); setKey(id)
+    setView(empty); setEvents([]); setTraceEvents([]); setError(''); setStreamError(false); setKey(id)
     setConnecting(Boolean(id))
   }
 
@@ -170,17 +173,28 @@ function App() {
     if (current.current === id && !signal?.aborted) setView(data)
   }
 
+  async function findCorrelation(id) {
+    try {
+      const response = await fetch('/local-console/trace-search?correlation_id='+encodeURIComponent(id), {cache:'no-store'})
+      if (!response.ok) throw new Error('Could not search traces.')
+      const data = await response.json()
+      if (data.workflows.length) choose(data.workflows[0])
+      else setError('No workflow has that correlation ID.')
+    } catch (e) {setError(e.message)}
+  }
+
   useEffect(() => {
+    if (demo) return
     const controller = new AbortController()
     api('', {signal:controller.signal}).then(data => {
       if (!controller.signal.aborted) setRows(data)
     }).catch(e => {if (!controller.signal.aborted) setError(e.message)})
       .finally(() => {if (!current.current && !controller.signal.aborted) setConnecting(false)})
     return () => controller.abort()
-  },[])
+  },[demo])
 
   useEffect(() => {
-    if (!key) return
+    if (!key || demo) return
     const controller = new AbortController()
     const refresh = () => load(key, controller.signal).catch(e => {
       if (!controller.signal.aborted) setError(e.message)
@@ -196,7 +210,17 @@ function App() {
     }
     stream.onerror = () => {if (!controller.signal.aborted) setStreamError(true)}
     return () => {controller.abort(); stream.close()}
-  },[key])
+  },[key,demo])
+
+  useEffect(() => {
+    if (demo || selected !== 'TRACE' || !key) return
+    const controller = new AbortController()
+    fetch('/local-console/traces/'+key, {signal: controller.signal, cache:'no-store'})
+      .then(response => {if (!response.ok) throw new Error('Could not load the trace.'); return response.json()})
+      .then(data => {if (!controller.signal.aborted) setTraceEvents(data.events)})
+      .catch(e => {if (!controller.signal.aborted) setError(e.message)})
+    return () => controller.abort()
+  },[key,selected,events,demo])
 
   const workflow = view.workflow
   const cmaEvents = events.filter(event => event.agent === 'CMA')
@@ -262,6 +286,9 @@ function App() {
             {id === 'RIA' || id === 'CMA' && unlocked ? <i className="nav-state" data-state={state} aria-label={state}/> : <LockKeyhole size={15} className="nav-lock"/>}
           </button>
         })}
+        <button type="button" className="nav-item" aria-current={selected === 'TRACE' ? 'page' : undefined} onClick={() => setSelected('TRACE')}>
+          <Clock3 size={19}/><span><strong>Traceability</strong><small>Workflow audit</small></span>
+        </button>
       </nav>
     </aside>
     <div className="frame">
@@ -272,14 +299,15 @@ function App() {
         </select></label>
       </header>
       <main className={selected === 'RIA' ? 'workspace ria-workspace' : 'workspace'}>
-        <div className="page-heading"><div><span className="agent-code">{selected}</span><h1>{selected === 'RIA' ? 'Regulatory Integration Agent' : activeAgent.name}</h1></div>
-          <Badge state={selected === 'RIA' ? riaState : selected === 'CMA' ? cmaState : 'Pending'}/>
+        <div className="page-heading"><div><span className="agent-code">{selected}</span><h1>{selected === 'RIA' ? 'Regulatory Integration Agent' : selected === 'TRACE' ? 'Logging and Traceability' : activeAgent.name}</h1></div>
+          {selected !== 'TRACE' && <Badge state={selected === 'RIA' ? riaState : selected === 'CMA' ? cmaState : 'Pending'}/>}
         </div>
         {error && <div className="alert" role="alert"><CircleAlert size={18}/>{error}<button onClick={() => key && act('reload', () => load(key))}>Reload</button></div>}
         {streamError && <p className="muted" role="status">Live connection interrupted. Reconnecting…</p>}
         {connecting && key && <p className="muted" role="status">Loading workflow…</p>}
         <motion.div key={selected} initial={{opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:.18}}>
-        {selected === 'RIA' ? <>
+        {selected === 'TRACE' ? <Traceability events={demo ? demoEvents : traceEvents} workflowId={demo ? demoWorkflow : key}
+          demo={demo} onSearch={choose} onCorrelationSearch={findCorrelation}/> : selected === 'RIA' ? <>
           <RiaSteps state={riaState} unlocked={unlocked} hasResult={Boolean(view.ria)}/>
           <section className="panel">
             <h2>Submit a circular</h2>
@@ -327,7 +355,7 @@ function App() {
           <details><summary><Clock3 size={17}/> Execution log <ChevronDown size={16}/></summary>
             {events.filter(e => e.agent === selected).length === 0 && <p className="muted">No recorded events for this agent.</p>}
             <ol>{events.filter(e => e.agent === selected).map(e => <li key={e.id}><time>{time(e.at)}</time>
-              <span>{names[e.stage] || pretty(e.stage)}{e.detail && e.stage !== 'reviewed' ? ' · '+e.detail : ''}</span></li>)}</ol>
+              <span>{names[e.stage] || pretty(e.stage)}</span></li>)}</ol>
           </details>
         </section>}
         </motion.div>
