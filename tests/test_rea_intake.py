@@ -35,4 +35,4 @@ def test_read_handoff(fault):
                 read_handoff(client, workflow, ref)
         else:
             result = read_handoff(client, workflow, ref)
-            assert [row.model_dump(mode="json") for row in result.selected] == rows[1:]
+            assert [row.model_dump(mode="json") for row in result.selected] == rows

@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {motion, MotionConfig} from 'motion/react'
 import {ArrowRight, Check, ChevronDown, CircleAlert, Clock3, FileCheck2, FileText, GitBranch, Layers3, LockKeyhole, RotateCw, ShieldCheck, Workflow} from 'lucide-react'
 import ReaWorkspace from './ReaWorkspace'
+import {workflowStatus} from './reaPresentation'
 import {Button} from './button'
 import '@fontsource-variable/nunito'
 import './style.css'
@@ -31,6 +32,13 @@ async function api(path='', options) {
   return body
 }
 const post = payload => ({method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)})
+
+async function readReaDraft(key, id) {
+  const response = await fetch('/local-console/workflows/'+key+'/rea/obligations/'+id, {cache:'no-store'})
+  if (response.status === 404) return null
+  if (!response.ok) throw new Error('Saved draft is unavailable')
+  return response.json()
+}
 
 function Badge({state}) {
   return <span className="badge" data-state={state}><i/>{state}</span>
@@ -141,7 +149,7 @@ function RiaSteps({state, unlocked, hasResult}) {
 }
 
 function App() {
-  const [selected,setSelected] = useState(() => sessionStorage.getItem("workflow-agent") === "CMA" ? "CMA" : "RIA")
+  const [selected,setSelected] = useState(() => ['CMA','REA'].includes(sessionStorage.getItem('workflow-agent')) ? sessionStorage.getItem('workflow-agent') : 'RIA')
   const [rows,setRows] = useState([])
   const [key,setKey] = useState(() => new URLSearchParams(location.search).get('workflow') || '')
   const [view,setView] = useState(empty)
@@ -213,9 +221,7 @@ function App() {
   const cmaState = task?.status?.state === 'completed' ? reviewed ? 'Completed' : 'Awaiting review'
     : lastCMA?.stage === 'failed' || ['failed','rejected','canceled'].includes(task?.status?.state) ? 'Failed'
     : unlocked && (lastCMA || busy === 'cma') ? 'Processing' : 'Pending'
-  const lastRea = events.filter(event => event.agent === 'REA').at(-1)
-  const reaState = busy === 'rea' ? 'Processing' : !lastRea ? 'Pending'
-    : lastRea.stage === 'failed' ? 'Failed' : lastRea.stage === 'REA_COMPLETED' ? 'Completed' : 'Processing'
+  const reaState = busy === 'rea' ? 'Processing' : workflowStatus(events)
   const activeAgent = agents.find(agent => agent.id === selected) || agents[0]
   const obligations = view.ria?.obligations ?? view.handoff?.obligations ?? []
 
@@ -343,7 +349,12 @@ function App() {
                 api('/'+key+'/cma-review',post({approved:true,sha256:view.cma_checksum})))}><Check size={17}/>{reviewed ? 'Reviewed' : 'Mark reviewed'}</Button>
             </div>}
           </section>}
-        </> : selected === 'REA' && task?.rea_handoff ? <ReaWorkspace key={key} events={events} mappings={mappings} runCase={payload => api('/'+key+'/rea/test-case',post(payload))} generate={id => api('/'+key+'/rea/obligations/'+id,post({approved:true,sha256:view.cma_checksum}))}/> : <section className="panel locked">
+        </> : selected === 'REA' && task?.rea_handoff ? <ReaWorkspace key={key} events={events} mappings={mappings}
+          readDraft={id => readReaDraft(key,id)}
+          gateState={() => api('/'+key+'/rea/gates')}
+          saveGate={payload => api('/'+key+'/rea/gates',post(payload))}
+          review={(id,payload) => api('/'+key+'/rea/obligations/'+id+'/review',post(payload))}
+          generate={id => api('/'+key+'/rea/obligations/'+id,post({approved:true,sha256:view.cma_checksum}))}/> : <section className="panel locked">
           <span className="lock-icon"><LockKeyhole size={23}/></span>
           <h2>{selected} is locked</h2>
           <p>{workflow.state === 'RIA_COMPLETED' ? 'This submission is RIA-only.' : 'Approve the extracted RIA handoff to open compliance mapping.'}</p>
@@ -353,7 +364,7 @@ function App() {
           <details><summary><Clock3 size={17}/> Execution log <ChevronDown size={16}/></summary>
             {events.filter(e => e.agent === selected).length === 0 && <p className="muted">No recorded events for this agent.</p>}
             <ol>{events.filter(e => e.agent === selected).map(e => <li key={e.id}><time>{time(e.at)}</time>
-              <span>{names[e.stage] || pretty(e.stage)}{e.detail && e.stage !== 'reviewed' ? ' · '+e.detail : ''}</span></li>)}</ol>
+              <span>{names[e.stage] || pretty(e.stage)}{selected !== 'REA' && e.detail && e.stage !== 'reviewed' ? ' · '+e.detail : ''}</span></li>)}</ol>
           </details>
         </section>}
         </motion.div>

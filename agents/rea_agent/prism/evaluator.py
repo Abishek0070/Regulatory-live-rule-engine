@@ -6,6 +6,7 @@ never evaluates Python, executes DSL-provided code, or performs side effects.
 from __future__ import annotations
 
 import copy
+import math
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -45,6 +46,14 @@ def _to_decimal(value: int | float | Decimal) -> Decimal:
 def _compare(operator: str, actual: Any, expected: Any) -> bool:
     if actual is None:
         return False
+    # Inequality is only defined for valid scalars, not as negation of a failed
+    # comparison. Missing/null, structures and non-finite values never match.
+    if operator == "NEQ":
+        for value in (actual, expected):
+            if type(value) not in (str, bool, int, float, Decimal):
+                return False
+            if isinstance(value, float) and not math.isfinite(value):
+                return False
     if operator == "IN" and not isinstance(expected, list):
         return False
     if operator != "IN" and type(actual) is not type(expected) and not (
@@ -64,6 +73,7 @@ def _compare(operator: str, actual: Any, expected: Any) -> bool:
             return False
     try:
         if operator == "EQ": return actual == expected
+        if operator == "NEQ": return actual != expected
         if operator == "GTE": return actual >= expected
         if operator == "LTE": return actual <= expected
         if operator == "GT": return actual > expected

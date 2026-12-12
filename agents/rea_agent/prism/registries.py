@@ -49,11 +49,13 @@ class DefaultFieldRegistry(FieldRegistry):
 
 
 class DefaultOperatorRegistry(OperatorRegistry):
-    _operators = {"EQ", "GTE", "LTE", "GT", "LT", "IN"}
+    _operators = {"EQ", "NEQ", "GTE", "LTE", "GT", "LT", "IN"}
 
     def supports(self, operator: str, value_type: type) -> bool:
         if operator not in self._operators:
             return False
+        if operator == "NEQ":
+            return value_type in {str, bool, int, float}
         if operator in {"GTE", "LTE", "GT", "LT"}:
             return value_type in {int, float}
         return True

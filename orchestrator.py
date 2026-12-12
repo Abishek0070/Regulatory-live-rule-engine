@@ -155,6 +155,13 @@ class Decision(BaseModel):
     sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
 
 
+class ReaGateSubmission(BaseModel):
+    obligation_id: UUID
+    cma_checksum: str = Field(pattern=r"^[a-f0-9]{64}$")
+    strategy: Literal["REFINE_EXISTING", "STOP", "GAP_ONLY", "COMPLETE_RULE"]
+    human_instruction: str | None = Field(default=None, max_length=4000)
+
+
 @app.post("/workflows/{key}/review", dependencies=[Depends(reviewer_access)])
 def review(key: UUID, decision: Decision):
     row = record_review(key, decision)
@@ -440,6 +447,67 @@ def console_cma_review(key: UUID, decision: Decision):
     return {"reviewed": True}
 
 
+@app.get("/local-console/workflows/{key}/rea/gates", dependencies=[Depends(local_console)])
+def rea_gate_state(key: UUID):
+    from agents.rea_agent.intake import read_handoff
+    from agents.rea_agent.config import ReaSettings
+    from agents.RIA_agent.artifact_storage import storage_config
+    row = get_workflow(key)
+    result = row.get("cma_result") or {}
+    ref = result.get("rea_handoff")
+    if not ref or result.get("status", {}).get("state") != "completed":
+        raise HTTPException(409, "Completed CMA handoff is unavailable")
+    base, headers = storage_config()
+    try:
+        with httpx.Client(base_url=base, headers=headers, timeout=ReaSettings.from_env().storage_timeout_seconds, trust_env=False) as client:
+            mapping = read_handoff(client, key, ref)
+    except (ValueError, httpx.HTTPError) as exc:
+        raise HTTPException(422, "CMA handoff could not be verified") from exc
+    with db() as conn:
+        decisions = conn.execute("SELECT obligation_id,cma_tag,strategy,human_instruction,reviewer_decision FROM regulatory.rea_gate_decisions WHERE workflow_id=%s AND cma_sha256=%s", (key, ref["sha256"])).fetchall()
+    saved = {str(d["obligation_id"]): d for d in decisions}
+    return {"cma_checksum": ref["sha256"], "obligations": [
+        {"obligation_id": str(item.obligation_id), "tag": item.tag, "statement": item.statement,
+         "rationale": item.rationale, "gaps": item.gaps, "evidence": item.evidence,
+         "decision": saved.get(str(item.obligation_id))} for item in mapping.obligations]}
+
+
+@app.post("/local-console/workflows/{key}/rea/gates", dependencies=[Depends(local_console)])
+def submit_rea_gate(key: UUID, submission: ReaGateSubmission):
+    from agents.rea_agent.intake import read_handoff
+    from agents.rea_agent.config import ReaSettings
+    from agents.RIA_agent.artifact_storage import storage_config
+    row = get_workflow(key)
+    result = row.get("cma_result") or {}
+    ref = result.get("rea_handoff")
+    if (not ref or result.get("status", {}).get("state") != "completed"
+            or submission.cma_checksum != ref.get("sha256")):
+        raise HTTPException(409, "Verification decision targets a stale CMA handoff")
+    base, headers = storage_config()
+    try:
+        with httpx.Client(base_url=base, headers=headers, timeout=ReaSettings.from_env().storage_timeout_seconds, trust_env=False) as client:
+            mapping = read_handoff(client, key, ref)
+    except (ValueError, httpx.HTTPError) as exc:
+        raise HTTPException(422, "CMA handoff could not be verified") from exc
+    item = next((o for o in mapping.obligations if o.obligation_id == submission.obligation_id), None)
+    if item is None or item.tag == "NEW":
+        raise HTTPException(422, "Only canonical COVERED or PARTIAL obligations require a gate")
+    choices = {"COVERED": {"REFINE_EXISTING", "STOP"}, "PARTIAL": {"GAP_ONLY", "COMPLETE_RULE"}}
+    if submission.strategy not in choices[item.tag]:
+        raise HTTPException(422, "Strategy does not match the canonical CMA tag")
+    reviewer_decision = "STOP" if submission.strategy == "STOP" else "CONTINUE"
+    with db() as conn:
+        conn.execute("""INSERT INTO regulatory.rea_gate_decisions
+            (workflow_id,obligation_id,cma_sha256,cma_tag,strategy,human_instruction,reviewer_decision)
+            VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT (workflow_id,obligation_id,cma_sha256)
+            DO UPDATE SET strategy=EXCLUDED.strategy,human_instruction=EXCLUDED.human_instruction,
+            reviewer_decision=EXCLUDED.reviewer_decision,created_at=now()""",
+            (key, item.obligation_id, ref["sha256"], item.tag, submission.strategy,
+             submission.human_instruction, reviewer_decision))
+    emit("REA", "GATE_DECISION_RECORDED", json.dumps({"obligation_id": str(item.obligation_id), "strategy": submission.strategy}), key=key)
+    return {"saved": True, "obligation_id": str(item.obligation_id), "strategy": submission.strategy}
+
+
 def result_checksum(result):
     return hashlib.sha256(json.dumps(result, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -451,15 +519,24 @@ def console_engineer(key: UUID, decision: Decision, background: BackgroundTasks)
     if (not decision.approved or decision.sha256 != result_checksum(result)
             or result.get("status", {}).get("state") != "completed" or not result.get("rea_handoff")):
         raise HTTPException(409, "Approve the exact completed CMA mapping before rule engineering")
-    if not all(os.getenv(name) for name in ("REA_LLM_ENDPOINT", "REA_LLM_MODEL", "REA_LLM_KEY")):
-        raise HTTPException(503, "Configure REA_LLM_ENDPOINT, REA_LLM_MODEL and REA_LLM_KEY before starting REA")
+    from agents.rea_agent.config import ReaSettings
+    try:
+        rea_settings = ReaSettings.from_env()
+        if not rea_settings.provider.endpoint or not rea_settings.provider.model:
+            raise ValueError("Missing provider endpoint or model")
+        from agents.rea_agent.providers import create_provider
+        create_provider(None, rea_settings.provider)
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(503, "REA provider configuration is incomplete or invalid") from exc
     with db() as conn:
         ready = conn.execute("""
             SELECT to_regclass('regulatory.rea_executions') IS NOT NULL
-                AND to_regclass('regulatory.rea_candidates') IS NOT NULL AS ready
+                AND to_regclass('regulatory.rea_candidates') IS NOT NULL
+                AND to_regclass('regulatory.rea_gate_decisions') IS NOT NULL
+                AND to_regclass('regulatory.rea_draft_lifecycle') IS NOT NULL AS ready
         """).fetchone()["ready"]
     if not ready:
-        detail = "Rule engineering could not start. Apply agent database migration 009_rea_registry.sql, then retry."
+        detail = "Rule engineering could not start. Apply migrations 009_rea_registry.sql, 010_rea_verification_gate.sql and 011_rea_draft_lifecycle.sql, then retry."
         emit("REA", "failed", detail, key=key)
         raise HTTPException(503, detail)
     emit("REA", "queued", key=key)
@@ -498,3 +575,32 @@ def run_rea_test_case(key: UUID, payload: dict):
     except (KeyError, TypeError, ValueError) as exc:
         raise HTTPException(422, "Check the rule, fixture, and structured expected outcome.") from exc
     return {"actual": actual, "passed": passed}
+
+
+class ReaFinalReview(BaseModel):
+    checksum: str = Field(pattern=r"^[a-f0-9]{64}$")
+    approve: bool
+    feedback: str = Field(default="", max_length=4000)
+
+
+@app.get("/local-console/workflows/{key}/rea/obligations/{obligation_id}", dependencies=[Depends(local_console)])
+def rea_review_package(key: UUID, obligation_id: UUID):
+    from agents.rea_agent.lifecycle import load
+    get_workflow(key)
+    try:
+        return load(db, key, obligation_id)
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+
+
+@app.post("/local-console/workflows/{key}/rea/obligations/{obligation_id}/review", dependencies=[Depends(local_console)])
+def rea_final_review(key: UUID, obligation_id: UUID, submission: ReaFinalReview):
+    from agents.rea_agent.lifecycle import review
+    row = get_workflow(key)
+    ref = (row.get("cma_result") or {}).get("rea_handoff") or {}
+    try:
+        return review(db, key, obligation_id, ref.get("sha256"), submission.checksum,
+                      submission.approve, submission.feedback,
+                      lambda stage, detail: emit("REA", stage, json.dumps(detail), key=key))
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
