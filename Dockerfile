@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY agents/__init__.py agents/__init__.py
 COPY agents/RIA_agent agents/RIA_agent
 COPY workflow_events.py .
+COPY gateway/__init__.py gateway/llm_settings.py gateway/
 FROM base AS api
 USER 65532:65532
 CMD ["uvicorn","agents.RIA_agent.service:app","--host","0.0.0.0","--port","8000","--limit-concurrency","8","--no-access-log"]

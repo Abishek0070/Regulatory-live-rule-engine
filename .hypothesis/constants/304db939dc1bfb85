@@ -1,4 +1,0 @@
-# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\RIA_agent\evidence.py
-# hypothesis_version: 6.135.20
-
-[100, 150, 160, 2000, 12000, 'INVALID_EVIDENCE', '\\S', 'action', 'area', 'citation', 'deadline', 'document_sha256', 'end', 'forbid', 'obligation_id', 'potential_change', 'quote', 'start', 'statement', 'system', 'text']

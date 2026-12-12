@@ -1,4 +1,0 @@
-# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\REA_agent\job.py
-# hypothesis_version: 6.135.20
-
-[2048, '1.0', 'CMA', 'COVERED', 'DRAFT', 'EXTEND', 'Invalid CMA handoff', 'REA', 'REVIEW_REQUIRED', 'TESTED_CANDIDATE', 'UPDATE', 'approved_input', 'artifact_id', 'assessment', 'bank_id', 'catalogue_sha256', 'cma-handoffs', 'cma_mapping', 'context', 'document', 'document_sha256', 'engineer_rules', 'existing_rules', 'extraction_sha256', 'feasibility', 'job_id', 'json', 'lifecycle', 'mapping', 'model', 'obligation_id', 'obligations', 'operation', 'prompt_version', 'rea', 'rea-handoff', 'recursion_limit', 'regulatory_source', 'result:', 'results', 'review', 'rules', 'schema_version', 'sha256', 'source', 'source_agent', 'specification', 'status', 'tag', 'target', 'workflow_id']

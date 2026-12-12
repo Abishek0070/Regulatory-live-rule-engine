@@ -1,4 +1,0 @@
-# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\cma_agent\timing.py
-# hypothesis_version: 6.135.20
-
-[', ', 'Checkpoint write', 'Clause retrieval', 'Context retrieval', 'DB connection', 'Embedding', 'Hybrid retrieval', 'LLM analysis', 'Rule retrieval', 'analysis total', 'cached', 'cma_timings', 'mapping cached', 'not run', 'retrieval cache', 'retrieval cached', 'retrieval total', 'uvicorn.error']

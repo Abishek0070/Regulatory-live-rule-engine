@@ -1,4 +1,0 @@
-# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\bank_repository\connection.py
-# hypothesis_version: 6.135.20
-
-['.', '001.sql', '1', '4', '5432', 'BANK_DATABASE_URL', 'BANK_POOL_MAX_SIZE', 'BANK_POOL_MIN_SIZE', 'BANK_PROJECT_REF', 'PGHOSTADDR', 'PGOPTIONS', 'PGSERVICE', '[a-z]{20}', 'agent', 'bank', 'cma-bank', 'connect_timeout', 'dbname', 'host', 'installed', 'migrations', 'password', 'port', 'project_ref', 'row_factory', 'sslmode', 'sslrootcert', 'user', 'utf-8-sig', 'verify-full', 'wwhtxquhlxytezigomgd']

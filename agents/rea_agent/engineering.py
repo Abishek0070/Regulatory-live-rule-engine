@@ -82,7 +82,7 @@ class Provider:
         if response.is_error:
             status = response.status_code
             reason = {
-                401: "Check the REA OpenRouter key.",
+                401: "Check the REA model key.",
                 402: "Check available credits for the REA account.",
                 429: "The provider rate limit was reached. Retry after the quota resets.",
                 503: "The model provider is temporarily unavailable.",

@@ -1,4 +1,7 @@
+import json
 from uuid import uuid4
+
+import pytest
 
 from fastapi.testclient import TestClient
 
@@ -253,3 +256,102 @@ def test_openrouter_rate_limit_falls_back_to_ollama_without_forwarding_key(monke
         records = [{"id": "rule:limit", "kind": "business_rule", "text": "Apply a transfer cap."}]
         assert cma_agent.compare(client, item, records)["tag"] == "NEW"
     assert hosts == ["openrouter.ai", "127.0.0.1"]
+
+
+def _cma_api_env(monkeypatch, endpoint, **settings):
+    for name in ("CMA_LLM_API_STYLE", "CMA_LLM_REASONING", "CMA_RATE_LIMIT_FALLBACK", "CMA_OLLAMA_ENDPOINT"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("CMA_LLM_PROVIDER", "api")
+    monkeypatch.setenv("CMA_LLM_ENDPOINT", endpoint)
+    monkeypatch.setenv("CMA_LLM_MODEL", "cma-mapper")
+    monkeypatch.setenv("CMA_LLM_KEY", "gateway-token")
+    monkeypatch.setenv("CMA_OLLAMA_MODEL", "qwen3.5:2b")
+    for name, value in settings.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setattr(cma_agent, "pace_model_call", lambda: 0)
+    monkeypatch.setattr(cma_agent, "defer_model_calls", lambda _: None)
+
+
+NEW_MAPPING = {"choices": [{"message": {"content":
+    '{"tag":"NEW","rationale":"No matching control","gaps":[],"evidence":[]}'}}]}
+
+
+def _compare(respond):
+    import httpx
+    from agents.RIA_agent.artifact_storage import Obligation
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        item = Obligation(obligation_id=str(uuid4()), statement="Verify beneficiary identity.")
+        records = [{"id": "rule:limit", "kind": "business_rule", "text": "Apply a transfer cap."}]
+        return cma_agent.compare(client, item, records)
+
+
+def test_gateway_rate_limit_falls_back_to_configured_ollama_endpoint(monkeypatch):
+    import httpx
+
+    _cma_api_env(monkeypatch, "http://127.0.0.1:4000/v1/chat/completions",
+                 CMA_OLLAMA_ENDPOINT="http://ollama.internal:11434/v1/chat/completions")
+    calls = []
+
+    def respond(request):
+        calls.append(str(request.url))
+        if request.url.port == 4000:
+            assert request.headers["authorization"] == "Bearer gateway-token"
+            return httpx.Response(429)
+        assert "authorization" not in request.headers
+        return httpx.Response(200, json=NEW_MAPPING)
+
+    assert _compare(respond)["tag"] == "NEW"
+    assert calls == ["http://127.0.0.1:4000/v1/chat/completions",
+                     "http://ollama.internal:11434/v1/chat/completions"]
+
+
+def test_rate_limit_fallback_can_be_disabled(monkeypatch):
+    import httpx
+    import pytest
+
+    _cma_api_env(monkeypatch, "http://127.0.0.1:4000/v1/chat/completions", CMA_RATE_LIMIT_FALLBACK="none")
+    hosts = []
+
+    def respond(request):
+        hosts.append(request.url.host)
+        return httpx.Response(429, headers={"Retry-After": "1"})
+
+    monkeypatch.setattr(cma_agent, "sleep", lambda _: None)
+    with pytest.raises(httpx.HTTPStatusError):
+        _compare(respond)
+    assert set(hosts) == {"127.0.0.1"}
+
+
+@pytest.mark.parametrize("style,reasoning,expected", [
+    ("openrouter", "none", {"reasoning": {"enabled": False}, "max_tokens": 512}),
+    ("openrouter", None, {"max_tokens": 512}),
+    ("openai", "none", {"reasoning_effort": "none", "max_completion_tokens": 512}),
+])
+def test_cma_reasoning_and_fields_come_from_settings_not_model_name(monkeypatch, style, reasoning, expected):
+    import httpx
+
+    settings = {"CMA_LLM_API_STYLE": style}
+    if reasoning:
+        settings["CMA_LLM_REASONING"] = reasoning
+    _cma_api_env(monkeypatch, "http://127.0.0.1:4000/v1/chat/completions", **settings)
+    bodies = []
+
+    def respond(request):
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=NEW_MAPPING)
+
+    _compare(respond)
+    body, = bodies
+    assert body["model"] == "cma-mapper"
+    assert {k: body[k] for k in expected} == expected
+    for field in {"reasoning", "reasoning_effort", "max_tokens", "max_completion_tokens"} - set(expected):
+        assert field not in body
+
+
+def test_invalid_cma_settings_fail(monkeypatch):
+    import pytest
+
+    _cma_api_env(monkeypatch, "http://127.0.0.1:4000/v1/chat/completions", CMA_LLM_REASONING="extreme")
+    with pytest.raises(ValueError, match="CMA_LLM_REASONING"):
+        _compare(lambda request: None)

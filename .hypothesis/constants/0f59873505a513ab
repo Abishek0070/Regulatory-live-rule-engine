@@ -1,4 +1,0 @@
-# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\RIA_agent\document_pipeline.py
-# hypothesis_version: 6.135.20
-
-['# ', '(?m)^\\[\\^([^\\]]+)\\]:', ',', ', ', '-', ':', 'LLM_CONTEXT_TOKENS', 'LLM_OUTPUT_TOKENS', 'LLM_TOKENIZER_MODEL', 'LLM_TOKENIZER_PATH', 'Source order changed', '[^\\w-]', '\\1endif\\2', '\\[\\^([^\\]]+)\\](?!:)', '\\]\\(#([^)]+)\\)', '\\g<1>if true\\2', '^(#{1,6})[ \\t]', 'bbox', 'chat_template.jinja', 'chunks', 'content', 'context', 'continues_ref', 'dependencies', 'dependency_scope', 'duplicate_text', 'full_document', 'heading', 'heading_level', 'id', 'issues', 'kind', 'list_id', 'obligation_id', 'obligations', 'order', 'output limit', 'page', 'page_markdown', 'parent', 'parent_ref', 'primary', 'reconciliation', 'ref', 'required_refs', 'role', 'sources', 'support', 'system', 'table', 'table_header', 'target', 'text', 'text_sha256', 'tokenizer.json', 'tokens', 'unresolved footnote ', 'user', 'utf8']
