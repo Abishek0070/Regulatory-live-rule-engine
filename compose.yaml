@@ -18,6 +18,7 @@ services:
       LLM_STRUCTURED_OUTPUT: ${LLM_STRUCTURED_OUTPUT:-json_object}
       LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
       LLM_MAX_REQUESTS_PER_JOB: ${LLM_MAX_REQUESTS_PER_JOB:-}
+      LLM_API_STYLE: ${LLM_API_STYLE:-}
       LLM_TOKENIZER_PATH: /tokenizer
       LLM_KEY: ${LLM_KEY:?required}
       SUPABASE_URL: ${SUPABASE_URL:?required}
@@ -40,6 +41,22 @@ services:
     mem_limit: 6g
     cpus: 2
     volumes: ["ipc:/ipc"]
+  # Optional LLM gateway (LiteLLM): `docker compose --profile gateway up --build`, then set
+  # LLM_ENDPOINT=http://llm-gateway:4000/v1/chat/completions and LLM_KEY to the gateway key.
+  llm-gateway:
+    profiles: [gateway]
+    build: {context: ., dockerfile: gateway/Dockerfile}
+    ports: ["127.0.0.1:4000:4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
+      OPENROUTER_RIA_KEY: ${OPENROUTER_RIA_KEY:-}
+      OPENROUTER_CMA_KEY: ${OPENROUTER_CMA_KEY:-}
+      OPENROUTER_REA_KEY: ${OPENROUTER_REA_KEY:-}
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
   clamav:
     image: clamav/clamav:stable
     volumes: ["signatures:/var/lib/clamav"]

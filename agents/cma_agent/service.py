@@ -11,7 +11,6 @@ from contextlib import asynccontextmanager, closing
 from threading import Condition, Lock
 from time import monotonic, sleep
 from typing import Literal, TypedDict
-from urllib.parse import urlsplit
 from uuid import UUID
 
 import httpx
@@ -23,6 +22,7 @@ from langgraph.graph import END, START, StateGraph
 
 from agents.RIA_agent.artifact_storage import Handoff
 from bank_repository.connection import close_runtime_pool, start_runtime_pool
+from gateway.llm_settings import api_style, reasoning_level, reasoning_options
 from workflow_events import emit
 from .artifact_storage import PublicationError, publish_cma_audit, publish_rea_handoff, storage_session
 
@@ -120,7 +120,9 @@ def defer_model_calls(delay):
 def record_model_usage(response, started):
     global model_call_interval, next_model_call
     try:
-        limit = int(response.headers["x-ratelimit-limit-tokens"])
+        # A LiteLLM gateway forwards provider headers with an llm_provider- prefix.
+        limit = int(response.headers.get("x-ratelimit-limit-tokens")
+                    or response.headers["llm_provider-x-ratelimit-limit-tokens"])
         tokens = int(response.json()["usage"]["total_tokens"])
     except (KeyError, TypeError, ValueError):
         return
@@ -162,16 +164,27 @@ def ollama_mapping_format(records):
     return {"type": "json_schema", "json_schema": {"name": "cma_mapping", "schema": schema}}
 
 
+RATE_LIMIT_FALLBACKS = {"ollama", "none"}
+
+
+def rate_limit_fallback():
+    """CMA_RATE_LIMIT_FALLBACK: ollama (default) retries a rate-limited mapping locally; none fails it."""
+    fallback = os.getenv("CMA_RATE_LIMIT_FALLBACK") or "ollama"
+    if fallback not in RATE_LIMIT_FALLBACKS:
+        raise ValueError("CMA_RATE_LIMIT_FALLBACK must be ollama or none")
+    return fallback
+
+
 def compare(client, obligation, records):
     provider = os.getenv("CMA_LLM_PROVIDER", "api")
     try:
         return compare_with_provider(client, obligation, records, provider)
     except httpx.HTTPStatusError as exc:
-        if (provider != "api" or exc.request.url.host != "openrouter.ai"
+        if (provider != "api" or rate_limit_fallback() != "ollama"
                 or exc.response.status_code != 429):
             raise
         logging.getLogger("uvicorn.error").info(
-            "[CMA] OpenRouter rate-limited obligation %s; trying local Ollama",
+            "[CMA] Model endpoint rate-limited obligation %s; trying local Ollama",
             obligation.obligation_id,
         )
         return compare_with_provider(client, obligation, records, "ollama")
@@ -193,9 +206,10 @@ def compare_with_provider(client, obligation, records, provider):
     )
     request_options = {}
     response_format = {"type": "json_object"}
+    fallback_on_limit = False
     if provider == "ollama":
         model = os.getenv("CMA_OLLAMA_MODEL", "qwen3.5:2b")
-        endpoint = "http://127.0.0.1:11434/v1/chat/completions"
+        endpoint = os.getenv("CMA_OLLAMA_ENDPOINT") or "http://127.0.0.1:11434/v1/chat/completions"
         options = {"temperature": 0, "max_tokens": 512, "reasoning_effort": "none"}
         request_options["timeout"] = 120
         response_format = ollama_mapping_format(records)
@@ -203,13 +217,12 @@ def compare_with_provider(client, obligation, records, provider):
         model = os.environ["CMA_LLM_MODEL"]
         endpoint = os.environ["CMA_LLM_ENDPOINT"]
         request_options["headers"] = {"Authorization": "Bearer " + os.environ["CMA_LLM_KEY"]}
+        style = api_style("CMA_LLM_API_STYLE", endpoint)
         options = {"temperature": 0, "max_completion_tokens": 512}
-        if urlsplit(endpoint).hostname == "openrouter.ai":
+        if style == "openrouter":
             options = {"temperature": 0, "max_tokens": 512}
-            if model == "nvidia/nemotron-3.5-super-vl:free":
-                options["reasoning"] = {"enabled": False}
-        elif model == "qwen/qwen3.8-27b":
-            options["reasoning_effort"] = "none"
+        options.update(reasoning_options(style, reasoning_level("CMA_LLM_REASONING")))
+        fallback_on_limit = rate_limit_fallback() == "ollama"
     else:
         raise ValueError("CMA_LLM_PROVIDER must be api or ollama")
     correction = ""
@@ -227,7 +240,9 @@ def compare_with_provider(client, obligation, records, provider):
                                      ]})
         if started is not None and response.is_success:
             record_model_usage(response, started)
-        if provider == "api" and urlsplit(endpoint).hostname == "openrouter.ai" and response.status_code == 429:
+        if fallback_on_limit and response.status_code == 429:
+            # Hand the obligation to the local fallback at once instead of
+            # spending more of the cloud quota on retries.
             retry_after = response.headers.get("Retry-After", "5")
             if retry_after.isascii() and retry_after.isdecimal() and len(retry_after) < 4:
                 defer_model_calls(min(60, max(1, int(retry_after))))

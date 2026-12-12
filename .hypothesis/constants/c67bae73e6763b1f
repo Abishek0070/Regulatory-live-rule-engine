@@ -1,4 +1,0 @@
-# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\bank_repository\models.py
-# hypothesis_version: 6.135.20
-
-['Unknown department', 'Unknown system', 'after', 'compliant', 'conflicting', 'eq', 'forbid', 'gte', 'lte', 'missing-control', 'non-compliant', 'outdated', 'partially-compliant', 'policy', 'sop']
