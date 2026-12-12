@@ -8,6 +8,8 @@ import os
 import re
 from pathlib import Path
 
+from gateway.llm_settings import SettingError, api_style, reasoning_level
+
 
 class ConfigurationError(ValueError):
     pass
@@ -65,9 +67,9 @@ class ModelSettings:
     structured_output: str
     timeout: float
     max_requests: int | None
+    api_style: str = "openai"
 
 
-REASONING_LEVELS = {"none", "minimal", "low", "medium", "high"}
 STRUCTURED_OUTPUTS = {"json_object", "json_schema"}
 
 
@@ -80,11 +82,15 @@ def model_settings():
     LLM_TIMEOUT_SECONDS: wall-clock limit for each model request, default 60.
     LLM_MAX_REQUESTS_PER_JOB: most model requests one document may use, including
     output-limit splits and evidence repairs; unset means no limit.
+    LLM_API_STYLE: openrouter or openai (field names a gateway such as LiteLLM
+    translates); unset detects openrouter from the LLM_ENDPOINT host.
     """
-    reasoning = os.getenv("LLM_REASONING") or None
+    try:
+        reasoning = reasoning_level("LLM_REASONING")
+        style = api_style("LLM_API_STYLE", os.getenv("LLM_ENDPOINT"))
+    except SettingError as exc:
+        raise ConfigurationError(str(exc)) from exc
     structured = os.getenv("LLM_STRUCTURED_OUTPUT") or "json_object"
-    if reasoning is not None and reasoning not in REASONING_LEVELS:
-        raise ConfigurationError("LLM_REASONING must be one of " + ", ".join(sorted(REASONING_LEVELS)))
     if structured not in STRUCTURED_OUTPUTS:
         raise ConfigurationError("LLM_STRUCTURED_OUTPUT must be json_object or json_schema")
     try:
@@ -96,7 +102,7 @@ def model_settings():
     limit = os.getenv("LLM_MAX_REQUESTS_PER_JOB") or None
     if limit is not None and not (limit.isascii() and limit.isdecimal() and int(limit) > 0):
         raise ConfigurationError("LLM_MAX_REQUESTS_PER_JOB must be a positive whole number")
-    return ModelSettings(reasoning, structured, timeout, int(limit) if limit else None)
+    return ModelSettings(reasoning, structured, timeout, int(limit) if limit else None, style)
 
 
 def heading_level(block):

@@ -120,6 +120,8 @@ _TRAILING_MARKS = "*_\"'”’) \t\n"
 _SENTENCE_END = (".", "?", "!", ":")
 # Endings that announce or continue an enumerated list.
 _LIST_LEAD = (":", ";", "; and", "; or", ":-", "—")
+# Endings that leave a clause open: the next text must continue it.
+_CLAUSE_OPEN = (",", "(", "-", "–", "/")
 _PROSE_KINDS = {"text", "page_markdown"}
 
 
@@ -156,6 +158,8 @@ def _mid_sentence(text):
 
 
 _ENUMERATOR = re.compile(r"^(?:[a-z]{1,4}[.)]|\([a-z0-9]{1,5}\))\s", re.I)
+# A numbered paragraph such as "77." or "76B." opens a new provision.
+_PARAGRAPH_NUMBER = re.compile(r"^\d{1,3}[A-Z]{0,2}\.\s")
 
 
 def _continues(previous, block):
@@ -172,9 +176,15 @@ def _continues(previous, block):
         # A numbered item after a lead-in ("shall put in place:") or after the
         # previous item ("...;"), on the same or the next page: keep the list whole.
         return True
-    if ending.endswith(_SENTENCE_END):
+    if ending.endswith(_SENTENCE_END) or _PARAGRAPH_NUMBER.match(block["text"].lstrip("*_ \t\n")):
         return False
-    return previous["page"] == block["page"] or _mid_sentence(block["text"])
+    last_page = (previous.get("segments") or [previous])[-1]["page"]
+    if last_page == block["page"] or _mid_sentence(block["text"]):
+        return True
+    # "... provided under CICRA," + "2005, such disputes ...": an open clause carried
+    # onto the next page, unless the next block opens a new numbered item.
+    return (ending.endswith(_CLAUSE_OPEN)
+            and not _ENUMERATOR.match(block["text"].lstrip("*_\"'“‘ \t\n")))
 
 
 def clean(blocks):
@@ -183,7 +193,9 @@ def clean(blocks):
     Parsers emit image placeholders, rules, page numbers and running headers or
     footers as blocks, and split one sentence into several blocks at page breaks.
     Both mislead extraction: residue becomes targets, split sentences lose their
-    subject or condition. Block refs are renumbered in document order.
+    subject or condition. Block refs are renumbered in document order. A block
+    rejoined across pages keeps "segments": the offset where each page's text
+    starts with that page's number and box, so citations name the right page.
     """
     content = [dict(b, bbox=dict(b["bbox"])) for b in blocks if not _is_residue(b["text"])]
     if not content:
@@ -194,11 +206,20 @@ def clean(blocks):
     for block in kept:
         if merged and _continues(merged[-1], block):
             previous = merged[-1]
-            previous["text"] = previous["text"].rstrip() + " " + block["text"].lstrip()
-            if previous["page"] == block["page"]:
-                box, other = previous["bbox"], block["bbox"]
+            segments = previous.get("segments") or [
+                {"start": 0, "page": previous["page"], "bbox": dict(previous["bbox"])}]
+            joined = previous["text"].rstrip() + " "
+            previous["text"] = joined + block["text"].lstrip()
+            if segments[-1]["page"] == block["page"]:
+                box, other = segments[-1]["bbox"], block["bbox"]
                 box.update(l=min(box["l"], other["l"]), t=min(box["t"], other["t"]),
                            r=max(box["r"], other["r"]), b=max(box["b"], other["b"]))
+                if len(segments) == 1:
+                    previous["bbox"] = dict(box)
+            else:
+                segments.append({"start": len(joined), "page": block["page"], "bbox": dict(block["bbox"])})
+            if len(segments) > 1:
+                previous["segments"] = segments
             continue
         merged.append(block)
     if not merged:

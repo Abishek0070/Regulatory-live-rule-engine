@@ -6,7 +6,6 @@ from pathlib import Path
 from time import monotonic, sleep
 from typing import Literal, TypedDict
 from uuid import UUID, uuid4
-from urllib.parse import urlsplit
 import httpx
 import psycopg
 from psycopg.types.json import Jsonb
@@ -14,11 +13,13 @@ from fastapi import FastAPI, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from langgraph.graph import StateGraph, START, END
+from gateway.llm_settings import reasoning_options
 from workflow_events import emit, workflow_id
 from . import security
 from .artifact_storage import BUCKET, CMA_BUCKET, ArtifactStorageError, upload_artifact, read_artifact, try_publish
 from .document_pipeline import Document, ConfigurationError, model_settings, runtime_budget
-from .evidence import GROUNDING_FAILURES, ReferencedSelection, Selection, SummarizedPick, locate, select, summarize
+from .evidence import (GROUNDING_FAILURES, ReferencedSelection, Selection, SummarizedPick, locate,
+                       same_requirement, select, summarize)
 
 app=FastAPI(title="Regulatory Integration Agent",version="1.0")
 @app.get("/", include_in_schema=False)
@@ -104,6 +105,15 @@ class TableRow(BaseModel):
     cells: list[TableCell]
 
 
+class PageSegment(BaseModel):
+    """Where a block rejoined across a page break continues on another page."""
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    start: int = Field(ge=0)
+    page: int = Field(ge=1, le=250)
+    bbox: BoundingBox
+
+
 class ParsedBlock(BaseModel):
     table: TableRow | None = None
     model_config = ConfigDict(extra="forbid", strict=True)
@@ -114,6 +124,7 @@ class ParsedBlock(BaseModel):
     kind: str = Field(min_length=1)
     text: str = Field(min_length=1)
     bbox: BoundingBox
+    segments: list[PageSegment] | None = Field(default=None, min_length=2)
 
 parsed_blocks = TypeAdapter(list[ParsedBlock])
 
@@ -245,19 +256,16 @@ def extract(s):
         settings = model_settings()
     except ConfigurationError as exc:
         raise HTTPException(503, str(exc)) from exc
-    openrouter = urlsplit(endpoint).hostname == "openrouter.ai"
+    # Direct OpenRouter uses its own field names; an OpenAI-compatible gateway
+    # (LiteLLM) takes the OpenAI names and translates them for its provider.
+    openrouter = settings.api_style == "openrouter"
     options = {"max_completion_tokens": budget.output_limit}
     if openrouter:
         options = {"max_tokens": budget.output_limit, "temperature": 0,
                    "response_format": {"type": "json_object"}}
     elif local and settings.reasoning is not None:
         options.update(temperature=0, response_format={"type": "json_object"})
-    if settings.reasoning is not None:
-        if openrouter:
-            options["reasoning"] = ({"enabled": False} if settings.reasoning == "none"
-                                    else {"effort": settings.reasoning})
-        else:
-            options["reasoning_effort"] = settings.reasoning
+    options.update(reasoning_options(settings.api_style, settings.reasoning))
     strict_schema = local and settings.structured_output == "json_schema"
     with httpx.Client(timeout=settings.timeout,trust_env=False) as client:
         if local:
@@ -349,8 +357,10 @@ def extract(s):
                     "several enumerated list items; return one pick per item that is a separate requirement, "
                     "each quoting only its own item, or, where the items are only conditions of one "
                     "requirement, one pick quoting only the requirement and stating the conditions in its "
-                    "statement. Return only corrected versions of these picks, copying each quote verbatim "
-                    "from its target. Omit a pick whose wording does not appear in any target. Failed picks: "
+                    "statement; also when the quote holds two sentences that each impose their own duty, "
+                    "return one pick per sentence. Return only corrected versions of these failed picks, "
+                    "never the picks that passed, copying each quote character for character from its "
+                    "target. Omit a pick whose wording does not appear in any target. Failed picks: "
                     + json.dumps(problems, ensure_ascii=False))}]
                 if budget.count(follow_up) > budget.input_limit:
                     return fallback
@@ -361,15 +371,29 @@ def extract(s):
                     fixed, still = bind(corrected)
                 except (KeyError, ValueError):
                     return fallback
-                kept = {row["obligation_id"]: row for row in rows}
+                # Keyed by evidence span: a model that repeats passed picks in its
+                # correction, reworded, must not publish them twice.
+                def span(row):
+                    citation = row["citation"]
+                    return citation["ref"], citation["start"], citation["end"]
+                kept, repeated = {}, []
+                def add(row):
+                    rows_at = kept.setdefault(span(row), [])
+                    if any(same_requirement(row["statement"], other["statement"]) for other in rows_at):
+                        return False
+                    rows_at.append(row)
+                    return True
+                for row in rows:
+                    add(row)
                 for row in fixed:
-                    kept.setdefault(row["obligation_id"], row)
+                    if not add(row):
+                        repeated.append(row)
                 # A compound pick the correction did not replace stays published unsplit.
                 unreplaced = {r["statement"] for r in failed if r["reason"] == "compound" and not any(
                     locate(r["quote"], row["citation"]["quote"]) for row in fixed)}
                 for row in fallback[0]:
                     if row["statement"] in unreplaced:
-                        kept.setdefault(row["obligation_id"], row)
+                        add(row)
                 passed = [r for r in rejected if r["reason"] not in GROUNDING_FAILURES]
                 # Keep the audit record of failures the model dropped instead of correcting.
                 # Compared on letters and digits only: a repaired pick may differ just in a
@@ -381,7 +405,9 @@ def extract(s):
                 dropped = [r for r in failed if r["reason"] != "compound"
                            and wording(r["statement"]) not in fixed_statements
                            and (r["source_ref"], r["quote"]) not in retried]
-                return list(kept.values()), passed + dropped + still
+                duplicates = [{"source_ref": row["citation"]["ref"], "quote": row["citation"]["quote"],
+                               "statement": row["statement"], "reason": "duplicate"} for row in repeated]
+                return [row for rows_at in kept.values() for row in rows_at], passed + dropped + still + duplicates
 
             for attempt in range(2):
                 selection, content, issue = ask(messages)

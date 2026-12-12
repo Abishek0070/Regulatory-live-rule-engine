@@ -1,4 +1,0 @@
-# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\REA_agent\service.py
-# hypothesis_version: 6.135.20
-
-[-32603, -32601, -32001, 120, 401, ',', '/', '2', '2.0', '3', ':', ':v', 'Authorization', 'Bearer ', 'CMA_TASK_DB', 'Invalid A2A message', 'LLM_ENDPOINT', 'LLM_KEY', 'LLM_MODEL', 'REA task failed (%s)', 'REA_', 'REA_A2A_TOKEN', 'REA_MAX_RETRIES', 'REA_TASK_DB', 'REA_WORKERS', 'Task not found', 'Unknown method', 'artifactId', 'artifacts', 'bank_id', 'choices', 'code', 'completed', 'content', 'contextId', 'data', 'effective_from', 'effective_to', 'error', 'evidence', 'id', 'json', 'json_object', 'jsonrpc', 'kind', 'message', 'message/send', 'messageId', 'messages', 'method', 'model', 'params', 'parts', 'response_format', 'result', 'role', 'rule:', 'state', 'status', 'system', 'task', 'tasks/get', 'temperature', 'type', 'user', '{}']
