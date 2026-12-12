@@ -1,0 +1,1815 @@
+{
+ "obligations": [
+  {
+   "obligation_id": "65f1b8c7-1761-5f2f-9859-81e750cb25d8",
+   "statement": "A CI/ CIC must pay the complainant compensation of \t100 per calendar day where the complaint is not resolved within thirty (30) calendar days from the date of the initial filing of the complaint.",
+   "deadline": "within five (5) working days of the resolution of the complaint",
+   "potential_change": {
+    "area": "compensation_payment",
+    "system": "customer compensation payout",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/3",
+    "page": 1,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "2. Accordingly, in exercise of the powers conferred by sub-section (1) of section 11 of the Credit Information Companies (Regulation) Act, 2005 (CICRA, 2005), the Reserve Bank of India directs CICs and CIs to implement the compensation framework for delayed updation/rectification of credit information by CIs and CICs as detailed below: (a) Complainants shall be entitled to a compensation of ₹100 per calendar day in case their complaint is not resolved within a period of thirty (30) calendar days from the date of the initial filing of the complaint by the complainant with a CI/ CIC.",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 338,
+    "end": 587,
+    "quote": "(a) Complainants shall be entitled to a compensation of ₹100 per calendar day in case their complaint is not resolved within a period of thirty (30) calendar days from the date of the initial filing of the complaint by the complainant with a CI/ CIC"
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CI/ CIC",
+   "basis": "correlative",
+   "conditions": "complainant's complaint not resolved within thirty (30) calendar days from the date of initial filing with a CI/ CIC",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/3",
+     "page": 1,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "2. Accordingly, in exercise of the powers conferred by sub-section (1) of section 11 of the Credit Information Companies (Regulation) Act, 2005 (CICRA, 2005), the Reserve Bank of India directs CICs and CIs to implement the compensation framework for delayed updation/rectification of credit information by CIs and CICs as detailed below: (a) Complainants shall be entitled to a compensation of ₹100 per calendar day in case their complaint is not resolved within a period of thirty (30) calendar days from the date of the initial filing of the complaint by the complainant with a CI/ CIC.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 338,
+     "end": 587,
+     "quote": "(a) Complainants shall be entitled to a compensation of ₹100 per calendar day in case their complaint is not resolved within a period of thirty (30) calendar days from the date of the initial filing of the complaint by the complainant with a CI/ CIC"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 657,
+     "end": 863,
+     "quote": "The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+     "role": "definition"
+    },
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 864,
+     "end": 1269,
+     "quote": "The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint.",
+     "role": "explanation"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    },
+    {
+     "ref": "#/texts/10",
+     "page": 5,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "**Annex A. Complaints registered with CIC by the complainant** CIs have maximum 21 days' time and CICs have the remaining period, within the resolution. Compensation payable by the CICs/ CIs shall be calculated under The CIC seeks confirmation from the CI (for e.g. Bank A) on January 12, 2022. Bank A provides confirmation to the CIC on February 2, 2022 (21st day would The CIC resolves and provides rectified CIR to the complainant on February 3, 2022. Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022).",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 455,
+     "end": 623,
+     "quote": "Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022",
+     "role": "example"
+    }
+   ],
+   "regulatory_dependencies": [
+    "definition (page 3): The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+    "explanation (page 2): The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint.",
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:",
+    "example (page 5): Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022"
+   ]
+  },
+  {
+   "obligation_id": "f74ff675-e31c-5f03-9207-9be5ca46cf50",
+   "statement": "A CI must pay compensation to the complainant if it fails to send updated credit information to the CICs within twenty-one (21) calendar days of being informed by the complainant or a CIC.",
+   "deadline": "within five (5) working days of the resolution of the complaint",
+   "potential_change": {
+    "area": "compensation_payment",
+    "system": "credit information reporting to CIC",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/5",
+    "page": 2,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 1270,
+    "end": 1533,
+    "quote": "(b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "A CI",
+   "basis": "explicit",
+   "conditions": "CI failed to send updated credit information to the CICs within twenty-one (21) calendar days of being informed by the complainant or a CIC",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1270,
+     "end": 1533,
+     "quote": "(b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC."
+    },
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 864,
+     "end": 1269,
+     "quote": "The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint.",
+     "role": "explanation"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 657,
+     "end": 863,
+     "quote": "The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+     "role": "definition"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    },
+    {
+     "ref": "#/texts/10",
+     "page": 5,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "**Annex A. Complaints registered with CIC by the complainant** CIs have maximum 21 days' time and CICs have the remaining period, within the resolution. Compensation payable by the CICs/ CIs shall be calculated under The CIC seeks confirmation from the CI (for e.g. Bank A) on January 12, 2022. Bank A provides confirmation to the CIC on February 2, 2022 (21st day would The CIC resolves and provides rectified CIR to the complainant on February 3, 2022. Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022).",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 455,
+     "end": 623,
+     "quote": "Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022",
+     "role": "example"
+    }
+   ],
+   "regulatory_dependencies": [
+    "explanation (page 2): The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint.",
+    "definition (page 3): The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:",
+    "example (page 5): Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022"
+   ]
+  },
+  {
+   "obligation_id": "860f8bc4-5372-567e-8683-68bd96baf80d",
+   "statement": "A CIC must pay compensation to the complainant if it fails to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days.",
+   "deadline": "within five (5) working days of the resolution of the complaint",
+   "potential_change": {
+    "area": "compensation_payment",
+    "system": "credit information dispute resolution",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/5",
+    "page": 2,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 1534,
+    "end": 1871,
+    "quote": "(c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "A CIC",
+   "basis": "explicit",
+   "conditions": "CIC failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished updated credit information within twenty-one (21) calendar days",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1534,
+     "end": 1871,
+     "quote": "(c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC."
+    },
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 864,
+     "end": 1269,
+     "quote": "The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint.",
+     "role": "explanation"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 657,
+     "end": 863,
+     "quote": "The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+     "role": "definition"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    },
+    {
+     "ref": "#/texts/10",
+     "page": 5,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "**Annex A. Complaints registered with CIC by the complainant** CIs have maximum 21 days' time and CICs have the remaining period, within the resolution. Compensation payable by the CICs/ CIs shall be calculated under The CIC seeks confirmation from the CI (for e.g. Bank A) on January 12, 2022. Bank A provides confirmation to the CIC on February 2, 2022 (21st day would The CIC resolves and provides rectified CIR to the complainant on February 3, 2022. Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022).",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 455,
+     "end": 623,
+     "quote": "Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022",
+     "role": "example"
+    }
+   ],
+   "regulatory_dependencies": [
+    "explanation (page 2): The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint.",
+    "definition (page 3): The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:",
+    "example (page 5): Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022"
+   ]
+  },
+  {
+   "obligation_id": "3fa18887-6f24-5710-8768-194edd5c346a",
+   "statement": "A CI/ CIC must advise the complainant of the action taken on the complaint in all cases, including where the complaint has been rejected.",
+   "deadline": null,
+   "potential_change": {
+    "area": "complaint_outcome_communication",
+    "system": "complaint outcome communication",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/5",
+    "page": 2,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 1876,
+    "end": 2033,
+    "quote": "The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CI/ CIC",
+   "basis": "explicit",
+   "conditions": "in all cases, including where the complaint has been rejected",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1876,
+     "end": 2033,
+     "quote": "The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected."
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    }
+   ],
+   "regulatory_dependencies": [
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:"
+   ]
+  },
+  {
+   "obligation_id": "cba5b112-2b5e-51af-8d98-ed32380a8404",
+   "statement": "CI and CIC must provide the complainant the reasons for rejection in cases of rejection of the complaint.",
+   "deadline": null,
+   "potential_change": {
+    "area": "complaint_outcome_communication",
+    "system": "complaint outcome communication",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/5",
+    "page": 2,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 2034,
+    "end": 2120,
+    "quote": "In cases of rejection, the reasons for rejection shall also be provided by CI and CIC."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CI and CIC",
+   "basis": "explicit",
+   "conditions": "in cases of rejection of the complaint",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 2034,
+     "end": 2120,
+     "quote": "In cases of rejection, the reasons for rejection shall also be provided by CI and CIC."
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    }
+   ],
+   "regulatory_dependencies": [
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:"
+   ]
+  },
+  {
+   "obligation_id": "8c1bc26d-ffe8-53f6-ad3b-ebdcb6aeea48",
+   "statement": "CICs/ CIs must apportion compensation payable to the complainant for delayed resolution beyond thirty (30) calendar days proportionately among the CIs/ CICs concerned.",
+   "deadline": null,
+   "potential_change": {
+    "area": "compensation_apportionment",
+    "system": "compensation calculation",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/5",
+    "page": 2,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 2121,
+    "end": 2338,
+    "quote": "(e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CICs/ CIs",
+   "basis": "explicit",
+   "conditions": "delayed resolution beyond thirty (30) calendar days of filing the complaint; multiple CIs/ CICs concerned",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 2121,
+     "end": 2338,
+     "quote": "(e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately."
+    },
+    {
+     "ref": "#/texts/16",
+     "page": 6,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "Complaint registered with a CIC on January 1, 2022 The CIC seeks confirmation from Bank A, Bank B, Bank C, Bank D, Bank E on January 5, 2022 - i.e. the CIC has taken 4 days to seek confirmation. For Bank A, B, C, D and E - (21st day would be January 26, 2022) If Bank A provides confirmation to CIC on January 26, 2022 - No delay If Bank B provides confirmation to CIC on January 31, 2022 - 5 days delay If Bank C provides confirmation to CIC on February 2, 2022 - 7 days delay **days** If Bank D provides confirmation to CIC on February 4, 2022 - 9 days delay If Bank E provides confirmation to CIC on February 6, 2022 - 11 days delay Therefore, total delay in resolution of complaint is as follows: If the CIC resolves and provides rectified CIR to the complainant on February 6, 2022 - Total compensation of ₹600 shall be provided to the complainant, on a weighted average basis, as under, for a delay of 6 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022): **Explanation:** The delay of six days shall be apportioned by the CIs/CICs on weighted average of the extent of delay by each CIs/CICs. In the above case, the overall delay is 6 days and therefore the complainant shall be entitled for total compensation of ₹600. This needs to be apportioned between all the defaulting banks (in this case Bank B, C, D and E). Cumulatively, the delay of all the defaulting banks put together is 32 days (5+7+9+11 days). Therefore, the compensation amount of ₹600 shall be apportioned on weighted average of the delay by each CIs in relation to the overall delay of 32 days in this case.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1014,
+     "end": 1259,
+     "quote": "The delay of six days shall be apportioned by the CIs/CICs on weighted average of the extent of delay by each CIs/CICs. In the above case, the overall delay is 6 days and therefore the complainant shall be entitled for total compensation of ₹600",
+     "role": "example"
+    },
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 864,
+     "end": 1269,
+     "quote": "The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint.",
+     "role": "explanation"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    }
+   ],
+   "regulatory_dependencies": [
+    "example (page 6): The delay of six days shall be apportioned by the CIs/CICs on weighted average of the extent of delay by each CIs/CICs. In the above case, the overall delay is 6 days and therefore the complainant shall be entitled for total compensation of ₹600",
+    "explanation (page 2): The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint.",
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:"
+   ]
+  },
+  {
+   "obligation_id": "80bb0b41-910c-53be-aeec-08f9b9c3e897",
+   "statement": "A CIC must coordinate with all the CIs concerned and furnish the complainant with a comprehensive resolution of the grievance where the grievance involves inaccurate credit information provided by more than one CI.",
+   "deadline": null,
+   "potential_change": {
+    "area": "multi_ci_resolution",
+    "system": "credit information dispute resolution",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/5",
+    "page": 2,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 2581,
+    "end": 2713,
+    "quote": "The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CIC",
+   "basis": "explicit",
+   "conditions": "grievance involves inaccurate credit information provided by more than one CI",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/5",
+     "page": 2,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(i) Section 21 (3) of CICRA, 2005 provides that a complainant may request a CIC or CI to update the credit information by making an appropriate �व�नयमन �वभाग, के न्द्र�य कायार्लय, द्�वतीय तल, भवन ु , शह�द भगत �स ंह मागर्, मंबई ु - 400 001 Department of Regulation, Central Office, 2nd Floor, Main Building, Shaheed Bhagat Road, Mumbai - 400 001 टेल�फोन/ Tel No: 022-2260 1000 फै क्स/ Fax No: 022-2270 5691 correction, addition or otherwise, and on such request the CI or CIC shall take steps to update the credit information within thirty (30) days after being requested to do so. (ii) Rule 20 (3) (c) of CIC Rules, 2006 provides that the CI shall forward the corrected particulars of the credit information to the CIC or complainant within a period of twenty-one (21) days from the date when the CI was informed of the inaccuracy in the credit information. (iii) The combined reading of Section 21(3) of CICRA, 2005 and Rule 20 (3) (c) of Credit Information Companies Rules, 2006 provide the CI and the CIC, collectively, an overall limit of thirty (30) days to resolve/ dispose of the complaint. In effect, this would mean that a CI would get twenty-one (21) days and CICs would effectively get the remainder of nine (9) days for complete resolution of the complaint. (b) A CI shall pay compensation to the complainant if the CI has failed to send updated credit information to the CICs by making an appropriate correction or addition or otherwise within twenty-one (21) calendar days of being informed by the complainant or a CIC. (c) A CIC shall pay compensation to the complainant if the CIC has failed to resolve the complaint within thirty (30) calendar days of being informed by the complainant or a CI, despite the CI having furnished the updated credit information to the CIC within twenty-one (21) calendar days of being informed by the complainant or the CIC. (d) The complainant shall be advised by the CI/ CIC of the action taken on the complaint in all cases, including the cases where the complaint has been rejected. In cases of rejection, the reasons for rejection shall also be provided by CI and CIC. (e) Compensation to be provided by the CICs/ CIs to the complainant (for delayed resolution beyond thirty (30) calendar days of filing the complaint) shall be apportioned among the CIs/ CICs concerned proportionately. Illustrative examples of the same are given in <u>Annex.</u> (f) Where the grievance/ complaint involves inaccurate credit information provided by more than one CI, the complaint shall be registered by the complainant with the concerned CIC. The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance.</u>",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 2581,
+     "end": 2713,
+     "quote": "The CIC shall coordinate with all the CIs concerned and <u>furnish the complainant with a comprehensive resolution of the grievance."
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    }
+   ],
+   "regulatory_dependencies": [
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:"
+   ]
+  },
+  {
+   "obligation_id": "25ab5e84-b4bc-5321-985a-b9d733f5826b",
+   "statement": "A CIC must inform the concerned CI(s) and the complainant, after the final resolution, regarding the total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/or CIC, where the complaint was received and registered by the CIC and there has been a delay in resolution.",
+   "deadline": "after the final resolution of the complaint",
+   "potential_change": {
+    "area": "complaint_outcome_communication",
+    "system": "complaint outcome communication",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/6",
+    "page": 3,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 0,
+    "end": 326,
+    "quote": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CIC",
+   "basis": "explicit",
+   "conditions": "complaint received and registered by a CIC and there has been a delay in resolution",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 0,
+     "end": 326,
+     "quote": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC."
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 657,
+     "end": 863,
+     "quote": "The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+     "role": "definition"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    }
+   ],
+   "regulatory_dependencies": [
+    "definition (page 3): The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:"
+   ]
+  },
+  {
+   "obligation_id": "d6a74439-c13e-580c-a32a-a58f9a6a9614",
+   "statement": "A CI must inform the concerned CIC(s) and the complainant, after the final resolution, regarding the total delay (in calendar days) and the amount of compensation to be paid by the CI and/or CIC(s), where the complaint was received and registered by the CI and there has been a delay in resolution.",
+   "deadline": "after the final resolution of the complaint",
+   "potential_change": {
+    "area": "complaint_outcome_communication",
+    "system": "complaint outcome communication",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/6",
+    "page": 3,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 327,
+    "end": 652,
+    "quote": "(h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s)."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CI",
+   "basis": "explicit",
+   "conditions": "complaint received and registered by a CI and there has been a delay in resolution",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 327,
+     "end": 652,
+     "quote": "(h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s)."
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 657,
+     "end": 863,
+     "quote": "The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+     "role": "definition"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    }
+   ],
+   "regulatory_dependencies": [
+    "definition (page 3): The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:"
+   ]
+  },
+  {
+   "obligation_id": "020c6c52-6cc4-531c-a85e-ad5fc9b92650",
+   "statement": "CICs/ CIs must make appropriate provision in their complaint submission format (both online and offline) to enable the complainant to submit contact details, email ID, and bank account details/UPI ID for crediting the compensation amount.",
+   "deadline": null,
+   "potential_change": {
+    "area": "complaint_intake_form",
+    "system": "complaint intake form",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/6",
+    "page": 3,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 864,
+    "end": 1147,
+    "quote": "(j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CICs/ CIs",
+   "basis": "explicit",
+   "conditions": "enabling the complainant to submit contact details, email ID, and bank account details/UPI ID for crediting the compensation amount",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 864,
+     "end": 1147,
+     "quote": "(j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount."
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1148,
+     "end": 1322,
+     "quote": "The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant.",
+     "role": "condition"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    }
+   ],
+   "regulatory_dependencies": [
+    "condition (page 3): The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant.",
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:"
+   ]
+  },
+  {
+   "obligation_id": "49fb0c4b-4480-5844-a4de-93bb11a3be14",
+   "statement": "CICs/ CIs must credit the compensation amount to the complainant's bank account within five (5) working days of the resolution of the complaint.",
+   "deadline": "within five (5) working days of the resolution of the complaint",
+   "potential_change": {
+    "area": "compensation_payment",
+    "system": "customer compensation payout",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/6",
+    "page": 3,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 1323,
+    "end": 1472,
+    "quote": "(k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CICs/ CIs",
+   "basis": "explicit",
+   "conditions": "compensation payable to the complainant",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1323,
+     "end": 1472,
+     "quote": "(k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint."
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 657,
+     "end": 863,
+     "quote": "The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+     "role": "definition"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    },
+    {
+     "ref": "#/texts/10",
+     "page": 5,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "**Annex A. Complaints registered with CIC by the complainant** CIs have maximum 21 days' time and CICs have the remaining period, within the resolution. Compensation payable by the CICs/ CIs shall be calculated under The CIC seeks confirmation from the CI (for e.g. Bank A) on January 12, 2022. Bank A provides confirmation to the CIC on February 2, 2022 (21st day would The CIC resolves and provides rectified CIR to the complainant on February 3, 2022. Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022).",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 455,
+     "end": 623,
+     "quote": "Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022",
+     "role": "example"
+    }
+   ],
+   "regulatory_dependencies": [
+    "definition (page 3): The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant.",
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:",
+    "example (page 5): Compensation of ₹300 shall be provided by the CIC to the complainant for delay of 3 days beyond the permissible period of 30 days (i.e. in this case by January 31, 2022"
+   ]
+  },
+  {
+   "obligation_id": "a59268b8-dcc4-5d09-9139-e809efd28dc5",
+   "statement": "CICs and CIs must put in place necessary systems and processes to implement the compensation framework within six (6) months from the date of the circular.",
+   "deadline": "within six (6) months from the date of this circular",
+   "potential_change": {
+    "area": "implementation_readiness",
+    "system": "complaint management system",
+    "action": "Assess controls against cited requirement"
+   },
+   "citation": {
+    "ref": "#/texts/7",
+    "page": 4,
+    "heading": null,
+    "kind": "page_markdown",
+    "text": "3. The compensation framework shall come into effect six (6) months from the date of this circular. CICs and CIs are directed to put in place necessary systems and processes to implement the compensation framework within this period.\n4. CICs and CIs which contravene or default in adherence to the above directions shall be liable for penal action as per the provisions of CICRA, 2005. Yours faithfully, (R. Lakshmi Kanth Rao) Chief General Manager-in-Charge Encl. Annex overall time period of 30 days from the date of receipt of the complaint for its various scenarios as illustrated below.",
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+    "start": 100,
+    "end": 233,
+    "quote": "CICs and CIs are directed to put in place necessary systems and processes to implement the compensation framework within this period."
+   },
+   "requirement_type": "must",
+   "responsible_entities": "CICs and CIs",
+   "basis": "explicit",
+   "conditions": "implement the compensation framework",
+   "exceptions": "Not applicable to the cases in para (n): (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005; (ii) complaints/references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI; (iii) complaints pertaining to disputes/grievances regarding the computation of the credit score/credit score model; (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+   "citations": [
+    {
+     "ref": "#/texts/7",
+     "page": 4,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "3. The compensation framework shall come into effect six (6) months from the date of this circular. CICs and CIs are directed to put in place necessary systems and processes to implement the compensation framework within this period.\n4. CICs and CIs which contravene or default in adherence to the above directions shall be liable for penal action as per the provisions of CICRA, 2005. Yours faithfully, (R. Lakshmi Kanth Rao) Chief General Manager-in-Charge Encl. Annex overall time period of 30 days from the date of receipt of the complaint for its various scenarios as illustrated below.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 100,
+     "end": 233,
+     "quote": "CICs and CIs are directed to put in place necessary systems and processes to implement the compensation framework within this period."
+    },
+    {
+     "ref": "#/texts/7",
+     "page": 4,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "3. The compensation framework shall come into effect six (6) months from the date of this circular. CICs and CIs are directed to put in place necessary systems and processes to implement the compensation framework within this period.\n4. CICs and CIs which contravene or default in adherence to the above directions shall be liable for penal action as per the provisions of CICRA, 2005. Yours faithfully, (R. Lakshmi Kanth Rao) Chief General Manager-in-Charge Encl. Annex overall time period of 30 days from the date of receipt of the complaint for its various scenarios as illustrated below.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 3,
+     "end": 99,
+     "quote": "The compensation framework shall come into effect six (6) months from the date of this circular.",
+     "role": "explanation"
+    },
+    {
+     "ref": "#/texts/6",
+     "page": 3,
+     "heading": null,
+     "kind": "page_markdown",
+     "text": "(g) Where the complaint has been received and registered by a CIC and there has been a delay in the resolution of the complaint, the CIC shall inform the concerned CI(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI(s) and/ or CIC. (h) Where the complaint has been received and registered by a CI and there has been a delay in the resolution of the complaint, the CI shall inform the concerned CIC(s) and the complainant after the final resolution, regarding total delay (in calendar days) and the amount of compensation to be paid by the CI and/ or CIC(s). (i) The date of the resolution of the grievance shall be the date when the rectified Credit Information Report (CIR) has been sent by the CIC or CI to the postal address or email ID provided by the complainant. (j) The CICs/ CIs shall make appropriate provision in their complaint submission format (both online and offline) for enabling the complainant to submit the contact details, email ID, and bank account details/ Unified Payment Interface (UPI) ID for crediting the compensation amount. The onus of providing accurate details will lie with the complainant and the CIs/ CICs will not be held responsible for any incorrect information provided by the complainant. (k) The compensation amount shall be credited to the bank account of the complainant within five (5) working days of the resolution of the complaint. (l) The complainant can approach RBI Ombudsman, under the Reserve Bank - Integrated Ombudsman Scheme, 2021, in case of wrongful denial of compensation by CIs or CICs. (m) In case of wrongful denial of compensation by CIs which are yet to be covered under the Reserve Bank - Integrated Ombudsman Scheme, 2021, the complainant can approach Consumer Education and Protection Cell (CEPC) functioning from Regional Offices (ROs) of Reserve Bank of India. (n) ***Non-Maintainability:*** The compensation framework shall not be applicable in the following cases: (i) disputes for which remedy has been provided under Section 18 of CICRA, 2005. The Section 18 of CICRA, 2005 provides that for disputes arising amongst, CICs, CIs, borrowers, and clients on matters relating to the business of credit information and for which no remedy has been provided under CICRA, 2005, such disputes shall be settled by conciliation or arbitration as provided in the Arbitration and Conciliation Act, 1996. (ii) complaints/ references relating to (a) internal administration, (b) human resources, (c) pay and emoluments of staff, and (d) references in the nature of suggestions and commercial decisions of the CIC/CI. (iii) complaints pertaining to disputes/ grievances regarding the computation of the credit score/ credit score model. (iv) complaints that have been decided by or are already pending in other fora such as Consumer Disputes Redressal Commission, Courts, Tribunals, etc.",
+     "bbox": {
+      "l": 0.0,
+      "t": 0.0,
+      "r": 595.3200073242188,
+      "b": 841.9199829101562,
+      "coord_origin": "TOPLEFT"
+     },
+     "document_sha256": "5b35999daa06ba1c52353793a2e335302d6bb3c0d6d5fc0fe44a685f313661e6",
+     "start": 1954,
+     "end": 2028,
+     "quote": "The compensation framework shall not be applicable in the following cases:",
+     "role": "exception"
+    }
+   ],
+   "regulatory_dependencies": [
+    "explanation (page 4): The compensation framework shall come into effect six (6) months from the date of this circular.",
+    "exception (page 3): The compensation framework shall not be applicable in the following cases:"
+   ]
+  }
+ ],
+ "reconciliation": {
+  "duplicate_text": [],
+  "sources": [
+   {
+    "ref": "#/texts/0",
+    "order": 0,
+    "parent": null,
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 1,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "978667a683546bf828ecddf0335abc4ec0b742149053ab9749c748a9101b7398",
+    "dependencies": []
+   },
+   {
+    "ref": "#/texts/1",
+    "order": 1,
+    "parent": null,
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 1,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "4ae2f227f3d381e6b2baf1617f66dc55fb061666e3bd8fa3031357c21657c04b",
+    "dependencies": []
+   },
+   {
+    "ref": "#/texts/2",
+    "order": 2,
+    "parent": "#/texts/1",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 1,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "041687662e9b33b6bab8026e4da8225546fe37f4651c06fe06169bc2706ee321",
+    "dependencies": [
+     "#/texts/1"
+    ]
+   },
+   {
+    "ref": "#/texts/3",
+    "order": 3,
+    "parent": "#/texts/1",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 1,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "44aa4800ad3cac0b2e2b453fd49f2d78528555435e17783152e367ac8003d5b6",
+    "dependencies": [
+     "#/texts/1"
+    ]
+   },
+   {
+    "ref": "#/texts/4",
+    "order": 4,
+    "parent": null,
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 1,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "604f1b6855a4d40b9fd4784b0ad146d3d091b96e92470c69f45a26220e977b9e",
+    "dependencies": []
+   },
+   {
+    "ref": "#/texts/5",
+    "order": 5,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 1,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "c009376e7967cc8f02d8c1541da6516c875f153b3634d6dcfcd161be89041826",
+    "dependencies": [
+     "#/texts/4",
+     "#/texts/6"
+    ]
+   },
+   {
+    "ref": "#/texts/6",
+    "order": 6,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 3,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "249d3f9eb641e55307f63881a0e3eb76908c5c8cdccd0b478e09822c2ce4dade",
+    "dependencies": [
+     "#/texts/4",
+     "#/texts/5",
+     "#/texts/7"
+    ]
+   },
+   {
+    "ref": "#/texts/7",
+    "order": 7,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 4,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "847d08b179593aae9cd10c41a674d787f0dadadc59c50581da0215429cc9590f",
+    "dependencies": [
+     "#/texts/4",
+     "#/texts/6",
+     "#/texts/8"
+    ]
+   },
+   {
+    "ref": "#/texts/8",
+    "order": 8,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 5,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "508393ca802d8d27b29ee9b397b3abd4e9e698da36b9ebb29f622473176beff4",
+    "dependencies": [
+     "#/texts/4",
+     "#/texts/7"
+    ]
+   },
+   {
+    "ref": "#/texts/9",
+    "order": 9,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 5,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "70a1d79fbe6c658630c01df13fe30910282c95698a256c39bbcf4fbf7b79cb4b",
+    "dependencies": [
+     "#/texts/4"
+    ]
+   },
+   {
+    "ref": "#/texts/10",
+    "order": 10,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 5,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "e38daed8c756cf306a821fd7efece801359c43e600319c42a963507a62da5ca6",
+    "dependencies": [
+     "#/texts/4"
+    ]
+   },
+   {
+    "ref": "#/texts/11",
+    "order": 11,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 5,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "95bc743f1feb41f8f056e37ab8d278ccc8271976c39b988b70dc0ef0d7322921",
+    "dependencies": [
+     "#/texts/4"
+    ]
+   },
+   {
+    "ref": "#/texts/12",
+    "order": 12,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 5,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "85846aef52befda9b96e8ed1ac5e734e07796e89fe54710a02e10b297dfc91c1",
+    "dependencies": [
+     "#/texts/4"
+    ]
+   },
+   {
+    "ref": "#/texts/13",
+    "order": 13,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 5,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "48a908c7fc7a1afa0623f6e97fb459a5c3becc9813e6acc1a57890f14ef5f057",
+    "dependencies": [
+     "#/texts/4",
+     "#/texts/14"
+    ]
+   },
+   {
+    "ref": "#/texts/14",
+    "order": 14,
+    "parent": "#/texts/4",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 6,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "e4a3860e71340d56739f021a9a0a85d4c3e759d33744449e3fa8b5fd2719c707",
+    "dependencies": [
+     "#/texts/4",
+     "#/texts/13"
+    ]
+   },
+   {
+    "ref": "#/texts/15",
+    "order": 15,
+    "parent": null,
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 6,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "44d2b47aa92f061d9c70821490de5d1bf3f9a4f0af6978365d134af4c6d3e680",
+    "dependencies": []
+   },
+   {
+    "ref": "#/texts/16",
+    "order": 16,
+    "parent": "#/texts/15",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 6,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "da10e9667d0ac2bb3623aeaef4bed6f125cdd1884a267b6ed76612ccab10fa7f",
+    "dependencies": [
+     "#/texts/15"
+    ]
+   },
+   {
+    "ref": "#/texts/17",
+    "order": 17,
+    "parent": "#/texts/15",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 6,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "61d516d968e29e13f350611ee60c0eb41aea48fa6cc9fa32c457319cd4293778",
+    "dependencies": [
+     "#/texts/15",
+     "#/texts/18"
+    ]
+   },
+   {
+    "ref": "#/texts/18",
+    "order": 18,
+    "parent": "#/texts/15",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 7,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "a37126a85c7ec67226859f88d25a57a318e95320352426180c7112a51bccfc41",
+    "dependencies": [
+     "#/texts/15",
+     "#/texts/17"
+    ]
+   },
+   {
+    "ref": "#/texts/19",
+    "order": 19,
+    "parent": "#/texts/15",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 7,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "cc33761fd6ed60364115d9f9d511ce3cda8b49735ba320c10b0222e518070e32",
+    "dependencies": [
+     "#/texts/15"
+    ]
+   },
+   {
+    "ref": "#/texts/20",
+    "order": 20,
+    "parent": null,
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 7,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "0c401f7b5169fab6b5a5af003dde6d3284e24ed90f4b1cfb3daa4c07be91bdd5",
+    "dependencies": []
+   },
+   {
+    "ref": "#/texts/21",
+    "order": 21,
+    "parent": "#/texts/20",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 7,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "aea8ac366f659b87963ec76776ee944a852dab3545af08304b0e8a6ad6b1218b",
+    "dependencies": [
+     "#/texts/20"
+    ]
+   },
+   {
+    "ref": "#/texts/22",
+    "order": 22,
+    "parent": "#/texts/20",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 7,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "31b00421aba077921962177c49ab5b0ebd4b0645075cc0c0f666bc5176ddfa4a",
+    "dependencies": [
+     "#/texts/20",
+     "#/texts/23"
+    ]
+   },
+   {
+    "ref": "#/texts/23",
+    "order": 23,
+    "parent": "#/texts/20",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 8,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "c305d50b8a073594627994ba171f5702b6b16a3d38c1082cbda36a12a3b672e0",
+    "dependencies": [
+     "#/texts/20",
+     "#/texts/22"
+    ]
+   },
+   {
+    "ref": "#/texts/24",
+    "order": 24,
+    "parent": "#/texts/20",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 8,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "7456b359cda380ed5c51631e8598d74b10dfb4cabcda741f1e4a198f0350dd3a",
+    "dependencies": [
+     "#/texts/20"
+    ]
+   },
+   {
+    "ref": "#/texts/25",
+    "order": 25,
+    "parent": "#/texts/20",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 8,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "0cdd2dc9f2caeb9a6e23d28f3ee39ac10da94f44b79f78a0a9adc2b802cb68f1",
+    "dependencies": [
+     "#/texts/20",
+     "#/texts/26"
+    ]
+   },
+   {
+    "ref": "#/texts/26",
+    "order": 26,
+    "parent": "#/texts/20",
+    "kind": "page_markdown",
+    "heading": null,
+    "page": 9,
+    "bbox": {
+     "l": 0.0,
+     "t": 0.0,
+     "r": 595.3200073242188,
+     "b": 841.9199829101562,
+     "coord_origin": "TOPLEFT"
+    },
+    "text_sha256": "3cc9ec4b8d45debabef1ad1263aa2d111769c96bc87542a591d080f5fe728798",
+    "dependencies": [
+     "#/texts/20",
+     "#/texts/25"
+    ]
+   }
+  ],
+  "chunks": [
+   {
+    "primary": [
+     "#/texts/0",
+     "#/texts/1",
+     "#/texts/2",
+     "#/texts/3",
+     "#/texts/4",
+     "#/texts/5",
+     "#/texts/6",
+     "#/texts/7",
+     "#/texts/8",
+     "#/texts/9",
+     "#/texts/10",
+     "#/texts/11",
+     "#/texts/12",
+     "#/texts/13",
+     "#/texts/14",
+     "#/texts/15",
+     "#/texts/16",
+     "#/texts/17",
+     "#/texts/18",
+     "#/texts/19",
+     "#/texts/20",
+     "#/texts/21",
+     "#/texts/22",
+     "#/texts/23",
+     "#/texts/24",
+     "#/texts/25",
+     "#/texts/26"
+    ],
+    "support": [],
+    "tokens": 9634,
+    "full_document": true,
+    "issues": []
+   }
+  ],
+  "dependency_scope": "Explicit structure and resolvable source links; implicit dependencies may remain.",
+  "model_calls": [
+   {
+    "targets": 27,
+    "seconds": 226.4,
+    "finish_reason": "stop",
+    "prompt_tokens": 9634,
+    "completion_tokens": 30868,
+    "reasoning_tokens": 24923
+   }
+  ],
+  "rejected_picks": []
+ }
+}
