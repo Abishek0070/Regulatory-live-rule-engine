@@ -4,6 +4,8 @@ idempotent. Synthetic: every name, balance and status is invented; nothing here 
   python deploy/bank/expand_population.py plan                     # offline: the population, its checksum, a summary
   python deploy/bank/expand_population.py apply --confirm-project <ref>   # insert what is missing (login: demo_bank_teammate)
   python deploy/bank/expand_population.py verify                   # read-only: compare the live bank with the plan
+No administrator login is used: `apply` writes as demo_bank_teammate and records openings as bank_runtime; reads use
+bank_runtime; the sealed-dataset check uses bank_ara when PRISM_NEW_BANK_ARA_URL is set (otherwise it is skipped).
 
 The 24 seeded customers and 24 accounts (DEMO-C001..024, DEMO-001..024) are never touched. 76 new customers
 (DEMO-C025..DEMO-C100) hold 126 new accounts (DEMO-025..DEMO-150): 34 hold one, 34 hold two, 8 hold three.
@@ -195,20 +197,25 @@ def apply(conn, customers, accounts):
 
 
 def operational(conn):
-    """Everything the expansion must not change: the seeded rows, payments, ledger, decisions and the sealed dataset."""
+    """What the expansion must not change, as bank_runtime can read it: payments, ledger, decisions and the seeded rows."""
     return dict(conn.execute("""SELECT
       (SELECT count(*) FROM bank.payments) AS payments,
       (SELECT md5(coalesce(string_agg(payment_id || status || amount_paise, ',' ORDER BY payment_id), '')) FROM bank.payments) AS payments_md5,
       (SELECT count(*) FROM bank.ledger_entries) AS ledger_entries,
       (SELECT md5(coalesce(string_agg(entry_id || account_id || delta_paise, ',' ORDER BY entry_id), '')) FROM bank.ledger_entries) AS ledger_md5,
       (SELECT count(*) FROM bank.regulatory_decisions) AS decisions,
-      (SELECT count(*) FROM bank.rules) AS rules,
       (SELECT md5(coalesce(string_agg(t::text, '|' ORDER BY customer_id), '')) FROM bank.customers t
         WHERE bank_id = %(b)s AND customer_id ~ '^DEMO-C0(0[1-9]|1[0-9]|2[0-4])$') AS seeded_customers_md5,
       (SELECT md5(coalesce(string_agg(account_id || customer_id || product || frozen::text, '|' ORDER BY account_id), ''))
-         FROM bank.accounts WHERE bank_id = %(b)s AND account_id ~ '^DEMO-0(0[1-9]|1[0-9]|2[0-4])$') AS seeded_accounts_md5,
-      (SELECT sha256 || ':' || row_count FROM bank.historical_datasets WHERE bank_id = %(b)s
-        AND dataset_id = 'HIST-90D-20261130-S20261130') AS history""", {"b": BANK_ID}).fetchone())
+         FROM bank.accounts WHERE bank_id = %(b)s AND account_id ~ '^DEMO-0(0[1-9]|1[0-9]|2[0-4])$') AS seeded_accounts_md5""",
+                              {"b": BANK_ID}).fetchone())
+
+
+def sealed_history(conn):
+    """The sealed dataset's identity (needs ARA's read-only login, the only one granted bank.historical_datasets)."""
+    row = conn.execute("""SELECT sha256 || ':' || row_count AS history FROM bank.historical_datasets WHERE bank_id = %s
+                          AND dataset_id = 'HIST-90D-20261130-S20261130'""", (BANK_ID,)).fetchone()
+    return row["history"] if row else None
 
 
 def main(argv=None):
@@ -225,9 +232,11 @@ def main(argv=None):
     pp.project(values)
     if args.action == "apply" and args.confirm_project != pp.PROJECT:
         raise SystemExit("refused: pass --confirm-project with the Prism-DemoBank project ref")
-    with closing(pp.open_verified(pp.login_dsn("admin", values))) as admin:
-        pp.validate_identity(admin, pp.PROJECT)  # the target is the Prism-DemoBank project, once
-    out = {"plan_sha256": canonical(customers, accounts), "before": read_only(pp, values, operational)}
+    # No administrator login: identity through a restricted read login, state through bank_runtime (SELECT on the
+    # operational tables), the sealed dataset through bank_ara when that login is configured, writes as the seeder.
+    out = {"plan_sha256": canonical(customers, accounts), "identity_checked_as": pp.verify_project_identity(values),
+           "before": read_only(pp, values, operational)}
+    out["history_before"] = read_only(pp, values, sealed_history, "bank_ara")
     if args.action == "apply":
         with closing(pp.open_verified(pp.login_dsn("demo_bank_teammate", values))) as seeder:
             with seeder:  # one transaction, committed on exit
@@ -235,13 +244,21 @@ def main(argv=None):
                 out["added"] = apply(seeder, customers, accounts)
         out["openings_recorded_by"] = open_accounts(pp, values)
     out["after"] = read_only(pp, values, operational)
-    out["operational_unchanged"] = out["before"] == out["after"]
+    out["history_after"] = read_only(pp, values, sealed_history, "bank_ara")
+    out["operational_unchanged"] = out["before"] == out["after"] and out["history_before"] == out["history_after"]
     out["population"] = read_only(pp, values, lambda c: population_state(c, customers, accounts))
     print(json.dumps(out, indent=2, default=str))
 
 
-def read_only(pp, values, work):
-    with closing(pp.open_verified(pp.login_dsn("admin", values))) as conn:
+def read_only(pp, values, work, role="bank_runtime"):
+    """Run a read-only query as a restricted login; None if that optional login is not configured."""
+    try:
+        dsn = pp.login_dsn(role, values)
+    except pp.Refused:
+        if role == "bank_runtime":
+            raise
+        return None
+    with closing(pp.open_verified(dsn)) as conn:
         conn.read_only = True
         return work(conn)
 

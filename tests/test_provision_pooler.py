@@ -191,3 +191,15 @@ def test_every_login_is_a_distinct_project_scoped_pooler_login_setting():
     settings = [s for s, _ in pp.LOGINS.values()]
     assert len(set(settings)) == len(pp.LOGINS) and all(s.startswith("PRISM_NEW_BANK_") for s in settings)
     assert "BANK_DATABASE_URL" not in pp.CONNECTABLE
+
+
+def test_read_and_verify_tools_never_need_the_administrator_login():
+    """Administrator credentials are for provisioning only: smoke, population and history verification use restricted logins."""
+    import inspect
+    root = Path(__file__).resolve().parents[1]
+    for name in ("smoke_runtime.py", "expand_population.py"):
+        source = (root / "deploy" / "bank" / name).read_text()
+        assert "ADMIN_URL" not in source and 'login_dsn("admin"' not in source, name
+    verify = inspect.getsource(pp.verify_history)
+    assert "ADMIN_URL" not in verify and '"admin"' not in verify
+    assert 'role="admin"' in inspect.getsource(pp.fingerprint)  # provisioning keeps the administrator default

@@ -1,7 +1,7 @@
 """Connect the existing Demo Bank application to Prism-DemoBank (project eyvdemzaiaqxlanjmmas) and smoke-test it.
 
 Uses only the restricted bank_runtime login (PRISM_NEW_BANK_RUNTIME_URL) for the application, through the Session
-Pooler with verify-full. The administrator login is used only for the read-only identity and reconciliation checks.
+Pooler with verify-full. No administrator login is needed: identity is checked through a restricted read login and reconciliation is the bank's own.
 Bank() runs its own supported startup (bootstrap: clearing account and opening balances, recorded once).
 No ARA release is followed. Payments need an enrolled instance (the bank holds everything until then). The smoke
 test enrolls its own instance, `bank-smoke`, STANDALONE (the bank's baseline only, no ARA key or credential), so
@@ -53,10 +53,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     values = pp.settings()
     pp.project(values)
-    with closing(pp.open_verified(pp.login_dsn("admin", values))) as admin:  # target identity, once
-        pp.validate_identity(admin, pp.PROJECT)
+    report_identity = pp.verify_project_identity(values)  # a restricted read login, never the administrator
     dsn = pp.login_dsn("bank_runtime", values)  # verify_dsn: pinned pooler, <role>.<ref>, verify-full
-    report = {"target": pp.PROJECT, "before": counts(dsn)}
+    report = {"target": pp.PROJECT, "identity_checked_as": report_identity, "before": counts(dsn)}
     bank = Bank(dsn, tenant="prism-demobank", instance_id=INSTANCE, public_key="")  # supported startup
     if args.pay and bank.crel.unenrolled:
         report["enrollment"] = bank.enroll(enrolled_by="smoke-test: standalone, synthetic")["mode"]
@@ -84,7 +83,7 @@ def main(argv=None):
     report["restart"] = {"counts_unchanged": counts(dsn) == mid, "replay_survives": bool(receipts) and bool(
         restarted.payment(next(batch(1))).get("idempotent_replay"))} if receipts else {"counts_unchanged": counts(dsn) == mid}
     report["after"] = counts(dsn)
-    report["reconciliation"] = pp.report(values).get("ledger")
+    report["reconciliation"] = bank.ledger_check()  # the bank's own reconciliation, as bank_runtime
     print(json.dumps(report, indent=2, default=str))
 
 

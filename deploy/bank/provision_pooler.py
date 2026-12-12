@@ -286,8 +286,26 @@ FINGERPRINT = """SELECT
   (SELECT count(*) FROM bank.regulatory_decisions) AS decisions"""
 
 
-def fingerprint(values):
-    with closing(open_verified(dsn_for("PRISM_NEW_BANK_ADMIN_URL", values))) as conn:
+def verify_project_identity(values):
+    """Confirm the target is Prism-DemoBank through a restricted login that may read bank.repository_identity
+    (reader, teammate or ARA); never the administrator. Returns the role that was used."""
+    for role in ("bank_cma_rea", "demo_bank_teammate", "bank_ara"):
+        try:
+            dsn = login_dsn(role, values)
+        except Refused:
+            continue
+        with closing(open_verified(dsn)) as conn:
+            conn.read_only = True
+            validate_identity(conn, PROJECT)
+            conn.rollback()
+        return role
+    raise Refused("Set PRISM_NEW_BANK_READER_URL, PRISM_NEW_BANK_TEAMMATE_URL or PRISM_NEW_BANK_ARA_URL "
+                  "to verify the project identity")
+
+
+def fingerprint(values, role="admin"):
+    """Operational fingerprint. Provisioning uses the administrator; read-only checks pass role='bank_runtime'."""
+    with closing(open_verified(login_dsn(role, values))) as conn:
         conn.read_only = True
         return dict(conn.execute(FINGERPRINT).fetchone())
 
@@ -339,7 +357,7 @@ def verify_history(values, dataset_id=None):
     dataset_id = dataset_id or hs.DATASET_ID
     regenerated = hs.provenance(hs.generate())
     out = {"dataset_id": dataset_id, "regenerated_sha256_matches_recorded": None}
-    with closing(open_verified(dsn_for("PRISM_NEW_BANK_ADMIN_URL", values))) as admin:
+    with closing(open_verified(login_dsn("bank_ara", values))) as admin:  # ARA's read-only bank_history_reader
         admin.read_only = True
         rec = admin.execute("SELECT * FROM bank.historical_datasets WHERE dataset_id=%s", (dataset_id,)).fetchone()
         out["recorded"] = {k: rec[k] for k in ("record_kind", "generator_version", "seed", "reference_date", "date_from",
@@ -359,29 +377,30 @@ def verify_history(values, dataset_id=None):
                            "sha256_matches_recorded": dataset_sha256(view) == rec["sha256"]}
         ara.rollback()
     denied = {}
-    probes = {"bank_ara": ("bank.payments", "bank.historical_samples", "bank.accounts"),
-              "bank_cma_rea": ("bank.historical_payment_release_inputs", "bank.historical_datasets"),
-              "bank_runtime": ("bank.historical_payment_release_inputs", "bank.historical_samples"),
-              "bank_controls": ("bank.historical_payment_release_inputs",),
-              "demo_bank_teammate": ("bank.historical_samples", "bank.historical_payment_release_inputs")}
-    for role, relations in probes.items():
-        with closing(open_verified(login_dsn(role, values))) as conn:
+    reads = {"bank_ara": ("bank.payments", "bank.historical_samples", "bank.accounts"),
+             "bank_cma_rea": ("bank.historical_payment_release_inputs", "bank.historical_datasets"),
+             "bank_runtime": ("bank.historical_payment_release_inputs", "bank.historical_samples"),
+             "bank_controls": ("bank.historical_payment_release_inputs",),
+             "demo_bank_teammate": ("bank.historical_samples", "bank.historical_payment_release_inputs")}
+    for role, relations in reads.items():  # privileges are inspected, never exercised; unconfigured logins are skipped
+        try:
+            dsn = login_dsn(role, values)
+        except Refused:
+            denied[role] = "not configured: not checked"
+            continue
+        with closing(open_verified(dsn)) as conn:
+            conn.read_only = True
             for relation in relations:
-                try:
-                    conn.execute(f"SELECT 1 FROM {relation} LIMIT 1")  # noqa: S608
-                    denied[f"{role} read {relation}"] = "ALLOWED"
-                except psycopg.errors.InsufficientPrivilege:
-                    denied[f"{role} read {relation}"] = "denied"
-                conn.rollback()
-    for statement in ("DELETE FROM bank.historical_samples", "UPDATE bank.historical_datasets SET row_count=row_count"):
-        with closing(open_verified(dsn_for("PRISM_NEW_BANK_ADMIN_URL", values), autocommit=True)) as conn:
-            try:
-                conn.execute(statement)
-                denied[statement] = "ALLOWED"
-            except psycopg.Error as exc:
-                denied[statement] = "refused: " + str(exc).splitlines()[0][:70]
+                allowed = conn.execute("SELECT has_table_privilege(current_user, %s, 'SELECT') AS p", (relation,)).fetchone()["p"]
+                denied[f"{role} read {relation}"] = "ALLOWED" if allowed else "denied"
+            if role in ("bank_ara", "bank_cma_rea", "bank_runtime", "bank_controls"):
+                writable = [r for r in ("bank.historical_samples", "bank.historical_datasets") for p in
+                            ("INSERT", "UPDATE", "DELETE", "TRUNCATE")
+                            if conn.execute("SELECT has_table_privilege(current_user, %s, %s) AS p", (r, p)).fetchone()["p"]]
+                denied[f"{role} write historical tables"] = "ALLOWED" if writable else "no privilege"
+            conn.rollback()
     out["permissions"] = denied
-    out["operational_fingerprint"] = fingerprint(values)
+    out["operational_fingerprint"] = fingerprint(values, "bank_runtime")
     return out
 
 
