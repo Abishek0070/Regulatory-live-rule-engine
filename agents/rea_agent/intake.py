@@ -33,7 +33,34 @@ class MappingInput(BaseModel):
 
     @property
     def selected(self):
-        return tuple(item for item in self.obligations if item.tag != "COVERED")
+        # Routing and per-obligation verification belong to REA, not intake.
+        return tuple(self.obligations)
+
+
+class GateDecision(BaseModel):
+    """Reviewer choice bound to the immutable CMA handoff checksum."""
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    workflow_id: UUID
+    obligation_id: UUID
+    tag: Literal["COVERED", "PARTIAL", "NEW"]
+    strategy: Literal["REFINE_EXISTING", "STOP", "GAP_ONLY", "COMPLETE_RULE"] | None = None
+    human_instruction: str | None = Field(default=None, max_length=4000)
+    reviewer_decision: Literal["CONTINUE", "STOP"]
+    cma_checksum: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+    @model_validator(mode="after")
+    def strategy_matches_tag(self):
+        allowed = {"COVERED": {"REFINE_EXISTING", "STOP"},
+                   "PARTIAL": {"GAP_ONLY", "COMPLETE_RULE"}, "NEW": {None}}
+        if self.strategy not in allowed[self.tag]:
+            raise ValueError("Strategy is not valid for the CMA tag")
+        if self.tag == "NEW" and self.reviewer_decision != "CONTINUE":
+            raise ValueError("NEW obligations proceed without an additional gate")
+        if self.strategy == "STOP" and self.reviewer_decision != "STOP":
+            raise ValueError("STOP strategy requires a STOP reviewer decision")
+        if self.strategy not in (None, "STOP") and self.reviewer_decision != "CONTINUE":
+            raise ValueError("Engineering strategies require CONTINUE")
+        return self
 
 
 class Envelope(BaseModel):
