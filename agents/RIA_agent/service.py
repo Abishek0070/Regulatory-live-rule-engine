@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from langgraph.graph import StateGraph, START, END
 from gateway.llm_settings import reasoning_options
 from workflow_events import emit, workflow_id
+from logging_and_traceability.tracer import bind_trace, record, span, trace_id
 from . import security
 from .artifact_storage import BUCKET, CMA_BUCKET, ArtifactStorageError, upload_artifact, read_artifact, try_publish
 from .document_pipeline import Document, ConfigurationError, model_settings, runtime_budget
@@ -57,6 +58,8 @@ def event(job,stage):
 
 class State(TypedDict,total=False):
     job:UUID
+    trace_workflow_id: UUID | None
+    trace_correlation_id: str | None
     source:Source
     upload:bytes|None
     data:bytes
@@ -436,6 +439,7 @@ def extract(s):
                         if budget.count(corrected) <= budget.input_limit:
                             messages = corrected
                         emit("RIA", "evidence_retry")
+                        record("RIA", "evidence_retry", workflow_id.get(), status="retry")
             return [], "INVALID_EVIDENCE"
 
         output = document.execute(extract_targets)
@@ -449,7 +453,12 @@ def extract(s):
 graph=StateGraph(State)
 prior=START
 for node in [verify,scan,parse,extract]:
-    graph.add_node(node.__name__,node)
+    def traced_node(state, action=node):
+        key = state.get("trace_workflow_id") or workflow_id.get()
+        with span("RIA", action.__name__ + "_completed", key,
+                  correlation_id=state.get("trace_correlation_id"), task_id=state.get("job")):
+            return action(state)
+    graph.add_node(node.__name__,traced_node)
     graph.add_edge(prior,node.__name__)
     prior=node.__name__
 graph.add_edge(prior,END)
@@ -513,6 +522,7 @@ def previous_result(identity, source, digest):
 
 
 def process(source,upload,identity, *, force=False):
+    record("RIA", "document_received", workflow_id.get())
     emit("RIA", "verification")
     verification_error = None
     try:
@@ -523,6 +533,7 @@ def process(source,upload,identity, *, force=False):
         cached = None if force else previous_result(identity,source,digest)
         if cached:
             emit("RIA", "cached")
+            record("RIA", "cached_extraction", workflow_id.get(), status="success", task_id=cached["job_id"])
             try_publish(cached["job_id"], db)
             return cached
     job=uuid4()
@@ -539,7 +550,9 @@ def process(source,upload,identity, *, force=False):
         if verification_error:
             event(job,"verification")
             raise verification_error
-        s=pipeline.invoke({"job":job,"source":source,"upload":upload,"data":data,"digest":digest})
+        s=pipeline.invoke({"job":job,"source":source,"upload":upload,"data":data,"digest":digest,
+                           "trace_workflow_id": workflow_id.get(),
+                           "trace_correlation_id": trace_id(workflow_id.get())})
         result={"schema_version":"1.0","job_id":str(job),"document":source.model_dump(),
                 "sha256":s["digest"],"scanner":s["scanner"],"model":os.environ["LLM_MODEL"],
                 "obligations":s["obligations"],"reconciliation":s["reconciliation"]}
@@ -559,6 +572,11 @@ def process(source,upload,identity, *, force=False):
         status="INCONCLUSIVE"
     emit("RIA", "storage")
     status, result = finish_job(job, status, result)
+    record("RIA", "obligations_extracted" if status == "completed" else "extraction_stopped",
+           workflow_id.get(), task_id=job,
+           status="success" if status == "completed" else "review" if status == "REVIEW_REQUIRED" else "failed",
+           error=None if status == "completed" else status,
+           evidence_refs=(item.get("obligation_id", "") for item in (result or {}).get("obligations", [])))
     response = {"job_id":job,"status":status,"result":result}
     if review_reason:
         response["review_reason"] = review_reason
@@ -596,11 +614,12 @@ def from_url(source:Source, request:Request):
                 raise HTTPException(400, "Invalid workflow ID") from None
     token = workflow_id.set(trace)
     try:
-        if trace is not None and request.headers.get("X-Reprocess") == "1":
-            if not source.expected_sha256:
-                raise HTTPException(422, "Reprocessing requires a verified PDF checksum")
-            return process(source,None,JOB_OWNER,force=True)
-        return process(source,None,JOB_OWNER)
+        with bind_trace(trace, request.headers.get("X-Correlation-ID")):
+            if trace is not None and request.headers.get("X-Reprocess") == "1":
+                if not source.expected_sha256:
+                    raise HTTPException(422, "Reprocessing requires a verified PDF checksum")
+                return process(source,None,JOB_OWNER,force=True)
+            return process(source,None,JOB_OWNER)
     finally:
         workflow_id.reset(token)
 
@@ -616,7 +635,20 @@ async def upload(request:Request,regulator:Literal["RBI","SEBI"],source_url:str,
         if len(data)+len(chunk)>security.LIMIT:
             raise HTTPException(413)
         data.extend(chunk)
-    return await run_in_threadpool(process,source,bytes(data),JOB_OWNER)
+    trace = None
+    if request.client and request.client.host in {"127.0.0.1", "::1"}:
+        value = request.headers.get("X-Workflow-ID")
+        if value:
+            try:
+                trace = UUID(value)
+            except ValueError:
+                raise HTTPException(400, "Invalid workflow ID") from None
+    token = workflow_id.set(trace)
+    try:
+        with bind_trace(trace, request.headers.get("X-Correlation-ID")):
+            return await run_in_threadpool(process,source,bytes(data),JOB_OWNER)
+    finally:
+        workflow_id.reset(token)
 
 @app.get("/v1/jobs/{job}")
 def read(job:UUID):

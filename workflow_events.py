@@ -5,6 +5,8 @@ from contextlib import closing
 import logging
 import os
 import sqlite3
+from logging_and_traceability.logger import write
+from logging_and_traceability.tracer import trace_id
 
 workflow_id = ContextVar("workflow_id", default=None)
 
@@ -29,6 +31,9 @@ def emit(agent, stage, detail=None, key=None):
                          (str(key), agent, stage, detail))
     except sqlite3.Error:
         logging.getLogger(__name__).warning("Workflow event could not be recorded")
+    if not (isinstance(detail, str) and detail.startswith('{"format":"prism.trace.v1"')):
+        write("WARNING" if "retry" in stage else "ERROR" if stage == "failed" else "INFO",
+              agent, stage, workflow_id=key, correlation_id=trace_id(key))
 
 
 def events(key, after=0):

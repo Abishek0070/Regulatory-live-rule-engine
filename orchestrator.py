@@ -7,6 +7,7 @@ import os
 import re
 from pathlib import Path
 import secrets
+from time import monotonic
 from typing import Literal
 from uuid import UUID, uuid4
 
@@ -20,6 +21,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 from workflow_events import emit, events
+from logging_and_traceability.audit import timeline, log_entries, workflows_for_correlation
+from logging_and_traceability.tracer import record, trace_id, span
 
 app = FastAPI(title="Regulatory workflow orchestrator")
 
@@ -95,14 +98,17 @@ def start_workflow():
 def extract(regulator, source_url, pdf, key=None, *, ria_only=False, expected_sha256=None, force=False):
     endpoint = config("RIA_URL").rstrip("/")
     key = key or start_workflow()
+    started = monotonic()
+    correlation = trace_id(key)
     source = {"regulator": regulator, "source_url": source_url}
+    record("Orchestrator", "workflow_submitted", key, correlation_id=correlation)
     emit("RIA", "submitted", key=key)
     try:
+        headers = {"X-Workflow-ID": str(key), "X-Correlation-ID": correlation}
         if pdf:
             result = send(endpoint + "/v1/jobs/upload", method="POST", params=source,
-                          content=pdf, headers={"Content-Type": "application/pdf"})
+                          content=pdf, headers={**headers, "Content-Type": "application/pdf"})
         else:
-            headers = {"X-Workflow-ID": str(key)}
             if expected_sha256:
                 source["expected_sha256"] = expected_sha256
             if force:
@@ -114,6 +120,8 @@ def extract(regulator, source_url, pdf, key=None, *, ria_only=False, expected_sh
         with db() as conn:
             conn.execute("UPDATE regulatory.agent_runs SET state='RIA_ERROR' WHERE id=%s", (key,))
         emit("RIA", "failed", "RIA request failed", key=key)
+        record("Orchestrator", "ria_request_failed", key, correlation_id=correlation,
+               status="failed", duration_ms=(monotonic()-started)*1000, error="RIA_REQUEST_FAILED")
         return get_workflow(key)
     with db() as conn:
         handoff = None
@@ -133,6 +141,12 @@ def extract(regulator, source_url, pdf, key=None, *, ria_only=False, expected_sh
               handoff and handoff["sha256"], key))
         row = workflow(conn, key)
     emit("RIA", row["state"].lower(), result_status, key=key)
+    outcome = ("review" if state == "AWAITING_APPROVAL" or result_status == "REVIEW_REQUIRED"
+               else "success" if state == "RIA_COMPLETED" else "failed" if state == "RIA_STOPPED" else "pending")
+    record("Orchestrator", "human_review_requested" if state == "AWAITING_APPROVAL" else "ria_returned",
+           key, correlation_id=correlation,
+           status=outcome,
+           task_id=job, duration_ms=(monotonic()-started)*1000)
     return row
 
 
@@ -140,14 +154,17 @@ def extract(regulator, source_url, pdf, key=None, *, ria_only=False, expected_sh
 def get_workflow(key: UUID):
     with db() as conn:
         row = workflow(conn, key)
-        if row["state"] == "HANDOFF_PENDING":
+        was_pending = row["state"] == "HANDOFF_PENDING"
+        if was_pending:
             conn.execute("""
                 UPDATE regulatory.agent_runs r SET state='AWAITING_APPROVAL',
                     artifact_id=e.artifact_id,handoff_sha256=e.sha256
                 FROM regulatory.cma_ready e WHERE r.id=%s AND e.job_id=r.job_id
             """, (key,))
             row = workflow(conn, key)
-        return row
+    if was_pending and row["state"] == "AWAITING_APPROVAL":
+        record("Orchestrator", "human_review_requested", key, status="review", task_id=row["job_id"])
+    return row
 
 
 class Decision(BaseModel):
@@ -181,6 +198,8 @@ def record_review(key: UUID, decision: Decision):
                 raise HTTPException(409, "Reviewed handoff is no longer current")
             state = "APPROVED"
         conn.execute("UPDATE regulatory.agent_runs SET state=%s WHERE id=%s", (state, key))
+    record("Orchestrator", "human_approved" if decision.approved else "human_rejected",
+           key, status="success" if decision.approved else "failed")
     return get_workflow(key)
 
 
@@ -233,15 +252,27 @@ def dispatch(key: UUID):
         if handoff is None:
             raise HTTPException(409, "Approval for this handoff is unavailable")
         data = {name: str(value) if isinstance(value, UUID) else value for name, value in handoff.items()}
-        data.update(workflow_id=str(key), operation="map_obligations")
+        data.update(workflow_id=str(key), correlation_id=trace_id(key), operation="map_obligations")
+        record("Orchestrator", "cma_dispatched", key)
         message = {"kind": "message", "role": "user", "messageId": str(key),
                    "parts": [{"kind": "data", "data": data}]}
-        result = cma_rpc("message/send", {"message": message}, str(key))
-        validate_cma_completion(key, row["handoff_sha256"], result)
+        started = monotonic()
+        try:
+            result = cma_rpc("message/send", {"message": message}, str(key))
+            validate_cma_completion(key, row["handoff_sha256"], result)
+        except Exception as exc:
+            record("Orchestrator", "cma_dispatch_failed", key, status="failed",
+                   duration_ms=(monotonic()-started)*1000, error=exc)
+            raise
         conn.execute("""
             UPDATE regulatory.agent_runs SET state='CMA_DISPATCHED',cma_result=%s WHERE id=%s
         """, (Jsonb(result), key))
-        return workflow(conn, key)
+        updated = workflow(conn, key)
+    finished = result.get("status", {}).get("state") == "completed"
+    record("Orchestrator", "workflow_completed" if finished else "cma_result_returned", key,
+           status="success" if finished else "pending", task_id=result.get("id"),
+           duration_ms=(monotonic()-started)*1000)
+    return updated
 
 
 @app.post("/workflows/{key}/refresh", dependencies=[Depends(intake_access)])
@@ -374,13 +405,15 @@ def console_view(key: UUID):
 
 def console_run(key, agent, action, *args):
     try:
-        action(*args)
+        with span("Orchestrator", "background_" + agent.lower(), key):
+            action(*args)
     except Exception as exc:
         message = exc.detail if isinstance(exc, HTTPException) else "Agent request failed"
         if agent == "RIA":
             with db() as conn:
                 conn.execute("UPDATE regulatory.agent_runs SET state='RIA_ERROR' WHERE id=%s AND state='EXTRACTING'", (key,))
         emit(agent, "failed", message, key=key)
+        record("Orchestrator", "background_failed", key, status="failed", error=exc)
     else:
         if agent == "CMA":
             emit("CMA", "completed", key=key)
@@ -437,7 +470,23 @@ def console_cma_review(key: UUID, decision: Decision):
     if not decision.approved or result_checksum(result) != decision.sha256:
         raise HTTPException(409, "Reviewed mapping no longer matches")
     emit("CMA", "reviewed", decision.sha256, key=key)
+    record("Orchestrator", "cma_mapping_reviewed", key, status="success")
     return {"reviewed": True}
+
+
+@app.get("/workflows/{key}/trace", dependencies=[Depends(intake_access)])
+def workflow_trace(key: UUID):
+    return {"workflow_id": str(key), "events": timeline(key), "logs": log_entries(key)}
+
+
+@app.get("/local-console/traces/{key}", dependencies=[Depends(local_console)])
+def console_trace(key: UUID):
+    return {"workflow_id": str(key), "events": timeline(key), "logs": log_entries(key)}
+
+
+@app.get("/local-console/trace-search", dependencies=[Depends(local_console)])
+def console_trace_search(correlation_id: UUID):
+    return {"workflows": workflows_for_correlation(correlation_id)}
 
 
 def result_checksum(result):
