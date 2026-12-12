@@ -65,3 +65,44 @@ CMA retrieves versioned clauses and linked rules from the independent synthetic 
 The unified local frontend lives in the frontend directory and is served by the orchestrator. Set ORCHESTRATOR_LOCAL_CONSOLE=1 and bind the orchestrator to loopback. Open http://127.0.0.1:8002/ to submit, review and approve RIA obligations and read CMA results on one page.
 
 Build the independent React frontend with npm --prefix frontend ci and npm --prefix frontend run build. The orchestrator serves frontend/dist on port 8002 in local-console mode. npm --prefix frontend run dev enables Vite on 127.0.0.1:5173 with an orchestrator-only API proxy. Workflow SSE replay and local CMA reviews use the ignored .venv/workflow-events.sqlite file, or the same WORKFLOW_EVENT_DB path configured for all three services. Existing agent database migrations are not required for this UI.
+
+## LLM gateway (LiteLLM, optional)
+
+All three agents send OpenAI-style chat completions, so a LiteLLM proxy can sit in front of every model call without code changes. Provider keys then live only in the gateway, and model choices live in `gateway/litellm_config.yaml`. The gateway is opt-in: with the endpoints below unset, the agents call OpenRouter directly as before.
+
+Install it in its own virtual environment, kept apart from the agents' pinned dependencies. Run these commands from the repository root.
+
+```
+uv venv gateway/.venv --python 3.12
+uv pip install --python gateway/.venv/Scripts/python.exe -r gateway/requirements.txt
+```
+
+Put `LITELLM_MASTER_KEY` (a long random key) and `OPENROUTER_RIA_KEY`, `OPENROUTER_CMA_KEY` and `OPENROUTER_REA_KEY` in `.env`, then start the gateway. The launcher passes the gateway only those four settings, never `DATABASE_URL`.
+
+```
+gateway/.venv/Scripts/python gateway/start_local.py --port 4000
+```
+
+With Docker, use `docker compose --profile gateway up --build` and the `llm-gateway` service name instead of `127.0.0.1`.
+
+To route the agents through it, set these in `.env` and restart the agents:
+
+| Setting | Value |
+|---|---|
+| `LLM_ENDPOINT`, `CMA_LLM_ENDPOINT`, `REA_LLM_ENDPOINT` | `http://127.0.0.1:4000/v1/chat/completions` |
+| `LLM_KEY`, `CMA_LLM_KEY`, `REA_LLM_KEY` | the gateway master key |
+| `LLM_MODEL` | unchanged (`nvidia/nemotron-3.5-super-vl:free`, matching the tokenizer) |
+| `CMA_LLM_MODEL` | `cma-mapper` |
+| `REA_LLM_MODEL` | `rea-engineer` |
+| `LLM_API_STYLE`, `CMA_LLM_API_STYLE` | `openrouter` while the gateway fronts OpenRouter |
+
+`*_API_STYLE` selects the request field names. `openrouter` sends OpenRouter's own fields (`max_tokens`, `reasoning`, `provider`), which LiteLLM passes through unchanged, so requests match direct mode. `openai` sends `max_completion_tokens` and `reasoning_effort` for providers that LiteLLM translates. When unset, the style is detected from the endpoint host.
+
+Related settings:
+- `CMA_LLM_REASONING` sets CMA's reasoning effort.
+- `CMA_RATE_LIMIT_FALLBACK=ollama|none` controls the local fallback after a 429.
+- `CMA_OLLAMA_ENDPOINT` overrides the local Ollama URL.
+
+The gateway runs with retries off and parameter dropping off. Agents keep their own retry logic, and a provider that cannot honour `json_schema` or `reasoning` fails the request instead of silently weakening it.
+
+To roll back, restore the direct OpenRouter endpoints, models and keys in `.env` and restart the agents.

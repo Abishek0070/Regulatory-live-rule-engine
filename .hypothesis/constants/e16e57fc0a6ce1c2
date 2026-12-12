@@ -1,4 +1,0 @@
-# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\REA_agent\engine.py
-# hypothesis_version: 6.135.20
-
-[86400, 1000000, '!=', '*', '+', '-', '/', '<', '<=', '=', '>', '>=', 'AND', 'AVG', 'COUNT', 'DATA_ERROR', 'DATE', 'DATETIME', 'DAYS', 'EXISTS', 'IS_NULL', 'MAX', 'MIN', 'NEG', 'NOT', 'NOT_APPLICABLE', 'OR', 'PASS', 'SECONDS', 'SUM', 'VIOLATION', 'bool', 'date', 'datetime', 'decimal', 'duration', 'incompatible_type', 'list[', 'list[decimal]', 'missing_dependency', 'string', 'when']

@@ -3,6 +3,7 @@ import hashlib
 import json
 import httpx
 import pytest
+from fastapi import HTTPException
 from agents.RIA_agent import service
 
 
@@ -298,6 +299,63 @@ def test_openrouter_request_options_come_from_settings(monkeypatch, reasoning, e
     assert result["obligations"][0]["basis"] == "explicit"
 
 
+def _gateway_request(monkeypatch, endpoint, style):
+    monkeypatch.delenv("PARSER_SOCKET", raising=False)
+    monkeypatch.setenv("LLM_ENDPOINT", endpoint)
+    monkeypatch.setenv("LLM_KEY", "gateway-key")
+    monkeypatch.setenv("LLM_MODEL", "any/model")
+    monkeypatch.setenv("LLM_STRUCTURED_OUTPUT", "json_schema")
+    monkeypatch.setenv("LLM_REASONING", "medium")
+    if style is None:
+        monkeypatch.delenv("LLM_API_STYLE", raising=False)
+    else:
+        monkeypatch.setenv("LLM_API_STYLE", style)
+    monkeypatch.setattr(service, "event", lambda *_: None)
+    block = {"page": 1, "ref": "#/texts/0", "text": "Banks shall report."}
+    requests = []
+
+    def respond(request):
+        requests.append((str(request.url), request.headers["authorization"], json.loads(request.content)))
+        pick = {"source_ref": block["ref"], "basis": "explicit", "duty_bearer": "regulated_entity",
+                "modality": "must", "quote": block["text"], "authority_quote": None,
+                "area": "reporting", "system": None, "statement": "A bank must report."}
+        content = json.dumps({"ambiguous": False, "picks": [pick]})
+        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+    client = httpx.Client
+    monkeypatch.setattr(service.httpx, "Client", lambda **_: client(transport=httpx.MockTransport(respond)))
+    service.extract({"job": uuid4(), "blocks": [block], "digest": "a" * 64})
+    request, = requests
+    return request
+
+
+def test_gateway_fronting_openrouter_sends_openrouter_fields(monkeypatch):
+    url, auth, body = _gateway_request(monkeypatch, "http://127.0.0.1:4000/v1/chat/completions", "openrouter")
+    assert url == "http://127.0.0.1:4000/v1/chat/completions" and auth == "Bearer gateway-key"
+    assert body["reasoning"] == {"effort": "medium"} and body["max_tokens"] == 1000
+    assert body["provider"] == {"require_parameters": True}
+    assert "reasoning_effort" not in body and "max_completion_tokens" not in body
+
+
+@pytest.mark.parametrize("style", ["openai", None])
+def test_openai_style_sends_openai_fields(monkeypatch, style):
+    _, _, body = _gateway_request(monkeypatch, "http://127.0.0.1:4000/v1/chat/completions", style)
+    assert body["reasoning_effort"] == "medium" and body["max_completion_tokens"] == 1000
+    assert "reasoning" not in body and "provider" not in body
+    assert body["response_format"]["type"] == "json_schema"
+
+
+def test_invalid_api_style_is_a_configuration_error(monkeypatch):
+    monkeypatch.setenv("LLM_API_STYLE", "grpc")
+    monkeypatch.setenv("LLM_MODEL", "any/model")
+    monkeypatch.setenv("LLM_ENDPOINT", "http://127.0.0.1:4000/v1/chat/completions")
+    monkeypatch.setattr(service, "event", lambda *_: None)
+    with pytest.raises(HTTPException) as caught:
+        service.extract({"job": uuid4(), "blocks": [{"page": 1, "ref": "#/texts/0", "text": "x"}],
+                         "digest": "a" * 64})
+    assert caught.value.status_code == 503 and "LLM_API_STYLE" in caught.value.detail
+
+
 def test_model_request_past_its_deadline_times_out():
     client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(200, json={})))
     with pytest.raises(ValueError, match="MODEL_TIMEOUT"):
@@ -390,3 +448,21 @@ def test_compound_pick_left_unsplit_is_published_not_lost(monkeypatch):
     result = service.extract({"job": uuid4(), "blocks": [CONTROLS_BLOCK], "digest": "a" * 64})
     assert len(requests) == 2
     assert [o["statement"] for o in result["obligations"]] == ["A bank must have secure systems and fraud detection."]
+
+
+def test_repair_reply_repeating_passed_picks_does_not_duplicate_them(monkeypatch):
+    block = {"page": 1, "ref": "#/texts/0",
+             "text": "(a) Customers shall be entitled to ₹100 per day of delay in resolution. "
+                     "(b) The bank shall credit compensation within five working days."}
+    entitled = _control("(a) Customers shall be entitled to \t100 per day of delay in resolution.",
+                        "A bank must pay ₹100 per day of delay.")
+    credit = _control("(b) The bank shall credit compensation within five working days.",
+                      "A bank must credit compensation within five working days.")
+    reworded = {**credit, "statement": "A bank must credit compensation within five working days, subject to para (n)."}
+    entitled_missing = {**entitled, "quote": "(a) Customers shall be entitled to a refund per day."}
+    requests = _controls_setup(monkeypatch, [[entitled_missing, credit], [entitled, reworded]])
+    result = service.extract({"job": uuid4(), "blocks": [block], "digest": "a" * 64})
+    assert len(requests) == 2
+    assert sorted(o["statement"] for o in result["obligations"]) == [
+        "A bank must credit compensation within five working days.", "A bank must pay ₹100 per day of delay."]
+    assert [r["reason"] for r in result["reconciliation"]["rejected_picks"]] == ["duplicate"]

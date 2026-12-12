@@ -1,0 +1,50 @@
+# LiteLLM proxy: the single gateway for every agent's model calls.
+#
+# Agents send OpenAI-style chat completions to http://<gateway>:4000/v1/chat/completions
+# with the gateway master key. Provider keys exist only in the gateway's environment.
+# Each agent has its own entry bound to its own provider key, so per-key quotas stay separate.
+# Change a model here, not in the agents' code; agents name the entry by model_name.
+#
+# Request fields pass through unchanged. While these entries front OpenRouter, run the
+# agents with LLM_API_STYLE=openrouter and CMA_LLM_API_STYLE=openrouter so they send
+# OpenRouter's own fields (max_tokens, reasoning, provider) exactly as in direct mode.
+# For a provider LiteLLM translates (OpenAI, Azure, Anthropic...), use the openai style.
+
+model_list:
+  # RIA. The name matches LLM_MODEL and LLM_TOKENIZER_MODEL, which RIA checks against
+  # its local tokenizer, so a model change here also needs a matching tokenizer.
+  - model_name: nvidia/nemotron-3.5-super-vl:free
+    litellm_params:
+      model: openrouter/nvidia/nemotron-3.5-super-vl:free
+      api_key: os.environ/OPENROUTER_RIA_KEY
+      timeout: 600            # above RIA's own wall-clock limit (LLM_TIMEOUT_SECONDS)
+
+  # CMA obligation-to-control mapping.
+  - model_name: cma-mapper
+    litellm_params:
+      model: openrouter/nvidia/nemotron-3.5-super-vl:free
+      api_key: os.environ/OPENROUTER_CMA_KEY
+      timeout: 120
+
+  # REA rule engineering.
+  - model_name: rea-engineer
+    litellm_params:
+      model: openrouter/nvidia/nemotron-3.5-super-vl:free
+      api_key: os.environ/OPENROUTER_REA_KEY
+      timeout: 300
+
+litellm_settings:
+  # Fail when a provider cannot honour a parameter (json_schema, reasoning) rather
+  # than silently dropping it: a weakened request lowers extraction quality.
+  drop_params: false
+  # The agents retry themselves; gateway retries would multiply quota use.
+  num_retries: 0
+  request_timeout: 600
+  # Prompts carry document text: no request/response logging callbacks by default.
+  turn_off_message_logging: true
+
+router_settings:
+  num_retries: 0
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

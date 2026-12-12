@@ -71,3 +71,26 @@ def test_list_item_after_finished_sentence_or_footer_stays_separate():
     result = clean([block(1, "2. Practices are listed below."), block(1, "Department of Supervision, Mumbai"),
                     block(2, "(c) Collecting instalments in advance.")])
     assert texts(result)[-1] == "(c) Collecting instalments in advance."
+
+
+def test_join_across_pages_records_where_each_page_starts():
+    result = clean([block(1, "(i) the bank shall update the information by making an appropriate"),
+                    block(2, "correction within thirty days.")])
+    joined, = result
+    second = joined["text"].index("correction")
+    assert joined["page"] == 1
+    assert [(s["start"], s["page"]) for s in joined["segments"]] == [(0, 1), (second, 2)]
+
+
+def test_open_clause_continues_onto_next_page_even_after_a_number():
+    result = clean([block(3, "(n) disputes for which no remedy has been provided under the Act of"),
+                    block(3, "2004, the Rules and CICRA,"), block(4, "2005, such disputes shall be settled by arbitration.")])
+    assert texts(result) == ["(n) disputes for which no remedy has been provided under the Act of 2004, the Rules and CICRA, "
+                             "2005, such disputes shall be settled by arbitration."]
+    assert [s["page"] for s in result[0]["segments"]] == [3, 4]
+
+
+def test_numbered_paragraph_after_unfinished_text_starts_a_new_block():
+    result = clean([block(4, "Yours faithfully, Chief General Manager"), block(4, "3. Banks shall comply.")])
+    assert texts(result) == ["Yours faithfully, Chief General Manager", "3. Banks shall comply."]
+    assert "segments" not in result[0]
