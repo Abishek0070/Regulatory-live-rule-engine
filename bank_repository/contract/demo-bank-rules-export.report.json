@@ -1,0 +1,441 @@
+{
+ "bank_id": "meridian-demo",
+ "checked_on": "2026-12-12",
+ "shape": "rules_with_linked_clauses",
+ "rules": [
+  {
+   "id": "ack-days",
+   "version": 1,
+   "system_id": "disputes",
+   "effective_from": "2025-04-01",
+   "effective_to": null,
+   "current": true,
+   "definition": {
+    "op": "lte",
+    "field": "ack_days",
+    "value": 2
+   },
+   "definition_sha256": "03a800330e932444b29a3ad081e65a7996e5a290051207c7dde62d82b7093c7a",
+   "states": {
+    "stored_in_library": true,
+    "registry": "PENDING (unchanged by this export)",
+    "in_force": "not established by this export"
+   },
+   "clauses": [
+    {
+     "document_id": "DISPUTE",
+     "version": 1,
+     "id": "ack",
+     "parent_id": null,
+     "heading": "ack",
+     "body": "Acknowledge each card dispute within two business days.",
+     "conditions": [],
+     "exceptions": []
+    }
+   ],
+   "findings": [
+    "hash matches the repository fixture"
+   ],
+   "problems": [],
+   "registry": {
+    "version": 1,
+    "source": "REPOSITORY_FIXTURE",
+    "sha256": "03a800330e932444b29a3ad081e65a7996e5a290051207c7dde62d82b7093c7a",
+    "operation": "dispute.ack_sla",
+    "scope": "DISPUTE v1 ack: acknowledge each card dispute within two business days (ack_days <= 2). Field: card_dispute_sla.ack_days."
+   },
+   "contract": {
+    "operation": "dispute.ack_sla",
+    "field": "card_dispute_sla.ack_days",
+    "pg_type": "integer"
+   }
+  },
+  {
+   "id": "channel-cap",
+   "version": 1,
+   "system_id": "gateway",
+   "effective_from": "2025-04-01",
+   "effective_to": null,
+   "current": true,
+   "definition": {
+    "op": "lte",
+    "field": "amount_inr",
+    "value": 75000
+   },
+   "definition_sha256": "926c05a2839175eeba9c6111b7e9e60452961bb486a08e80c04239892de75ed2",
+   "states": {
+    "stored_in_library": true,
+    "registry": "PENDING (unchanged by this export)",
+    "in_force": "not established by this export"
+   },
+   "clauses": [
+    {
+     "document_id": "CHANNEL-SOP",
+     "version": 1,
+     "id": "cap",
+     "parent_id": null,
+     "heading": "cap",
+     "body": "The channel processor applies a separate cap of INR 75,000 to domestic mobile transfers.",
+     "conditions": [],
+     "exceptions": []
+    }
+   ],
+   "findings": [
+    "hash matches the repository fixture"
+   ],
+   "problems": [],
+   "registry": {
+    "version": 1,
+    "source": "REPOSITORY_FIXTURE",
+    "sha256": "926c05a2839175eeba9c6111b7e9e60452961bb486a08e80c04239892de75ed2",
+    "operation": "payment.release",
+    "scope": "CHANNEL-SOP v1 cap: the channel processor applies a separate cap of INR 75,000 to domestic mobile transfers (amount_inr <= 75000). No retail qualifier. Fields: payments.origin_channel = MOBILE, payments.transaction_scope = DOMESTIC, payments.amount_inr."
+   },
+   "contract": {
+    "operation": "payment.release",
+    "field": "payments.amount_inr",
+    "pg_type": "numeric"
+   }
+  },
+  {
+   "id": "grievance-ack",
+   "version": 1,
+   "system_id": "grievances",
+   "effective_from": "2025-07-01",
+   "effective_to": null,
+   "current": true,
+   "definition": {
+    "op": "lte",
+    "field": "ack_business_days",
+    "value": 1
+   },
+   "definition_sha256": "f5f8c8d0e0e82395f0cce14302970adb069b67c34aece2ade48bbaff654dec59",
+   "states": {
+    "stored_in_library": true,
+    "registry": "PENDING (unchanged by this export)",
+    "in_force": "not established by this export"
+   },
+   "clauses": [
+    {
+     "document_id": "GRIEVANCE",
+     "version": 1,
+     "id": "ack",
+     "parent_id": "scope",
+     "heading": "Acknowledgement",
+     "body": "Acknowledge retail complaints within one business day of receipt.",
+     "conditions": [
+      "A complaint ticket has been opened."
+     ],
+     "exceptions": []
+    }
+   ],
+   "findings": [],
+   "problems": [],
+   "registry": {
+    "version": 1,
+    "source": "USER_REPORTED",
+    "sha256": null,
+    "operation": "grievance.sla",
+    "scope": "User-reported: retail complaints must be acknowledged within one business day (ack_business_days <= 1). Fields: grievance_sla.customer_segment = RETAIL, grievance_sla.ack_business_days."
+   },
+   "contract": {
+    "operation": "grievance.sla",
+    "field": "grievance_sla.ack_business_days",
+    "pg_type": "integer"
+   }
+  },
+  {
+   "id": "grievance-escalation",
+   "version": 1,
+   "system_id": "grievances",
+   "effective_from": "2025-07-01",
+   "effective_to": null,
+   "current": true,
+   "definition": {
+    "op": "lte",
+    "field": "escalation_business_days",
+    "value": 2
+   },
+   "definition_sha256": "fbe003b45a798a0b37a7d8e41f65713d34a44854a06b6657c02d7a8cd9c42ad9",
+   "states": {
+    "stored_in_library": true,
+    "registry": "PENDING (unchanged by this export)",
+    "in_force": "not established by this export"
+   },
+   "clauses": [
+    {
+     "document_id": "GRIEVANCE",
+     "version": 1,
+     "id": "escalation",
+     "parent_id": "scope",
+     "heading": "Escalation",
+     "body": "Escalate unresolved high-priority complaints to the service duty manager within two business days.",
+     "conditions": [
+      "The complaint is marked high priority and remains unresolved."
+     ],
+     "exceptions": []
+    }
+   ],
+   "findings": [],
+   "problems": [],
+   "registry": {
+    "version": 1,
+    "source": "USER_REPORTED",
+    "sha256": null,
+    "operation": "grievance.sla",
+    "scope": "User-reported: unresolved high-priority complaints must be escalated within two business days (escalation_business_days <= 2). Fields: grievance_sla.escalation_applicable, grievance_sla.escalation_business_days."
+   },
+   "contract": {
+    "operation": "grievance.sla",
+    "field": "grievance_sla.escalation_business_days",
+    "pg_type": "integer"
+   }
+  },
+  {
+   "id": "liquidity-reviewed",
+   "version": 1,
+   "system_id": "liquidity",
+   "effective_from": "2025-07-01",
+   "effective_to": null,
+   "current": true,
+   "definition": {
+    "op": "eq",
+    "field": "reviewed_same_business_day",
+    "value": true
+   },
+   "definition_sha256": "51443a36272d2341c153f4683f00e84c6aefee27143c93248c7d48a97c01fe52",
+   "states": {
+    "stored_in_library": true,
+    "registry": "PENDING (unchanged by this export)",
+    "in_force": "not established by this export"
+   },
+   "clauses": [
+    {
+     "document_id": "LIQUIDITY",
+     "version": 1,
+     "id": "review",
+     "parent_id": "scope",
+     "heading": "Daily review",
+     "body": "Record treasury review of the daily liquidity buffer before the end of the same business day.",
+     "conditions": [
+      "A daily buffer calculation exists."
+     ],
+     "exceptions": []
+    }
+   ],
+   "findings": [],
+   "problems": [],
+   "registry": {
+    "version": 1,
+    "source": "USER_REPORTED",
+    "sha256": null,
+    "operation": "liquidity.daily_review",
+    "scope": "User-reported: treasury must review the daily liquidity buffer within the same business day (reviewed_same_business_day = true). Field: liquidity_review_status.reviewed_same_business_day."
+   },
+   "contract": {
+    "operation": "liquidity.daily_review",
+    "field": "liquidity_review_status.reviewed_same_business_day",
+    "pg_type": "boolean"
+   }
+  },
+  {
+   "id": "mobile-cap",
+   "version": 1,
+   "system_id": "gateway",
+   "effective_from": "2025-04-01",
+   "effective_to": null,
+   "current": true,
+   "definition": {
+    "op": "lte",
+    "field": "amount_inr",
+    "value": 100000
+   },
+   "definition_sha256": "f210251053e3ec4600850bf7b6949917a5d5593c99964a2141a1a8a3e49f688b",
+   "states": {
+    "stored_in_library": true,
+    "registry": "PENDING (unchanged by this export)",
+    "in_force": "not established by this export"
+   },
+   "clauses": [
+    {
+     "document_id": "TRANSFER",
+     "version": 2,
+     "id": "limits",
+     "parent_id": "scope",
+     "heading": "limits",
+     "body": "Apply the configured domestic mobile transfer cap.",
+     "conditions": [
+      "The transaction originates in the mobile channel."
+     ],
+     "exceptions": [
+      "Branch transfers use separate controls."
+     ]
+    }
+   ],
+   "findings": [
+    "hash matches the repository fixture"
+   ],
+   "problems": [],
+   "registry": {
+    "version": 1,
+    "source": "REPOSITORY_FIXTURE",
+    "sha256": "f210251053e3ec4600850bf7b6949917a5d5593c99964a2141a1a8a3e49f688b",
+    "operation": "payment.release",
+    "scope": "TRANSFER v2 limits (parent: scope): retail domestic mobile transfers, configured cap INR 100,000 (amount_inr <= 100000). Exception: branch transfers use separate controls. Fields: customers.segment = RETAIL, payments.origin_channel = MOBILE, payments.transaction_scope = DOMESTIC, payments.amount_inr."
+   },
+   "contract": {
+    "operation": "payment.release",
+    "field": "payments.amount_inr",
+    "pg_type": "numeric"
+   }
+  },
+  {
+   "id": "pre-release",
+   "version": 1,
+   "system_id": "screen",
+   "effective_from": "2025-04-01",
+   "effective_to": null,
+   "current": true,
+   "definition": {
+    "op": "eq",
+    "field": "screened",
+    "value": true
+   },
+   "definition_sha256": "c57767017ffd2d4976f5f9db193ccf6574c9b688751535ca41db5501eb9784b4",
+   "states": {
+    "stored_in_library": true,
+    "registry": "PENDING (unchanged by this export)",
+    "in_force": "not established by this export"
+   },
+   "clauses": [
+    {
+     "document_id": "SCREEN",
+     "version": 1,
+     "id": "check",
+     "parent_id": null,
+     "heading": "check",
+     "body": "Domestic transfers must be screened before release.",
+     "conditions": [],
+     "exceptions": []
+    }
+   ],
+   "findings": [
+    "hash matches the repository fixture"
+   ],
+   "problems": [],
+   "registry": {
+    "version": 1,
+    "source": "REPOSITORY_FIXTURE",
+    "sha256": "c57767017ffd2d4976f5f9db193ccf6574c9b688751535ca41db5501eb9784b4",
+    "operation": "payment.release",
+    "scope": "SCREEN v1 check: domestic transfers must be screened before release (screened = true). Fields: payments.transaction_scope = DOMESTIC, payments.screened."
+   },
+   "contract": {
+    "operation": "payment.release",
+    "field": "payments.screened",
+    "pg_type": "boolean"
+   }
+  },
+  {
+   "id": "prepayment-charge-block",
+   "version": 1,
+   "system_id": "loan-servicing",
+   "effective_from": "2026-01-01",
+   "effective_to": null,
+   "current": true,
+   "definition": {
+    "op": "eq",
+    "field": "eligible_personal_floating_rate_prepayment_charge_inr",
+    "value": 0
+   },
+   "definition_sha256": "c139ce0e85a1e16928dc74b73d024397638d531c04f87845cc143f0b179eb8b8",
+   "states": {
+    "stored_in_library": true,
+    "registry": "PENDING (unchanged by this export)",
+    "in_force": "not established by this export"
+   },
+   "clauses": [
+    {
+     "document_id": "PREPAY-DEMO",
+     "version": 1,
+     "id": "fee-block",
+     "parent_id": null,
+     "heading": "Floating-rate personal loan pre-payment charge block",
+     "body": "The Loan Servicing Engine blocks pre-payment charges on floating-rate personal loans granted to individuals for non-business purposes. This applies to partial and full pre-payments regardless of funding source or co-borrower status, with no minimum lock-in, for loans sanctioned or renewed from 1 January 2026.",
+     "conditions": [],
+     "exceptions": []
+    }
+   ],
+   "findings": [],
+   "problems": [],
+   "registry": {
+    "version": 1,
+    "source": "USER_REPORTED",
+    "sha256": null,
+    "operation": "loan.prepayment_charge",
+    "scope": "User-reported: no prepayment charge on eligible floating-rate personal loans to individuals for non-business purposes, subject to the documented applicability conditions (eligible_personal_floating_rate_prepayment_charge_inr = 0). Fields: prepayment_charge_check.charge_rule_applicable, prepayment_charge_check.eligible_personal_floating_rate_prepayment_charge_inr."
+   },
+   "contract": {
+    "operation": "loan.prepayment_charge",
+    "field": "prepayment_charge_check.eligible_personal_floating_rate_prepayment_charge_inr",
+    "pg_type": "numeric"
+   }
+  },
+  {
+   "id": "prepayment-disclosure-check",
+   "version": 1,
+   "system_id": "loan-origination",
+   "effective_from": "2026-01-01",
+   "effective_to": null,
+   "current": true,
+   "definition": {
+    "op": "eq",
+    "field": "prepayment_terms_disclosed_in_sanction_and_agreement",
+    "value": true
+   },
+   "definition_sha256": "57265466ce5a37ced3d8fa78116e16d87a5bb2c7aa21f91be6bc9f094b2f40ab",
+   "states": {
+    "stored_in_library": true,
+    "registry": "PENDING (unchanged by this export)",
+    "in_force": "not established by this export"
+   },
+   "clauses": [
+    {
+     "document_id": "PREPAY-DEMO",
+     "version": 1,
+     "id": "disclosure",
+     "parent_id": null,
+     "heading": "Pre-payment charge disclosure checklist",
+     "body": "Loan Operations verifies disclosure of pre-payment charges in the sanction letter and loan agreement. The workflow has no check for disclosure in the Key Facts Statement when required.",
+     "conditions": [],
+     "exceptions": []
+    }
+   ],
+   "findings": [],
+   "problems": [],
+   "registry": {
+    "version": 1,
+    "source": "USER_REPORTED",
+    "sha256": null,
+    "operation": "loan.disbursement",
+    "scope": "User-reported: prepayment terms disclosed in both the sanction letter and the loan agreement (prepayment_terms_disclosed_in_sanction_and_agreement = true). The workflow has no KFS check (a known gap; KFS fields are contracted for a future rule). Field: loan_disclosure_status.prepayment_terms_disclosed_in_sanction_and_agreement."
+   },
+   "contract": {
+    "operation": "loan.disbursement",
+    "field": "loan_disclosure_status.prepayment_terms_disclosed_in_sanction_and_agreement",
+    "pg_type": "boolean"
+   }
+  }
+ ],
+ "problems": [],
+ "gaps": [
+  "the export carries no document, document-version, system or department rows: their metadata (kind, title, version dates, system names, departments) must come from the bank",
+  "clause GRIEVANCE v1 ack has parent 'scope', which the export does not include",
+  "clause GRIEVANCE v1 escalation has parent 'scope', which the export does not include",
+  "clause LIQUIDITY v1 review has parent 'scope', which the export does not include",
+  "clause TRANSFER v2 limits has parent 'scope', which the export does not include"
+ ],
+ "enforcement": "The export shows what bank.rules stores. It does not show that any rule is enforced: every control stays PENDING in the registry until its evidence exists, and IN_FORCE is only what ARA put in force on a bank instance through a signed release.",
+ "ok": true,
+ "export_sha256": "9d1e3e017cac020b8c53d0a6660cee0ba3aef9765a3a00aca78e81a937fbf9d5"
+}

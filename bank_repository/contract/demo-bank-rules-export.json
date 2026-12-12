@@ -1,0 +1,246 @@
+[
+  {
+    "bank_id": "meridian-demo",
+    "id": "ack-days",
+    "version": 1,
+    "system_id": "disputes",
+    "effective_from": "2025-04-01",
+    "effective_to": null,
+    "definition": {
+      "op": "lte",
+      "field": "ack_days",
+      "value": 2
+    },
+    "linked_clauses": [
+      {
+        "id": "ack",
+        "body": "Acknowledge each card dispute within two business days.",
+        "bank_id": "meridian-demo",
+        "heading": "ack",
+        "version": 1,
+        "parent_id": null,
+        "conditions": [],
+        "exceptions": [],
+        "document_id": "DISPUTE"
+      }
+    ]
+  },
+  {
+    "bank_id": "meridian-demo",
+    "id": "channel-cap",
+    "version": 1,
+    "system_id": "gateway",
+    "effective_from": "2025-04-01",
+    "effective_to": null,
+    "definition": {
+      "op": "lte",
+      "field": "amount_inr",
+      "value": 75000
+    },
+    "linked_clauses": [
+      {
+        "id": "cap",
+        "body": "The channel processor applies a separate cap of INR 75,000 to domestic mobile transfers.",
+        "bank_id": "meridian-demo",
+        "heading": "cap",
+        "version": 1,
+        "parent_id": null,
+        "conditions": [],
+        "exceptions": [],
+        "document_id": "CHANNEL-SOP"
+      }
+    ]
+  },
+  {
+    "bank_id": "meridian-demo",
+    "id": "grievance-ack",
+    "version": 1,
+    "system_id": "grievances",
+    "effective_from": "2025-07-01",
+    "effective_to": null,
+    "definition": {
+      "op": "lte",
+      "field": "ack_business_days",
+      "value": 1
+    },
+    "linked_clauses": [
+      {
+        "id": "ack",
+        "body": "Acknowledge retail complaints within one business day of receipt.",
+        "bank_id": "meridian-demo",
+        "heading": "Acknowledgement",
+        "version": 1,
+        "parent_id": "scope",
+        "conditions": [
+          "A complaint ticket has been opened."
+        ],
+        "exceptions": [],
+        "document_id": "GRIEVANCE"
+      }
+    ]
+  },
+  {
+    "bank_id": "meridian-demo",
+    "id": "grievance-escalation",
+    "version": 1,
+    "system_id": "grievances",
+    "effective_from": "2025-07-01",
+    "effective_to": null,
+    "definition": {
+      "op": "lte",
+      "field": "escalation_business_days",
+      "value": 2
+    },
+    "linked_clauses": [
+      {
+        "id": "escalation",
+        "body": "Escalate unresolved high-priority complaints to the service duty manager within two business days.",
+        "bank_id": "meridian-demo",
+        "heading": "Escalation",
+        "version": 1,
+        "parent_id": "scope",
+        "conditions": [
+          "The complaint is marked high priority and remains unresolved."
+        ],
+        "exceptions": [],
+        "document_id": "GRIEVANCE"
+      }
+    ]
+  },
+  {
+    "bank_id": "meridian-demo",
+    "id": "liquidity-reviewed",
+    "version": 1,
+    "system_id": "liquidity",
+    "effective_from": "2025-07-01",
+    "effective_to": null,
+    "definition": {
+      "op": "eq",
+      "field": "reviewed_same_business_day",
+      "value": true
+    },
+    "linked_clauses": [
+      {
+        "id": "review",
+        "body": "Record treasury review of the daily liquidity buffer before the end of the same business day.",
+        "bank_id": "meridian-demo",
+        "heading": "Daily review",
+        "version": 1,
+        "parent_id": "scope",
+        "conditions": [
+          "A daily buffer calculation exists."
+        ],
+        "exceptions": [],
+        "document_id": "LIQUIDITY"
+      }
+    ]
+  },
+  {
+    "bank_id": "meridian-demo",
+    "id": "mobile-cap",
+    "version": 1,
+    "system_id": "gateway",
+    "effective_from": "2025-04-01",
+    "effective_to": null,
+    "definition": {
+      "op": "lte",
+      "field": "amount_inr",
+      "value": 100000
+    },
+    "linked_clauses": [
+      {
+        "id": "limits",
+        "body": "Apply the configured domestic mobile transfer cap.",
+        "bank_id": "meridian-demo",
+        "heading": "limits",
+        "version": 2,
+        "parent_id": "scope",
+        "conditions": [
+          "The transaction originates in the mobile channel."
+        ],
+        "exceptions": [
+          "Branch transfers use separate controls."
+        ],
+        "document_id": "TRANSFER"
+      }
+    ]
+  },
+  {
+    "bank_id": "meridian-demo",
+    "id": "pre-release",
+    "version": 1,
+    "system_id": "screen",
+    "effective_from": "2025-04-01",
+    "effective_to": null,
+    "definition": {
+      "op": "eq",
+      "field": "screened",
+      "value": true
+    },
+    "linked_clauses": [
+      {
+        "id": "check",
+        "body": "Domestic transfers must be screened before release.",
+        "bank_id": "meridian-demo",
+        "heading": "check",
+        "version": 1,
+        "parent_id": null,
+        "conditions": [],
+        "exceptions": [],
+        "document_id": "SCREEN"
+      }
+    ]
+  },
+  {
+    "bank_id": "meridian-demo",
+    "id": "prepayment-charge-block",
+    "version": 1,
+    "system_id": "loan-servicing",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "definition": {
+      "op": "eq",
+      "field": "eligible_personal_floating_rate_prepayment_charge_inr",
+      "value": 0
+    },
+    "linked_clauses": [
+      {
+        "id": "fee-block",
+        "body": "The Loan Servicing Engine blocks pre-payment charges on floating-rate personal loans granted to individuals for non-business purposes. This applies to partial and full pre-payments regardless of funding source or co-borrower status, with no minimum lock-in, for loans sanctioned or renewed from 1 January 2026.",
+        "bank_id": "meridian-demo",
+        "heading": "Floating-rate personal loan pre-payment charge block",
+        "version": 1,
+        "parent_id": null,
+        "conditions": [],
+        "exceptions": [],
+        "document_id": "PREPAY-DEMO"
+      }
+    ]
+  },
+  {
+    "bank_id": "meridian-demo",
+    "id": "prepayment-disclosure-check",
+    "version": 1,
+    "system_id": "loan-origination",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "definition": {
+      "op": "eq",
+      "field": "prepayment_terms_disclosed_in_sanction_and_agreement",
+      "value": true
+    },
+    "linked_clauses": [
+      {
+        "id": "disclosure",
+        "body": "Loan Operations verifies disclosure of pre-payment charges in the sanction letter and loan agreement. The workflow has no check for disclosure in the Key Facts Statement when required.",
+        "bank_id": "meridian-demo",
+        "heading": "Pre-payment charge disclosure checklist",
+        "version": 1,
+        "parent_id": null,
+        "conditions": [],
+        "exceptions": [],
+        "document_id": "PREPAY-DEMO"
+      }
+    ]
+  }
+]
