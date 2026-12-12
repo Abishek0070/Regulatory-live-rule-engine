@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 import pytest
 
 from logging_and_traceability.audit import timeline, log_entries, workflows_for_correlation
-from logging_and_traceability.logger import safe_text, write
+from logging_and_traceability.logger import safe_service, safe_text, write
 from logging_and_traceability.tracer import bind_trace, record, span, trace_id
 from workflow_events import emit
 
@@ -65,6 +65,7 @@ def test_invalid_ids_are_ignored_without_database_use(monkeypatch, tmp_path):
     key = uuid4()
     assert trace_id(key, "bad-id") == str(key)
     assert safe_text("token=abc123") == "[REDACTED]"
+    assert safe_service("sk_abcdefghijklmnopqrstuvwxyz") == "PRISM"
 
 
 def test_local_trace_endpoint_uses_only_local_events(monkeypatch, tmp_path):
@@ -188,3 +189,44 @@ def test_failed_span_records_sanitized_failure_and_duration(monkeypatch, tmp_pat
     assert row["error"] == "ValueError"
     assert row["duration_ms"] >= 0
     assert "123456789" not in json.dumps(row)
+
+
+def test_future_agents_share_store_and_keep_sanitized_metadata(monkeypatch, tmp_path):
+    key, correlation = uuid4(), uuid4()
+    monkeypatch.setenv("WORKFLOW_EVENT_DB", str(tmp_path / "events.sqlite"))
+    with bind_trace(key, correlation):
+        record("Agent3", "screening_failed", key, status="failed",
+               error=ValueError("password=secret"),
+               metadata={"retry_attempt": 2, "reason_code": "MODEL_LIMIT",
+                         "document": "account 123456789", "retry_after_ms": -1})
+        record("Agent4", "review_retry", key, status="retry",
+               metadata={"retry_attempt": 1, "operation": "REVIEW"})
+    rows = timeline(key)
+    assert [row["agent"] for row in rows] == ["Agent3", "Agent4"]
+    assert all(row["correlation_id"] == str(correlation) for row in rows)
+    assert rows[0]["metadata"] == {"retry_attempt": 2, "reason_code": "MODEL_LIMIT"}
+    assert rows[1]["metadata"] == {"retry_attempt": 1, "operation": "REVIEW"}
+    logs = log_entries(key)
+    assert [row["service"] for row in logs] == ["Agent3", "Agent4"]
+    assert logs[0]["metadata"] == rows[0]["metadata"]
+    assert "123456789" not in json.dumps(rows + logs)
+    assert "secret" not in json.dumps(rows + logs)
+
+
+def test_unknown_legacy_and_malformed_optional_data_are_isolated(monkeypatch, tmp_path):
+    key = uuid4()
+    monkeypatch.setenv("WORKFLOW_EVENT_DB", str(tmp_path / "events.sqlite"))
+    emit("FutureAgent", "work_completed", "old untrusted detail password=secret", key=key)
+    emit("bad agent token=secret", "work_failed",
+         json.dumps({"format": "prism.trace.v1", "metadata": ["bad"],
+                     "status": ["bad"], "evidence_refs": {"not": "a list"},
+                     "log": {"severity": ["bad"]}}), key=key)
+    record("Agent4", "review_completed", key, status="success",
+           metadata={"retry_attempt": "bad", "reason_code": "token=secret"})
+    rows = timeline(key)
+    assert [row["agent"] for row in rows] == ["FutureAgent", "PRISM", "Agent4"]
+    assert [row["status"] for row in rows] == ["success", "failed", "success"]
+    assert rows[1]["metadata"] == {}
+    assert rows[2]["metadata"] == {}
+    assert len(log_entries(key)) == 3
+    assert "token=secret" not in json.dumps(rows + log_entries(key))

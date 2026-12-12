@@ -5,11 +5,19 @@ import re
 from contextlib import closing
 from datetime import datetime, timedelta
 
-from .logger import safe_id
+from .logger import safe_id, safe_metadata, safe_service
 
 _STATUSES = {"success", "failed", "pending", "review", "retry"}
 _REFERENCE = re.compile(r"^[A-Za-z0-9_:/#.-]{1,120}$")
 _ENVELOPE = "prism.trace.v1"
+
+
+def _safe_duration(value):
+    try:
+        number = float(value)
+        return round(number, 2) if 0 <= number < 1e9 else None
+    except (TypeError, ValueError, OverflowError):
+        return None
 
 
 def _safe_reference(ref):
@@ -18,16 +26,17 @@ def _safe_reference(ref):
 
 
 def encode(*, correlation_id, status, task_id=None, duration_ms=None,
-           error=None, evidence_refs=(), log=None):
-    references = [ref for ref in evidence_refs if _safe_reference(ref)]
+           error=None, evidence_refs=(), log=None, metadata=None):
+    references = [ref for ref in evidence_refs if _safe_reference(ref)] if isinstance(evidence_refs, (list, tuple)) else []
     return json.dumps({
         "format": _ENVELOPE, "correlation_id": safe_id(correlation_id),
-        "task_id": safe_id(task_id), "status": status if status in _STATUSES else "pending",
-        "duration_ms": round(max(0, float(duration_ms)), 2) if duration_ms is not None else None,
+        "task_id": safe_id(task_id), "status": status if isinstance(status, str) and status in _STATUSES else "pending",
+        "duration_ms": _safe_duration(duration_ms),
         "error": (type(error).__name__ if isinstance(error, BaseException) else error
                   if isinstance(error, str) and re.fullmatch(r"[A-Z][A-Z0-9_]{0,79}", error)
                   else "[REDACTED]" if error is not None else None),
         "evidence_refs": references[:25],
+        "metadata": safe_metadata(metadata),
         "log": log if isinstance(log, dict) else None,
     }, separators=(",", ":"))
 
@@ -44,11 +53,11 @@ def decode(row, workflow_id):
             pass
     stage = row["stage"] if isinstance(row["stage"], str) and re.fullmatch(r"[a-z][a-z0-9_]{0,79}", row["stage"]) else "unknown_event"
     status = metadata.get("status")
-    if status not in _STATUSES:
-        status = ("failed" if stage in {"failed", "ria_error", "ria_stopped", "rejected"}
+    if not isinstance(status, str) or status not in _STATUSES:
+        status = ("failed" if stage in {"failed", "ria_error", "ria_stopped", "rejected"} or stage.endswith(("_failed", "_error", "_stopped", "_rejected"))
                   else "retry" if "retry" in stage
                   else "review" if stage in {"awaiting_approval", "review_requested"}
-                  else "success" if stage in {"completed", "approved", "reviewed"}
+                  else "success" if stage in {"completed", "approved", "reviewed"} or stage.endswith(("_completed", "_approved", "_reviewed"))
                   else "pending")
     duration = metadata.get("duration_ms")
     references = metadata.get("evidence_refs", [])
@@ -56,14 +65,15 @@ def decode(row, workflow_id):
         "id": row["id"], "workflow_id": safe_id(workflow_id),
         "correlation_id": safe_id(metadata.get("correlation_id")) or safe_id(workflow_id),
         "task_id": safe_id(metadata.get("task_id")),
-        "agent": row["agent"] if row["agent"] in {"RIA", "Orchestrator", "CMA"} else "PRISM", "event": stage, "status": status,
+        "agent": safe_service(row.get("agent")), "event": stage, "status": status,
         "at": row["at"],
-        "duration_ms": duration if isinstance(duration, (int, float)) and 0 <= duration < 1e9 else None,
+        "duration_ms": _safe_duration(duration),
         "error": metadata["error"] if isinstance(metadata.get("error"), str)
         and (re.fullmatch(r"[A-Z][A-Z0-9_]{0,79}", metadata["error"])
              or re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,70}(?:Error|Exception)", metadata["error"])) else None,
         "evidence_refs": [ref for ref in references[:25] if _safe_reference(ref)]
         if isinstance(references, list) else [],
+        "metadata": safe_metadata(metadata.get("metadata")),
         # Legacy detail may contain arbitrary text. Never return it to the audit view.
         "detail": None,
     }
@@ -98,7 +108,7 @@ def log_entries(workflow_id):
             except (TypeError, ValueError):
                 pass
             fallback_level = "ERROR" if event["status"] == "failed" else "WARNING" if event["status"] == "retry" else "INFO"
-            level = log.get("severity") if log.get("severity") in {"DEBUG", "INFO", "WARNING", "ERROR"} else fallback_level
+            level = log.get("severity") if isinstance(log.get("severity"), str) and log.get("severity") in {"DEBUG", "INFO", "WARNING", "ERROR"} else fallback_level
             timestamp = None
             try:
                 candidate = datetime.fromisoformat(log.get("timestamp", ""))
@@ -113,6 +123,7 @@ def log_entries(workflow_id):
                 "task_id": event["task_id"], "status": event["status"],
                 "duration_ms": event["duration_ms"], "error": event["error"],
                 "evidence_refs": event["evidence_refs"],
+                "metadata": event["metadata"],
             })
         cursor = batch[-1]["id"]
     return result

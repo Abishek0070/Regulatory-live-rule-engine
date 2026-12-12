@@ -5,7 +5,7 @@ from contextvars import ContextVar
 from time import monotonic
 
 from .audit import encode
-from .logger import safe_id, write
+from .logger import safe_id, safe_service, write
 
 _correlation = ContextVar("prism_correlation_id", default=None)
 
@@ -24,20 +24,22 @@ def bind_trace(workflow_id, correlation_id=None):
 
 
 def record(service, event, workflow_id, *, correlation_id=None, task_id=None,
-           status="pending", duration_ms=None, error=None, evidence_refs=()):
+           status="pending", duration_ms=None, error=None, evidence_refs=(), metadata=None):
     """The existing SQLite events table remains the sole audit store."""
     key = safe_id(workflow_id)
     if key is None:
         return
     correlation = trace_id(key, correlation_id)
+    service = safe_service(service)
     log = write("ERROR" if status == "failed" else "WARNING" if status == "retry" else "INFO",
                 service, event, workflow_id=key, correlation_id=correlation, task_id=task_id,
-                status=status, duration_ms=duration_ms, error=error)
+                status=status, duration_ms=duration_ms, error=error, metadata=metadata)
     try:
         from workflow_events import emit
         emit(service, event, encode(correlation_id=correlation, status=status,
                                    task_id=task_id, duration_ms=duration_ms,
-                                   error=error, evidence_refs=evidence_refs, log=log), key=key)
+                                   error=error, evidence_refs=evidence_refs, log=log,
+                                   metadata=metadata), key=key)
     except Exception:
         pass
 
