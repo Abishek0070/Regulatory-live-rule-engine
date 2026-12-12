@@ -1,0 +1,178 @@
+{
+  "description": "Demo Bank established rules before any PRISM release (local, synthetic). Only control pre-release v1 is enforced. The mobile-transfer caps mobile-cap (INR 1,00,000) and channel-cap (INR 75,000) are NOT enforced here: which cap binds is open decision D12, kept as an ARA assurance example. fields: the bank's payment.release field contract (bank_assurance v1, migration 004).",
+  "bank_id": "meridian-demo",
+  "contract_version": 1,
+  "rules": [
+    {
+      "operation": "payment.release",
+      "rule_id": "pre-release",
+      "version": 1,
+      "document": {
+        "dsl_schema_version": "1.0",
+        "rule": {
+          "rule_id": "pre-release",
+          "version": 1,
+          "status": "DRAFT",
+          "classification": "NEW",
+          "parent_rule": null,
+          "metadata": {
+            "name": "SCREEN v1: domestic payments are screened before release",
+            "description": "Bank baseline of control pre-release v1: do not release a domestic payment whose sanctions screening has no final result.",
+            "effective_date": "2025-01-01",
+            "severity": "High",
+            "priority": 5
+          },
+          "conditions": {
+            "type": "group",
+            "logical_operator": "AND",
+            "children": [
+              {
+                "type": "condition",
+                "field": "payments.transaction_scope",
+                "operator": "EQ",
+                "value": "DOMESTIC"
+              },
+              {
+                "type": "condition",
+                "field": "payments.screened",
+                "operator": "EQ",
+                "value": false
+              }
+            ]
+          },
+          "actions": [
+            {
+              "action_type": "BLOCK",
+              "parameters": {}
+            }
+          ],
+          "configuration": {
+            "enabled": true
+          },
+          "traceability": {
+            "obligation_id": "control:pre-release:v1",
+            "regulatory_source": {
+              "document_id": "SCREEN",
+              "clause_id": "v1"
+            },
+            "evidence_references": [
+              "rule:pre-release:v1"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "fields": [
+    {
+      "operation": "payment.release",
+      "field": "customers.kyc_status",
+      "pg_type": "text",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "FULL, MINIMUM, PENDING, EXPIRED",
+      "units": null
+    },
+    {
+      "operation": "payment.release",
+      "field": "customers.pan_verified",
+      "pg_type": "boolean",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "true, false",
+      "units": null
+    },
+    {
+      "operation": "payment.release",
+      "field": "customers.segment",
+      "pg_type": "text",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "RETAIL, SME",
+      "units": null
+    },
+    {
+      "operation": "payment.release",
+      "field": "payments.amount_inr",
+      "pg_type": "numeric",
+      "numeric_scale": 2,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "0.01 to 9999999999999999.99",
+      "units": "INR"
+    },
+    {
+      "operation": "payment.release",
+      "field": "payments.currency",
+      "pg_type": "text",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "ISO 4217; INR when DOMESTIC",
+      "units": null
+    },
+    {
+      "operation": "payment.release",
+      "field": "payments.new_payee",
+      "pg_type": "boolean",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "true, false",
+      "units": null
+    },
+    {
+      "operation": "payment.release",
+      "field": "payments.origin_channel",
+      "pg_type": "text",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "MOBILE, INTERNET, BRANCH, ATM, API",
+      "units": null
+    },
+    {
+      "operation": "payment.release",
+      "field": "payments.rail",
+      "pg_type": "text",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "UPI, IMPS, NEFT, RTGS, SWIFT, INTERNAL, CASH",
+      "units": null
+    },
+    {
+      "operation": "payment.release",
+      "field": "payments.screened",
+      "pg_type": "boolean",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "true, false",
+      "units": null
+    },
+    {
+      "operation": "payment.release",
+      "field": "payments.screening_result",
+      "pg_type": "text",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "NOT_STARTED, PENDING, CLEAR, HIT",
+      "units": null
+    },
+    {
+      "operation": "payment.release",
+      "field": "payments.transaction_scope",
+      "pg_type": "text",
+      "numeric_scale": null,
+      "null_meaning": "NEVER_NULL",
+      "applicability_field": null,
+      "allowed_values": "DOMESTIC, INTERNATIONAL",
+      "units": null
+    }
+  ]
+}

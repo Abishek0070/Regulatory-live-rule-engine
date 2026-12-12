@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123a32"><title>Demo Bank</title><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/operations.js"></script><script defer src="/assets/app.js"></script></head>
+<body>
+<aside class="sidebar">
+  <a href="#overview" class="brand" aria-label="Demo Bank home"><span class="brand-name">DEMO<br>BANK</span></a>
+  <div class="workspace-label">YOUR WORKSPACE</div>
+  <nav aria-label="Main navigation">
+    <a href="#overview" data-view="overview"><span class="nav-icon">◉</span>Live operations</a>
+    <a href="#transactions" data-view="transactions"><span class="nav-icon">⇄</span>Transactions</a>
+    <a href="#accounts" data-view="accounts"><span class="nav-icon">▤</span>Accounts</a>
+    <div class="workspace-label control-label">PRISM CONTROLS</div>
+    <a href="#regulatory" data-view="regulatory"><span class="nav-icon">⌘</span>Regulatory engines</a>
+    <a href="#payments" data-view="payments"><span class="nav-icon">↗</span>Test one payment</a>
+    <a href="#operations" data-view="operations"><span class="nav-icon">▦</span>Banking operations</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="sandbox-card"><span class="status-dot"></span> A safe place to demonstrate<p>Fictional accounts.<br>Two real bank engines.</p><span id="side-mode">Loading…</span></div><div class="profile"><span class="avatar mint">BA</span><div>Demo workspace<small>Local presentation access</small></div></div></div>
+</aside>
+<div class="app-shell">
+  <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><span class="pill neutral"><span class="status-dot"></span>Synthetic data only</span><span id="top-enrollment" class="pill neutral">Enrollment…</span><button id="reset-demo" class="button small">Reset demo</button><button id="refresh" class="icon-button" aria-label="Refresh data">↻</button></div></header>
+  <main id="content" tabindex="-1"><div class="loading">Preparing your banking workspace…</div></main>
+  <footer>PRISM banking simulator <span>All balances are fictional. No real payments are sent. Customer and transaction data never leave the bank.</span></footer>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="receipt-dialog" aria-labelledby="receipt-title"><div id="receipt-content"></div><button class="dialog-close icon-button" aria-label="Close receipt">×</button></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><div id="reset-content"></div><button class="dialog-close icon-button" aria-label="Close">×</button></dialog>
+</body></html>
