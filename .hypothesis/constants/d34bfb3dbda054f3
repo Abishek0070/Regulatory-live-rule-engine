@@ -1,0 +1,4 @@
+# file: C:\Users\abish\Desktop\regulatory\Regulatory-live-rule-engine\agents\REA_agent\postgres.py
+# hypothesis_version: 6.135.20
+
+[1000, ' AND ', ' COLLATE "C"', ', ', '<', '<=', '=', '>', '>=', 'WHERE ', 'bank', 'eq', 'ge', 'gt', 'le', 'lt', 'missing_dependency', 'string', '{} {} %s']

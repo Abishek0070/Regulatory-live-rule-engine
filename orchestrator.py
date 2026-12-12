@@ -351,13 +351,13 @@ def completed_cma_run(jobs, key=None):
 @app.post("/local-console/workflows", status_code=202, dependencies=[Depends(local_console)])
 async def console_submit(background: BackgroundTasks, regulator: Literal["RBI", "SEBI"],
                          source_url: str, mode: Literal["ria", "ria-cma"] = "ria",
-                         reprocess_from: UUID | None = None):
+                         reprocess_from: UUID | None = None, retry_extraction: bool = False):
     if len(source_url) > 2048:
         raise HTTPException(422, "Circular URL is too long")
     origin = config("RIA_URL").rstrip("/")
     verified = await run_in_threadpool(send, origin + "/v1/jobs/console-matches", method="POST",
                                        json={"regulator": regulator, "source_url": source_url})
-    existing = await run_in_threadpool(completed_cma_run, verified["jobs"], reprocess_from)
+    existing = None if retry_extraction else await run_in_threadpool(completed_cma_run, verified["jobs"], reprocess_from)
     if reprocess_from is not None and existing is None:
         raise HTTPException(409, "The PDF no longer matches the saved mapping. Submit it as a new circular.")
     if existing and reprocess_from is None:
@@ -365,7 +365,7 @@ async def console_submit(background: BackgroundTasks, regulator: Literal["RBI", 
     key = await run_in_threadpool(start_workflow)
     action = partial(extract, regulator, source_url, b"", key,
                      ria_only=(mode == "ria" and reprocess_from is None),
-                     expected_sha256=verified["sha256"], force=reprocess_from is not None)
+                     expected_sha256=verified["sha256"], force=retry_extraction or reprocess_from is not None)
     background.add_task(console_run, key, "RIA", action)
     return {"id": key, "state": "EXTRACTING"}
 
@@ -391,6 +391,7 @@ def console_view(key: UUID):
             "status": data["status"],
             "review_reason": data.get("review_reason"),
             "source_url": (extraction.get("document") or {}).get("source_url"),
+            "regulator": (extraction.get("document") or {}).get("regulator"),
             "obligations": extraction.get("obligations") or [],
             "validation_issues": list(dict.fromkeys(
                 issue for chunk in (extraction.get("reconciliation") or {}).get("chunks", [])
@@ -490,3 +491,59 @@ def console_trace_search(correlation_id: UUID):
 
 def result_checksum(result):
     return hashlib.sha256(json.dumps(result, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+@app.post("/local-console/workflows/{key}/rea", status_code=202, dependencies=[Depends(local_console)])
+def console_engineer(key: UUID, decision: Decision, background: BackgroundTasks):
+    from agents.rea_agent.runtime import run
+    row = get_workflow(key)
+    result = row.get("cma_result") or {}
+    if (not decision.approved or decision.sha256 != result_checksum(result)
+            or result.get("status", {}).get("state") != "completed" or not result.get("rea_handoff")):
+        raise HTTPException(409, "Approve the exact completed CMA mapping before rule engineering")
+    if not all(os.getenv(name) for name in ("REA_LLM_ENDPOINT", "REA_LLM_MODEL", "REA_LLM_KEY")):
+        raise HTTPException(503, "Configure REA_LLM_ENDPOINT, REA_LLM_MODEL and REA_LLM_KEY before starting REA")
+    with db() as conn:
+        ready = conn.execute("""
+            SELECT to_regclass('regulatory.rea_executions') IS NOT NULL
+                AND to_regclass('regulatory.rea_candidates') IS NOT NULL AS ready
+        """).fetchone()["ready"]
+    if not ready:
+        detail = "Rule engineering could not start. Apply agent database migration 009_rea_registry.sql, then retry."
+        emit("REA", "failed", detail, key=key)
+        raise HTTPException(503, detail)
+    emit("REA", "queued", key=key)
+    emit("CMA", "reviewed", decision.sha256, key=key)
+    background.add_task(console_run, key, "REA", run, key, row, db)
+    return {"accepted": True}
+
+
+@app.post("/local-console/workflows/{key}/rea/obligations/{obligation_id}", dependencies=[Depends(local_console)])
+def engineer_obligation(key: UUID, obligation_id: UUID, decision: Decision):
+    from agents.rea_agent.runtime import run
+    row = get_workflow(key)
+    result = row.get("cma_result") or {}
+    if (not decision.approved or decision.sha256 != result_checksum(result)
+            or result.get("status", {}).get("state") != "completed" or not result.get("rea_handoff")):
+        raise HTTPException(409, "Select the current completed CMA mapping")
+    try:
+        return run(key, row, db, obligation_id)
+    except ValueError as exc:
+        raise HTTPException(422, "The selected obligation or its source could not be verified") from exc
+
+
+@app.post("/local-console/workflows/{key}/rea/test-case", dependencies=[Depends(local_console)])
+def run_rea_test_case(key: UUID, payload: dict):
+    from agents.rea_agent.engineering import ProposedRule, ProposedTest, canonical, evaluate_proposed
+    with db() as conn:
+        workflow(conn, key)
+    try:
+        case = ProposedTest.model_validate(payload["case"])
+        draft = ProposedRule.model_validate({**payload["rule"], "test_cases": payload["original_cases"]})
+        fields = {condition.field for condition in draft.conditions} | set(draft.output_fields.values())
+        if draft.unsupported_reason or not draft.output_fields or not fields <= draft.inputs.keys():
+            raise ValueError("Rule has unsupported or unbound operations")
+        actual = evaluate_proposed(draft, case.fixture).model_dump()
+        passed = canonical(actual) == canonical(case.expected.model_dump())
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(422, "Check the rule, fixture, and structured expected outcome.") from exc
+    return {"actual": actual, "passed": passed}

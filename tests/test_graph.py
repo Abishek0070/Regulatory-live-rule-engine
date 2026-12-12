@@ -157,9 +157,11 @@ def test_local_model_selection_binds_to_server_text(monkeypatch, empty, retry):
         requests.append(payload)
         if retry and len(requests) == 2:
             assert "failed evidence validation" in payload["messages"][0]["content"]
+        duty = {"source_ref": block["ref"], "basis": "explicit", "duty_bearer": "regulated_entity", "modality": "must",
+                "quote": block["text"], "area": "return_reconciliation", "system": "Returns Register"}
         selection = {"ambiguous": False, "picks": [] if empty else [
-            {"source_ref": block["ref"], "area": "return_reconciliation", "system": "Returns Register", "statement": "Submit the required reports."},
-            {"source_ref": block["ref"], "area": "return_reconciliation", "system": "Returns Register", "statement": "File a separate return."},
+            {**duty, "statement": "Submit the required reports."},
+            {**duty, "statement": "File a separate return."},
         ]}
         if retry and len(requests) == 1:
             selection["picks"][0]["source_ref"] = "#/texts/1"
@@ -180,6 +182,53 @@ def test_local_model_selection_binds_to_server_text(monkeypatch, empty, retry):
         "Submit the required reports.", "File a separate return.",
     ]
     assert len({item["obligation_id"] for item in result["obligations"]}) == 2
+
+
+def test_local_extraction_rejects_misattributed_and_non_obligation_picks(monkeypatch):
+    monkeypatch.delenv("PARSER_SOCKET", raising=False)
+    monkeypatch.setenv("LLM_ENDPOINT", "https://model.example/extract")
+    monkeypatch.setenv("LLM_KEY", "test")
+    monkeypatch.setenv("LLM_MODEL", "test")
+    monkeypatch.setattr(service, "event", lambda *_: None)
+    letterhead = {"page": 1, "ref": "#/texts/1", "text": "Reserve Bank letterhead"}
+    direction = {"page": 2, "ref": "#/texts/2", "text":
+                 "A bank shall send mandatory alerts. These Directions shall apply to commercial banks."}
+    alerts = {"basis": "explicit", "duty_bearer": "regulated_entity", "modality": "must", "area": "transaction_alerts",
+              "system": None, "statement": "A bank must send mandatory alerts."}
+    scope = {"source_ref": "#/texts/2", "basis": "explicit", "duty_bearer": "regulated_entity", "modality": "applicability",
+             "quote": "These Directions shall apply to commercial banks.", "area": "applicability_scope",
+             "system": None, "statement": "Commercial banks must comply with these Directions."}
+    requests = []
+
+    def respond(request):
+        requests.append(json.loads(request.content))
+        invented = {**alerts, "source_ref": "#/texts/2", "quote": "A bank shall report every alert within one hour.",
+                    "statement": "A bank must report every alert within one hour."}
+        if len(requests) == 2:
+            # The repair request: the model insists on the invented quote.
+            content = json.dumps({"ambiguous": False, "picks": [invented]})
+            return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+        # The alerts duty is pinned to the letterhead but quoted exactly; the invented quote exists nowhere.
+        picks = [{**alerts, "source_ref": "#/texts/1", "quote": "A bank shall send mandatory alerts."}, scope,
+                 invented]
+        content = json.dumps({"ambiguous": False, "picks": picks})
+        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+    client = httpx.Client
+    monkeypatch.setattr(service.httpx, "Client",
+                        lambda **_: client(transport=httpx.MockTransport(respond)))
+    result = service.extract({"job": uuid4(), "blocks": [letterhead, direction], "digest": "a" * 64})
+    assert len(requests) == 2
+    repair = requests[1]["messages"]
+    assert repair[-2]["role"] == "assistant" and "failed evidence validation" in repair[-1]["content"]
+    assert "within one hour" in repair[-1]["content"] and "mandatory alerts" not in repair[-1]["content"]
+    obligation, = result["obligations"]
+    assert obligation["citation"]["ref"] == "#/texts/2"
+    assert obligation["citation"]["quote"] == "A bank shall send mandatory alerts."
+    assert obligation["citation"]["model_cited_ref"] == "#/texts/1"
+    reasons = sorted(r["reason"] for r in result["reconciliation"]["rejected_picks"])
+    assert reasons == ["non_obligation", "ungrounded"]
+    assert not any(c["issues"] for c in result["reconciliation"]["chunks"])
 
 
 def test_review_reason_is_audited_without_changing_status(monkeypatch):
@@ -211,4 +260,133 @@ def test_duplicate_returns_before_job_creation(monkeypatch):
 @pytest.fixture(autouse=True)
 def configured_test_budget(monkeypatch):
     from agents.RIA_agent.document_pipeline import Budget
-    monkeypatch.setattr(service,"runtime_budget",lambda model: Budget(10000,1000,lambda messages:len(json.dumps(messages))))
+    monkeypatch.setattr(service,"runtime_budget",lambda model: Budget(100000,1000,lambda messages:len(json.dumps(messages))))
+
+
+@pytest.mark.parametrize("reasoning,expected", [("high", {"effort": "high"}), ("none", {"enabled": False}), (None, None)])
+def test_openrouter_request_options_come_from_settings(monkeypatch, reasoning, expected):
+    monkeypatch.delenv("PARSER_SOCKET", raising=False)
+    monkeypatch.setenv("LLM_ENDPOINT", "https://openrouter.ai/api/v1/chat/completions")
+    monkeypatch.setenv("LLM_KEY", "test")
+    monkeypatch.setenv("LLM_MODEL", "any/model")
+    monkeypatch.setenv("LLM_STRUCTURED_OUTPUT", "json_schema")
+    if reasoning:
+        monkeypatch.setenv("LLM_REASONING", reasoning)
+    else:
+        monkeypatch.delenv("LLM_REASONING", raising=False)
+    monkeypatch.setattr(service, "event", lambda *_: None)
+    block = {"page": 1, "ref": "#/texts/0", "text": "Banks shall report."}
+    requests = []
+
+    def respond(request):
+        requests.append(json.loads(request.content))
+        pick = {"source_ref": block["ref"], "basis": "explicit", "duty_bearer": "regulated_entity",
+                "modality": "must", "quote": block["text"], "authority_quote": None,
+                "area": "reporting", "system": None, "statement": "A bank must report."}
+        content = json.dumps({"ambiguous": False, "picks": [pick]})
+        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+    client = httpx.Client
+    monkeypatch.setattr(service.httpx, "Client", lambda **_: client(transport=httpx.MockTransport(respond)))
+    result = service.extract({"job": uuid4(), "blocks": [block], "digest": "a" * 64})
+    request, = requests
+    assert request.get("reasoning") == expected
+    assert request["provider"] == {"require_parameters": True}
+    pick_schema = request["response_format"]["json_schema"]["schema"]["$defs"]["ReferencedPick"]
+    assert set(pick_schema["required"]) == set(pick_schema["properties"])
+    assert pick_schema["properties"]["source_ref"]["enum"] == ["#/texts/0"]
+    assert result["obligations"][0]["basis"] == "explicit"
+
+
+def test_model_request_past_its_deadline_times_out():
+    client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(200, json={})))
+    with pytest.raises(ValueError, match="MODEL_TIMEOUT"):
+        service.post_within(client, "https://model.example", {}, {"model": "test"}, deadline=0)
+
+
+def test_slow_transport_is_reported_as_model_timeout():
+    def respond(request):
+        raise httpx.ReadTimeout("slow", request=request)
+    client = httpx.Client(transport=httpx.MockTransport(respond))
+    with pytest.raises(ValueError, match="MODEL_TIMEOUT"):
+        service.request_extraction(client, "https://model.example", {}, {"model": "test"}, timeout=5)
+
+
+def test_request_budget_caps_model_calls_and_calls_are_recorded(monkeypatch):
+    monkeypatch.delenv("PARSER_SOCKET", raising=False)
+    monkeypatch.setenv("LLM_ENDPOINT", "https://model.example/extract")
+    monkeypatch.setenv("LLM_KEY", "test")
+    monkeypatch.setenv("LLM_MODEL", "test")
+    monkeypatch.setenv("LLM_MAX_REQUESTS_PER_JOB", "1")
+    monkeypatch.setattr(service, "event", lambda *_: None)
+    block = {"page": 1, "ref": "#/texts/0", "text": "Banks shall report monthly."}
+    requests = []
+
+    def respond(request):
+        requests.append(1)
+        base = {"source_ref": block["ref"], "basis": "explicit", "duty_bearer": "regulated_entity",
+                "modality": "must", "authority_quote": None, "area": "reporting", "system": None}
+        picks = [{**base, "quote": "Banks shall report monthly.", "statement": "A bank must report monthly."},
+                 {**base, "quote": "Banks shall report hourly.", "statement": "A bank must report hourly."}]
+        return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {
+            "content": json.dumps({"ambiguous": False, "picks": picks})}}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 7,
+                      "completion_tokens_details": {"reasoning_tokens": 3}}})
+
+    client = httpx.Client
+    monkeypatch.setattr(service.httpx, "Client", lambda **_: client(transport=httpx.MockTransport(respond)))
+    result = service.extract({"job": uuid4(), "blocks": [block], "digest": "a" * 64})
+    # The evidence repair would need a second call; the budget refuses it and keeps the grounded pick.
+    assert len(requests) == 1
+    assert [o["statement"] for o in result["obligations"]] == ["A bank must report monthly."]
+    call, = result["reconciliation"]["model_calls"]
+    assert call["finish_reason"] == "stop" and call["reasoning_tokens"] == 3 and call["targets"] == 1
+    assert [r["reason"] for r in result["reconciliation"]["rejected_picks"]] == ["ungrounded"]
+
+
+def _controls_setup(monkeypatch, replies):
+    monkeypatch.delenv("PARSER_SOCKET", raising=False)
+    monkeypatch.setenv("LLM_ENDPOINT", "https://model.example/extract")
+    monkeypatch.setenv("LLM_KEY", "test")
+    monkeypatch.setenv("LLM_MODEL", "test")
+    monkeypatch.delenv("LLM_MAX_REQUESTS_PER_JOB", raising=False)
+    monkeypatch.setattr(service, "event", lambda *_: None)
+    requests = []
+
+    def respond(request):
+        requests.append(json.loads(request.content))
+        picks = replies[min(len(requests), len(replies)) - 1]
+        return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {
+            "content": json.dumps({"ambiguous": False, "picks": picks})}}]})
+
+    client = httpx.Client
+    monkeypatch.setattr(service.httpx, "Client", lambda **_: client(transport=httpx.MockTransport(respond)))
+    return requests
+
+
+CONTROLS_BLOCK = {"page": 1, "ref": "#/texts/0",
+                  "text": "The bank shall put in place: (1) secure systems; (2) fraud detection."}
+
+
+def _control(quote, statement):
+    return {"source_ref": "#/texts/0", "basis": "explicit", "duty_bearer": "regulated_entity", "modality": "must",
+            "quote": quote, "authority_quote": None, "area": "controls", "system": None, "statement": statement}
+
+
+def test_compound_pick_is_split_by_the_repair_request(monkeypatch):
+    merged = _control("(1) secure systems; (2) fraud detection.", "A bank must have secure systems and fraud detection.")
+    split = [_control("(1) secure systems;", "A bank must have secure systems."),
+             _control("(2) fraud detection.", "A bank must have fraud detection.")]
+    requests = _controls_setup(monkeypatch, [[merged], split])
+    result = service.extract({"job": uuid4(), "blocks": [CONTROLS_BLOCK], "digest": "a" * 64})
+    assert len(requests) == 2 and "'compound'" in requests[1]["messages"][-1]["content"]
+    assert sorted(o["statement"] for o in result["obligations"]) == [
+        "A bank must have fraud detection.", "A bank must have secure systems."]
+
+
+def test_compound_pick_left_unsplit_is_published_not_lost(monkeypatch):
+    merged = _control("(1) secure systems; (2) fraud detection.", "A bank must have secure systems and fraud detection.")
+    requests = _controls_setup(monkeypatch, [[merged], []])
+    result = service.extract({"job": uuid4(), "blocks": [CONTROLS_BLOCK], "digest": "a" * 64})
+    assert len(requests) == 2
+    assert [o["statement"] for o in result["obligations"]] == ["A bank must have secure systems and fraud detection."]

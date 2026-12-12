@@ -110,13 +110,112 @@ def parse_pdfplumber(data):
     return blocks
 
 
+# Layout residue that carries no wording: image placeholders, horizontal rules,
+# bare page numbers ("3", "- 3 -", "Page 3 of 9").
+_IMAGE_ONLY = re.compile(r"^(?:!\[[^\]]*\]\([^)]*\)\s*)+$")
+_RULE = re.compile(r"^(?:-{3,}|\*{3,}|_{3,})$")
+_PAGE_NUMBER = re.compile(r"^(?:page\s+)?[-–—]?\s*\d{1,4}\s*[-–—]?(?:\s+of\s+\d{1,4})?$", re.I)
+# Emphasis and quote marks that may close a sentence after its punctuation.
+_TRAILING_MARKS = "*_\"'”’) \t\n"
+_SENTENCE_END = (".", "?", "!", ":")
+# Endings that announce or continue an enumerated list.
+_LIST_LEAD = (":", ";", "; and", "; or", ":-", "—")
+_PROSE_KINDS = {"text", "page_markdown"}
+
+
+def _is_residue(text):
+    text = text.strip()
+    return bool(_IMAGE_ONLY.match(text) or _RULE.match(text) or _PAGE_NUMBER.match(text))
+
+
+def _running_lines(blocks):
+    """Texts repeated at a page edge (first or last block) on several pages."""
+    def key(text):
+        return re.sub(r"\d+", "#", " ".join(text.split()).casefold())
+    pages = {}
+    for b in blocks:
+        pages.setdefault(b["page"], []).append(b)
+    seen = {}
+    for number, page in pages.items():
+        for edge in {id(page[0]): page[0], id(page[-1]): page[-1]}.values():
+            seen.setdefault(key(edge["text"]), set()).add(number)
+    return {k for k, found in seen.items() if len(found) > 1}, key
+
+
+def _is_prose(block):
+    text = block["text"].lstrip()
+    return (block["kind"] in _PROSE_KINDS and "table" not in block
+            and not text.startswith(("#", "<table", "|")))
+
+
+def _mid_sentence(text):
+    """Text opens with a lowercase word rather than a sentence or list item."""
+    text = text.lstrip("*_\"'“‘ \t\n")
+    return bool(re.match(r"[^\W\d_]", text) and text[0].islower()
+                and not _ENUMERATOR.match(text))
+
+
+_ENUMERATOR = re.compile(r"^(?:[a-z]{1,4}[.)]|\([a-z0-9]{1,5}\))\s", re.I)
+
+
+def _continues(previous, block):
+    """True when block carries on a sentence that previous leaves unfinished.
+
+    Within a page an unfinished block is enough. Across a page break, page
+    furniture (footers, addresses) may also lack closing punctuation, so the
+    next block must itself read as the middle of a sentence.
+    """
+    if not (_is_prose(previous) and _is_prose(block)):
+        return False
+    ending = previous["text"].rstrip(_TRAILING_MARKS)
+    if _ENUMERATOR.match(block["text"].lstrip("*_\"'“‘ \t\n")) and ending.endswith(_LIST_LEAD):
+        # A numbered item after a lead-in ("shall put in place:") or after the
+        # previous item ("...;"), on the same or the next page: keep the list whole.
+        return True
+    if ending.endswith(_SENTENCE_END):
+        return False
+    return previous["page"] == block["page"] or _mid_sentence(block["text"])
+
+
+def clean(blocks):
+    """Remove layout residue and rejoin sentences split by page or column breaks.
+
+    Parsers emit image placeholders, rules, page numbers and running headers or
+    footers as blocks, and split one sentence into several blocks at page breaks.
+    Both mislead extraction: residue becomes targets, split sentences lose their
+    subject or condition. Block refs are renumbered in document order.
+    """
+    content = [dict(b, bbox=dict(b["bbox"])) for b in blocks if not _is_residue(b["text"])]
+    if not content:
+        raise ValueError("No extractable text")
+    running, key = _running_lines(content)
+    kept = [b for b in content if key(b["text"]) not in running]
+    merged = []
+    for block in kept:
+        if merged and _continues(merged[-1], block):
+            previous = merged[-1]
+            previous["text"] = previous["text"].rstrip() + " " + block["text"].lstrip()
+            if previous["page"] == block["page"]:
+                box, other = previous["bbox"], block["bbox"]
+                box.update(l=min(box["l"], other["l"]), t=min(box["t"], other["t"]),
+                           r=max(box["r"], other["r"]), b=max(box["b"], other["b"]))
+            continue
+        merged.append(block)
+    if not merged:
+        raise ValueError("No extractable text")
+    for number, block in enumerate(merged):
+        block["ref"] = f"#/texts/{number}"
+    return merged
+
+
 def parse(data):
     if len(data) > LIMIT or not data.startswith(b"%PDF-"):
         raise ValueError("Unsupported PDF")
     try:
-        return parse_ocria(data)
+        blocks = parse_ocria(data)
     except Exception:
-        return parse_pdfplumber(data)
+        blocks = parse_pdfplumber(data)
+    return clean(blocks)
 
 
 app=FastAPI()

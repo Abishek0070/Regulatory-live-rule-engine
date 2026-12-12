@@ -71,3 +71,29 @@ def test_missing_tokenizer_configuration(monkeypatch):
     with pytest.raises(ConfigurationError,match="LLM_TOKENIZER_PATH"):
         runtime_budget("unknown")
 
+
+
+def test_model_payload_excludes_layout_geometry_and_empty_fields():
+    d = doc([block("a", "Banks shall report.", heading=None,
+                   bbox={"l": 0, "t": 0, "r": 1, "b": 1, "coord_origin": "TOPLEFT"})])
+    c, = d.plan()
+    entry, = json.loads(c.messages[-1]["content"])
+    assert set(entry) == {"ref", "page", "kind", "text", "order", "role", "index"}
+    d.reconcile([c])
+
+
+@pytest.mark.parametrize("name,value", [("LLM_REASONING", "extreme"), ("LLM_STRUCTURED_OUTPUT", "xml"),
+                                        ("LLM_TIMEOUT_SECONDS", "0"), ("LLM_TIMEOUT_SECONDS", "soon")])
+def test_invalid_model_settings_are_configuration_errors(monkeypatch, name, value):
+    from agents.RIA_agent.document_pipeline import model_settings
+    monkeypatch.setenv(name, value)
+    with pytest.raises(ConfigurationError, match=name):
+        model_settings()
+
+
+def test_model_settings_defaults(monkeypatch):
+    from agents.RIA_agent.document_pipeline import model_settings
+    for name in ("LLM_REASONING", "LLM_STRUCTURED_OUTPUT", "LLM_TIMEOUT_SECONDS"):
+        monkeypatch.delenv(name, raising=False)
+    settings = model_settings()
+    assert (settings.reasoning, settings.structured_output, settings.timeout) == (None, "json_object", 60)
